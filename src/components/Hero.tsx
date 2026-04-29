@@ -2,64 +2,95 @@
 
 import React from 'react';
 import { Button } from '@/components/ui/button';
+import { ArrowRight, Play } from 'lucide-react';
 
 const Hero = () => {
   return (
-    <section className="relative min-h-screen flex items-center pt-24 lg:pt-20 overflow-hidden bg-[#FAF9F6]">
-      <div className="max-w-7xl mx-auto px-6 w-full grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-        
-        <div className="lg:col-span-7 z-10">
-          <div className="space-y-6 lg:space-y-8 animate-in fade-in slide-in-from-bottom-8 duration-1000 ease-out">
-            <div className="flex items-center gap-4">
-              <div className="h-[1px] w-8 lg:w-12 bg-slate-300" />
-              <span className="text-[10px] lg:text-xs font-bold tracking-[0.3em] text-slate-400 uppercase">The Dental Studio • City Center</span>
+    <section className="relative min-h-screen flex items-center pt-20 overflow-hidden bg-white">
+      {/* Subtle background element to match the 'About' section feel */}
+      <div className="absolute top-0 right-0 w-1/3 h-full bg-slate-50 -z-10 hidden lg:block" />
+      
+      <div className="max-w-7xl mx-auto px-6 w-full">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          
+          <div className="space-y-8 lg:space-y-10 animate-in fade-in slide-in-from-left-8 duration-1000">
+            <div className="space-y-4">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-500 text-[10px] font-bold tracking-[0.2em] uppercase">
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                </span>
+                Now Accepting New Patients
+              </div>
+              
+              <h1 className="text-5xl lg:text-7xl font-bold text-slate-900 leading-[1.1] tracking-tight">
+                A Smile That <br />
+                <span className="text-slate-400">Feels Like You.</span>
+              </h1>
+              
+              <p className="text-lg lg:text-xl text-slate-600 max-w-lg leading-relaxed">
+                Expert cosmetic dentistry designed to enhance your natural beauty. We focus on texture, light, and personality.
+              </p>
             </div>
             
-            <h1 className="text-5xl lg:text-[90px] font-bold text-slate-900 leading-[0.95] lg:leading-[0.9] tracking-tighter">
-              A Smile That <br />
-              <span className="text-slate-400 italic font-light">Feels Like You.</span>
-            </h1>
-            
-            <p className="text-lg lg:text-xl text-slate-600 max-w-lg leading-relaxed font-medium">
-              We specialize in natural-looking transformations that fit your face, your personality, and your life.
-            </p>
-            
-            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 lg:gap-8 pt-4">
-              <Button size="lg" className="w-full sm:w-auto bg-slate-900 hover:bg-slate-800 text-white rounded-full px-10 lg:px-12 h-14 lg:h-16 text-xs lg:text-sm tracking-widest uppercase shadow-2xl shadow-slate-200 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]">
-                Book Your Consultation
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+              <Button size="lg" className="bg-slate-900 hover:bg-slate-800 text-white rounded-2xl px-10 h-16 text-sm font-bold tracking-widest uppercase shadow-xl shadow-slate-200 transition-all">
+                Book Consultation
               </Button>
               
-              <button className="group flex items-center gap-4 py-2 px-1 rounded-full transition-all duration-300 hover:bg-slate-100/50">
-                <span className="w-12 h-12 lg:w-14 lg:h-14 rounded-full border border-slate-200 flex items-center justify-center bg-white group-hover:bg-slate-900 group-hover:text-white group-hover:border-slate-900 transition-all duration-500 shadow-sm">
-                  <span className="text-lg group-hover:translate-x-1 transition-transform duration-300">→</span>
-                </span>
-                <span className="text-xs lg:text-sm font-bold tracking-widest uppercase text-slate-900">
-                  See Real Results
-                </span>
-              </button>
+              <Button variant="ghost" size="lg" className="rounded-2xl h-16 px-8 text-slate-900 font-bold tracking-widest uppercase hover:bg-slate-50 group">
+                View Gallery
+                <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </Button>
+            </div>
+
+            <div className="flex items-center gap-6 pt-4 border-t border-slate-100">
+              <div className="flex -space-x-3">
+                {[1, 2, 3, 4].map((i) => (
+                  <div key={i} className="w-10 h-10 rounded-full border-2 border-white bg-slate-200 overflow-hidden">
+                    <img src={`https://i.pravatar.cc/100?img=${i + 10}`} alt="Patient" />
+                  </div>
+                ))}
+              </div>
+              <div className="text-sm">
+                <p className="font-bold text-slate-900">500+ Happy Patients</p>
+                <p className="text-slate-500">Rated 4.9/5 on Google</p>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div className="lg:col-span-5 relative mt-8 lg:mt-0">
-          <div className="relative aspect-[4/5] rounded-[60px] lg:rounded-[100px] overflow-hidden shadow-[0_80px_120px_-30px_rgba(0,0,0,0.15)] animate-in zoom-in-95 duration-1000 ease-out delay-200 fill-mode-both">
-            <img 
-              src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&q=80&w=800" 
-              alt="Natural Smile Transformation" 
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-900/20 via-transparent to-transparent" />
-          </div>
-          
-          <div className="absolute -left-6 lg:-left-12 bottom-10 lg:bottom-20 bg-white p-6 lg:p-8 rounded-[30px] lg:rounded-[40px] shadow-2xl border border-slate-50 hidden sm:block animate-in slide-in-from-left-8 duration-1000 delay-500 fill-mode-both">
-            <p className="text-xs lg:text-sm font-bold text-slate-900 leading-tight">"It doesn't look like <br />I had work done. <br />It just looks like me."</p>
-            <p className="text-[9px] lg:text-[10px] font-bold text-slate-400 tracking-widest uppercase mt-3">— Aditi, Patient</p>
+          <div className="relative">
+            <div className="relative aspect-[4/5] rounded-[40px] overflow-hidden shadow-2xl z-10">
+              <img 
+                src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&q=80&w=800" 
+                alt="Natural Smile Transformation" 
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-900/40 via-transparent to-transparent" />
+              
+              {/* Video Play Button Overlay - matches the 'Tech' section vibe */}
+              <button className="absolute inset-0 m-auto w-20 h-20 bg-white/20 backdrop-blur-md border border-white/30 rounded-full flex items-center justify-center text-white hover:scale-110 transition-transform group">
+                <Play className="fill-white ml-1" />
+              </button>
+            </div>
+            
+            {/* Floating Card - matches the 'About' section card style */}
+            <div className="absolute -bottom-6 -left-6 lg:-left-12 bg-white p-6 rounded-3xl shadow-xl border border-slate-50 z-20 max-w-[240px] animate-in slide-in-from-bottom-4 duration-1000 delay-500">
+              <div className="flex items-center gap-3 mb-3">
+                <div className="w-10 h-10 rounded-full bg-emerald-50 flex items-center justify-center text-emerald-600">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </div>
+                <span className="text-xs font-bold text-slate-900 uppercase tracking-wider">Natural Result</span>
+              </div>
+              <p className="text-xs text-slate-500 leading-relaxed">
+                "It doesn't look like I had work done. It just looks like me."
+              </p>
+            </div>
+
+            {/* Decorative elements to match the 'SignatureJourney' section */}
+            <div className="absolute -top-10 -right-10 w-40 h-40 bg-slate-100 rounded-full -z-10 blur-3xl opacity-50" />
           </div>
         </div>
-      </div>
-
-      <div className="absolute bottom-0 left-0 w-full overflow-hidden pointer-events-none select-none opacity-[0.02] lg:opacity-[0.03]">
-        <span className="text-[150px] lg:text-[300px] font-bold whitespace-nowrap leading-none -mb-10 lg:-mb-20 block">NATURAL</span>
       </div>
     </section>
   );
