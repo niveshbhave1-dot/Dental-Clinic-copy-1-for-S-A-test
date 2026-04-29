@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
+import { motion, AnimatePresence } from 'framer-motion';
 import { CheckCircle2, ArrowRight, Sparkles } from 'lucide-react';
 import { showSuccess } from '@/utils/toast';
 
@@ -23,19 +24,14 @@ const steps = [
 const SmileAssessment = () => {
   const [currentStep, setCurrentStep] = useState(0);
   const [isFinished, setIsFinished] = useState(false);
-  const [isAnimating, setIsAnimating] = useState(false);
 
   const handleNext = () => {
-    setIsAnimating(true);
-    setTimeout(() => {
-      if (currentStep < steps.length - 1) {
-        setCurrentStep(currentStep + 1);
-      } else {
-        setIsFinished(true);
-        showSuccess("Assessment complete! Our specialist will review your profile.");
-      }
-      setIsAnimating(false);
-    }, 300);
+    if (currentStep < steps.length - 1) {
+      setCurrentStep(currentStep + 1);
+    } else {
+      setIsFinished(true);
+      showSuccess("Assessment complete! Our specialist will review your profile.");
+    }
   };
 
   return (
@@ -66,43 +62,55 @@ const SmileAssessment = () => {
           </div>
 
           <div className="relative">
-            <div className="bg-white rounded-[40px] p-10 lg:p-16 text-slate-900 shadow-2xl relative z-10 min-h-[500px] flex flex-col justify-center">
-              {!isFinished ? (
-                <div className={`space-y-8 transition-all duration-300 ${isAnimating ? 'opacity-0 translate-x-4' : 'opacity-100 translate-x-0'}`}>
-                  <div className="flex justify-between items-center">
-                    <span className="text-xs font-bold text-slate-400 tracking-widest uppercase">Step 0{currentStep + 1} / 03</span>
-                    <div className="flex gap-1">
-                      {[0, 1, 2].map((i) => (
-                        <div key={i} className={`h-1 w-8 rounded-full transition-colors ${i <= currentStep ? 'bg-slate-900' : 'bg-slate-100'}`} />
+            <div className="bg-white rounded-[40px] p-10 lg:p-16 text-slate-900 shadow-2xl relative z-10">
+              <AnimatePresence mode="wait">
+                {!isFinished ? (
+                  <motion.div 
+                    key={currentStep}
+                    initial={{ opacity: 0, x: 20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -20 }}
+                    className="space-y-8"
+                  >
+                    <div className="flex justify-between items-center">
+                      <span className="text-xs font-bold text-slate-400 tracking-widest uppercase">Step 0{currentStep + 1} / 03</span>
+                      <div className="flex gap-1">
+                        {[0, 1, 2].map((i) => (
+                          <div key={i} className={`h-1 w-8 rounded-full transition-colors ${i <= currentStep ? 'bg-slate-900' : 'bg-slate-100'}`} />
+                        ))}
+                      </div>
+                    </div>
+                    
+                    <h3 className="text-3xl font-bold">{steps[currentStep].question}</h3>
+                    
+                    <div className="grid gap-4">
+                      {steps[currentStep].options.map((option, i) => (
+                        <button 
+                          key={i}
+                          onClick={handleNext}
+                          className="w-full text-left p-6 rounded-2xl border border-slate-100 hover:border-slate-900 hover:bg-slate-50 transition-all group flex justify-between items-center"
+                        >
+                          <span className="font-bold text-slate-700">{option}</span>
+                          <ArrowRight size={18} className="opacity-0 group-hover:opacity-100 transition-opacity" />
+                        </button>
                       ))}
                     </div>
-                  </div>
-                  
-                  <h3 className="text-3xl font-bold">{steps[currentStep].question}</h3>
-                  
-                  <div className="grid gap-4">
-                    {steps[currentStep].options.map((option, i) => (
-                      <button 
-                        key={i}
-                        onClick={handleNext}
-                        className="w-full text-left p-6 rounded-2xl border border-slate-100 hover:border-slate-900 hover:bg-slate-50 transition-all group flex justify-between items-center"
-                      >
-                        <span className="font-bold text-slate-700">{option}</span>
-                        <ArrowRight size={18} className="opacity-0 group-hover:opacity-100 transition-opacity" />
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              ) : (
-                <div className="text-center space-y-6 py-10 animate-in fade-in zoom-in-95 duration-500">
-                  <div className="w-20 h-20 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-6">
-                    <CheckCircle2 size={40} />
-                  </div>
-                  <h3 className="text-3xl font-bold">Profile Submitted</h3>
-                  <p className="text-slate-500">Our lead specialist will contact you within 2 hours to discuss your results.</p>
-                  <Button className="bg-slate-900 rounded-full px-10 h-14" onClick={() => setIsFinished(false)}>Return to Home</Button>
-                </div>
-              )}
+                  </motion.div>
+                ) : (
+                  <motion.div 
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    className="text-center space-y-6 py-10"
+                  >
+                    <div className="w-20 h-20 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                      <CheckCircle2 size={40} />
+                    </div>
+                    <h3 className="text-3xl font-bold">Profile Submitted</h3>
+                    <p className="text-slate-500">Our lead specialist will contact you within 2 hours to discuss your results.</p>
+                    <Button className="bg-slate-900 rounded-full px-10 h-14">Return to Home</Button>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
             
             {/* Decorative background for the tool */}
