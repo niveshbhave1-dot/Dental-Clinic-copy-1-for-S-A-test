@@ -6,40 +6,40 @@ import { Sparkles, Shield, Zap, HeartPulse, Microscope, Smile } from 'lucide-rea
 
 const services = [
   {
-    title: "Smile Makeover",
-    desc: "Transform your appearance with custom veneers and aesthetic bonding.",
+    title: "Digital Smile Design",
+    desc: "Virtual treatment planning that allows you to 'test drive' your smile before we begin.",
     icon: <Smile className="h-8 w-8" />,
     color: "bg-blue-50 text-blue-600"
   },
   {
-    title: "Dental Implants",
-    desc: "Permanent, natural-looking solutions for missing teeth using top-tier tech.",
+    title: "Biomimetic Restorations",
+    desc: "Ultra-conservative ceramic veneers that mimic the natural strength and light-reflection of enamel.",
     icon: <Shield className="h-8 w-8" />,
     color: "bg-slate-50 text-slate-600"
   },
   {
-    title: "Invisalign",
-    desc: "Straighten your teeth discreetly with world-renowned clear aligners.",
+    title: "Guided Implantology",
+    desc: "Computer-guided surgery for 100% predictable placement and immediate functional loading.",
     icon: <Sparkles className="h-8 w-8" />,
     color: "bg-purple-50 text-purple-600"
   },
   {
-    title: "Root Canal Therapy",
-    desc: "Painless, single-visit root canals using advanced rotary endodontics.",
+    title: "Micro-Endodontics",
+    desc: "Root canal therapy performed under high-magnification microscopes for superior success rates.",
+    icon: <Microscope className="h-8 w-8" />,
+    color: "bg-emerald-50 text-emerald-600"
+  },
+  {
+    title: "Full Mouth Rehab",
+    desc: "Comprehensive reconstruction of the bite and aesthetics for complex restorative cases.",
     icon: <HeartPulse className="h-8 w-8" />,
     color: "bg-rose-50 text-rose-600"
   },
   {
-    title: "Teeth Whitening",
-    desc: "Professional laser whitening for a brighter smile in just 45 minutes.",
+    title: "Laser Periodontics",
+    desc: "Minimally invasive gum contouring and treatment using advanced Biolase technology.",
     icon: <Zap className="h-8 w-8" />,
     color: "bg-amber-50 text-amber-600"
-  },
-  {
-    title: "Digital X-Rays",
-    desc: "Ultra-low radiation diagnostics for precise and safe treatment planning.",
-    icon: <Microscope className="h-8 w-8" />,
-    color: "bg-emerald-50 text-emerald-600"
   }
 ];
 
@@ -49,13 +49,13 @@ const Services = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
           <div className="max-w-2xl space-y-4">
-            <h2 className="text-4xl font-bold text-slate-900 tracking-tight">Comprehensive Care for Every Smile</h2>
+            <h2 className="text-4xl font-bold text-slate-900 tracking-tight">Specialized Clinical Protocols</h2>
             <p className="text-lg text-slate-600">
-              We offer a full spectrum of dental services, from routine checkups to complex restorative procedures, all under one roof.
+              We focus on high-complexity restorative and aesthetic cases that require a multidisciplinary approach.
             </p>
           </div>
           <a href="#contact" className="text-slate-900 font-bold border-b-2 border-slate-900 pb-1 hover:text-slate-600 hover:border-slate-600 transition-all">
-            View All Services
+            View Clinical Portfolio
           </a>
         </div>
 
@@ -73,7 +73,7 @@ const Services = () => {
                   </p>
                 </div>
                 <button className="text-sm font-bold text-slate-900 group-hover:translate-x-2 transition-transform flex items-center gap-2">
-                  Learn More <span>→</span>
+                  Technical Details <span>→</span>
                 </button>
               </CardContent>
             </Card>

@@ -7,16 +7,16 @@ import { showSuccess } from '@/utils/toast';
 
 const steps = [
   {
-    question: "What is your primary goal?",
-    options: ["Whiter Smile", "Straighter Teeth", "Replace Missing Teeth", "Full Transformation"]
+    question: "What is your primary clinical concern?",
+    options: ["Aesthetic Enhancement", "Functional Restoration", "Missing Tooth Replacement", "Full Mouth Reconstruction"]
   },
   {
-    question: "How soon would you like to start?",
-    options: ["Immediately", "Within 1 month", "Just researching", "Special event coming up"]
+    question: "What is your desired timeline for completion?",
+    options: ["Urgent (Special Event)", "Standard (1-3 Months)", "Long-term Planning", "Just Researching"]
   },
   {
-    question: "Have you had cosmetic work before?",
-    options: ["Yes, looking to upgrade", "No, this is my first time", "Only routine checkups"]
+    question: "Have you had previous complex dental work?",
+    options: ["Yes, looking for revision", "No, this is my first major case", "Only routine maintenance"]
   }
 ];
 
@@ -32,7 +32,7 @@ const SmileAssessment = () => {
         setCurrentStep(currentStep + 1);
       } else {
         setIsFinished(true);
-        showSuccess("Assessment complete! Our specialist will review your profile.");
+        showSuccess("Analysis request received. A clinical coordinator will contact you.");
       }
       setIsAnimating(false);
     }, 300);
@@ -45,18 +45,18 @@ const SmileAssessment = () => {
           <div className="space-y-8">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-xs font-bold tracking-widest uppercase">
               <Sparkles size={14} className="text-amber-400" />
-              <span>Exclusive Digital Tool</span>
+              <span>Clinical Triage Tool</span>
             </div>
             <h2 className="text-5xl lg:text-6xl font-bold leading-tight">
-              Start Your <br />
-              <span className="text-slate-500">Virtual Consultation.</span>
+              Preliminary <br />
+              <span className="text-slate-500">Aesthetic Analysis.</span>
             </h2>
             <p className="text-xl text-slate-400 leading-relaxed">
-              Answer 3 simple questions to receive a personalized treatment plan and a priority booking slot.
+              Provide your clinical history to receive a tailored diagnostic overview and priority consultation slot.
             </p>
             
             <div className="space-y-4 pt-4">
-              {["Personalized Treatment Plan", "Priority Appointment Access", "Direct Specialist Review"].map((item, i) => (
+              {["Specialist Case Review", "Predictable Treatment Roadmap", "Direct Clinical Coordination"].map((item, i) => (
                 <div key={i} className="flex items-center gap-3">
                   <CheckCircle2 className="text-emerald-500" size={20} />
                   <span className="text-slate-300 font-medium">{item}</span>
@@ -70,7 +70,7 @@ const SmileAssessment = () => {
               {!isFinished ? (
                 <div className={`space-y-8 transition-all duration-300 ${isAnimating ? 'opacity-0 translate-x-4' : 'opacity-100 translate-x-0'}`}>
                   <div className="flex justify-between items-center">
-                    <span className="text-xs font-bold text-slate-400 tracking-widest uppercase">Step 0{currentStep + 1} / 03</span>
+                    <span className="text-xs font-bold text-slate-400 tracking-widest uppercase">Phase 0{currentStep + 1} / 03</span>
                     <div className="flex gap-1">
                       {[0, 1, 2].map((i) => (
                         <div key={i} className={`h-1 w-8 rounded-full transition-colors ${i <= currentStep ? 'bg-slate-900' : 'bg-slate-100'}`} />
@@ -98,14 +98,13 @@ const SmileAssessment = () => {
                   <div className="w-20 h-20 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-6">
                     <CheckCircle2 size={40} />
                   </div>
-                  <h3 className="text-3xl font-bold">Profile Submitted</h3>
-                  <p className="text-slate-500">Our lead specialist will contact you within 2 hours to discuss your results.</p>
+                  <h3 className="text-3xl font-bold">Analysis Submitted</h3>
+                  <p className="text-slate-500">Our clinical coordinator will review your data and contact you within 2 business hours.</p>
                   <Button onClick={() => setIsFinished(false)} className="bg-slate-900 rounded-full px-10 h-14">Return to Home</Button>
                 </div>
               )}
             </div>
             
-            {/* Decorative background for the tool */}
             <div className="absolute -inset-4 bg-gradient-to-tr from-slate-800 to-slate-700 rounded-[50px] -z-10 blur-2xl opacity-50" />
           </div>
         </div>
