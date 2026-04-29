@@ -1,29 +1,29 @@
 "use client";
 
 import React from 'react';
-import { Microscope, Zap, Cpu, ShieldCheck } from 'lucide-react';
+import { ShieldCheck, Zap, Monitor, Sparkles } from 'lucide-react';
 
 const TechSection = () => {
   const techs = [
     {
-      icon: <Cpu className="h-8 w-8" />,
-      title: "AI-Driven Diagnostics",
-      desc: "We use artificial intelligence to detect issues 2 years before they become visible to the human eye."
-    },
-    {
-      icon: <Zap className="h-8 w-8" />,
-      title: "Laser Dentistry",
-      desc: "Painless, bloodless procedures with faster healing times using advanced Biolase technology."
-    },
-    {
-      icon: <Microscope className="h-8 w-8" />,
-      title: "3D Digital Scanning",
-      desc: "No more messy impressions. We create a perfect 3D map of your mouth in seconds."
+      icon: <Monitor className="h-8 w-8" />,
+      title: "Digital Diagnostics",
+      desc: "We use high-definition imaging to show you exactly what we see, ensuring you are fully informed before any treatment begins."
     },
     {
       icon: <ShieldCheck className="h-8 w-8" />,
-      title: "Guided Implant Surgery",
-      desc: "Computer-guided precision for dental implants that last a lifetime."
+      title: "Hospital-Grade Safety",
+      desc: "Our sterilization protocols exceed international standards, providing a safe and pristine environment for every procedure."
+    },
+    {
+      icon: <Zap className="h-8 w-8" />,
+      title: "Minimally Invasive Tools",
+      desc: "We invest in modern instruments designed to minimize discomfort and significantly reduce recovery time."
+    },
+    {
+      icon: <Sparkles className="h-8 w-8" />,
+      title: "Premium Materials",
+      desc: "We only use world-class ceramics and composites known for their durability and natural light-reflecting properties."
     }
   ];
 
@@ -33,11 +33,11 @@ const TechSection = () => {
         <div className="grid lg:grid-cols-2 gap-20 items-center">
           <div className="space-y-8">
             <h2 className="text-4xl lg:text-5xl font-bold text-slate-900 leading-tight">
-              The Future of Dentistry, <br />
-              <span className="text-slate-400">Available Today.</span>
+              Modern Standards. <br />
+              <span className="text-slate-400">Proven Results.</span>
             </h2>
             <p className="text-lg text-slate-600 leading-relaxed">
-              We invest in the world's most advanced dental technology to ensure your treatments are faster, safer, and completely painless.
+              Technology is only as good as the hands that use it. We combine advanced clinical tools with years of expertise to make your visit efficient and comfortable.
             </p>
             
             <div className="grid sm:grid-cols-2 gap-8">
@@ -55,13 +55,9 @@ const TechSection = () => {
             <div className="aspect-square rounded-[60px] overflow-hidden shadow-2xl">
               <img 
                 src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=800" 
-                alt="Advanced Dental Tech" 
+                alt="Modern Dental Clinic" 
                 className="w-full h-full object-cover"
               />
-            </div>
-            <div className="absolute -top-10 -right-10 bg-slate-900 text-white p-10 rounded-[40px] shadow-2xl hidden lg:block">
-              <p className="text-5xl font-bold mb-2">0%</p>
-              <p className="text-xs uppercase tracking-widest font-bold text-slate-400">Discomfort Rate</p>
             </div>
           </div>
         </div>
