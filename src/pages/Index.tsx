@@ -3,11 +3,10 @@
 import React from 'react';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
-import Process from '@/components/Process';
 import Services from '@/components/Services';
 import BeforeAfter from '@/components/BeforeAfter';
-import Experience from '@/components/Experience';
 import TechSection from '@/components/TechSection';
+import About from '@/components/About';
 import Testimonials from '@/components/Testimonials';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
@@ -15,31 +14,41 @@ import { MadeWithDyad } from "@/components/made-with-dyad";
 
 const Index = () => {
   return (
-    <div className="min-h-screen bg-[#FDFCFB] selection:bg-amber-700 selection:text-white">
+    <div className="min-h-screen bg-white selection:bg-slate-900 selection:text-white">
       <Navbar />
       <main>
         <Hero />
-        <Process />
         <Services />
         <BeforeAfter />
-        <Experience />
         <TechSection />
+        <About />
         <Testimonials />
         <Contact />
       </main>
       <Footer />
       <MadeWithDyad />
       
-      {/* Floating Concierge Button */}
+      {/* Floating WhatsApp Button for high conversion */}
       <a 
         href="https://wa.me/919876543210" 
         target="_blank" 
         rel="noopener noreferrer"
-        className="fixed bottom-8 right-8 z-50 bg-slate-900 text-white px-6 py-4 shadow-2xl hover:bg-amber-700 transition-all duration-300 flex items-center gap-3 group"
+        className="fixed bottom-8 right-8 z-50 bg-emerald-500 text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-transform duration-300 flex items-center justify-center group"
       >
-        <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
-        <span className="font-bold tracking-widest uppercase text-xs">
-          Private Concierge
+        <svg 
+          viewBox="0 0 24 24" 
+          width="28" 
+          height="28" 
+          stroke="currentColor" 
+          strokeWidth="2" 
+          fill="none" 
+          strokeLinecap="round" 
+          strokeLinejoin="round"
+        >
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 1 1-7.6-10.6 8.38 8.38 0 0 1 3.8.9L21 3z"></path>
+        </svg>
+        <span className="max-w-0 overflow-hidden group-hover:max-w-xs group-hover:ml-2 transition-all duration-500 font-bold whitespace-nowrap">
+          Book via WhatsApp
         </span>
       </a>
     </div>
