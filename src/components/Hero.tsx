@@ -16,9 +16,8 @@ const Hero = () => {
             </div>
             
             <h1 className="text-5xl lg:text-[90px] font-bold text-slate-900 leading-[0.95] lg:leading-[0.9] tracking-tighter">
-              A Smile That <br className="hidden sm:block" />
-              <span className="text-slate-400 italic font-light">Feels Like</span> <br />
-              You.
+              A Smile That <br />
+              <span className="text-slate-400 italic font-light">Feels Like You.</span>
             </h1>
             
             <p className="text-lg lg:text-xl text-slate-600 max-w-lg leading-relaxed font-medium">
