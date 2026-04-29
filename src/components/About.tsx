@@ -1,7 +1,7 @@
 "use client";
 
 import React from 'react';
-import { CheckCircle2, Users, Clock, MapPin } from 'lucide-react';
+import { CheckCircle2, Users, Clock, MapPin, Shield } from 'lucide-react';
 
 const About = () => {
   return (
