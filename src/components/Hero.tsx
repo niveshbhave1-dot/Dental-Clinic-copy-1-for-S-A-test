@@ -24,15 +24,18 @@ const Hero = () => {
               We specialize in natural-looking transformations that fit your face, your personality, and your life.
             </p>
             
-            <div className="flex flex-col sm:flex-row flex-wrap gap-4 lg:gap-6 pt-2">
-              <Button size="lg" className="bg-slate-900 hover:bg-slate-800 text-white rounded-full px-10 lg:px-12 h-14 lg:h-16 text-xs lg:text-sm tracking-widest uppercase shadow-2xl shadow-slate-200">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 lg:gap-8 pt-4">
+              <Button size="lg" className="w-full sm:w-auto bg-slate-900 hover:bg-slate-800 text-white rounded-full px-10 lg:px-12 h-14 lg:h-16 text-xs lg:text-sm tracking-widest uppercase shadow-2xl shadow-slate-200 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]">
                 Book Your Consultation
               </Button>
-              <button className="group flex items-center gap-4 text-xs lg:text-sm font-bold tracking-widest uppercase text-slate-900 py-2">
-                <span className="w-10 h-10 lg:w-12 lg:h-12 rounded-full border border-slate-200 flex items-center justify-center group-hover:bg-slate-900 group-hover:text-white transition-all duration-500">
-                  →
+              
+              <button className="group flex items-center gap-4 py-2 px-1 rounded-full transition-all duration-300 hover:bg-slate-100/50">
+                <span className="w-12 h-12 lg:w-14 lg:h-14 rounded-full border border-slate-200 flex items-center justify-center bg-white group-hover:bg-slate-900 group-hover:text-white group-hover:border-slate-900 transition-all duration-500 shadow-sm">
+                  <span className="text-lg group-hover:translate-x-1 transition-transform duration-300">→</span>
                 </span>
-                See Real Results
+                <span className="text-xs lg:text-sm font-bold tracking-widest uppercase text-slate-900">
+                  See Real Results
+                </span>
               </button>
             </div>
           </div>
