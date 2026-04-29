@@ -4,7 +4,10 @@ import React from 'react';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import Services from '@/components/Services';
+import BeforeAfter from '@/components/BeforeAfter';
+import TechSection from '@/components/TechSection';
 import About from '@/components/About';
+import Testimonials from '@/components/Testimonials';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import { MadeWithDyad } from "@/components/made-with-dyad";
@@ -16,7 +19,10 @@ const Index = () => {
       <main>
         <Hero />
         <Services />
+        <BeforeAfter />
+        <TechSection />
         <About />
+        <Testimonials />
         <Contact />
       </main>
       <Footer />
