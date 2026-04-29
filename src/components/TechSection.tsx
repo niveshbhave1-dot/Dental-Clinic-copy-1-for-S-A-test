@@ -32,7 +32,7 @@ const TechSection = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-20 items-center">
           <div className="space-y-8">
-            <h2 className="text-4xl lg:text-5xl font-bold text-slate-900 leading-tight">
+            <h2 className="text-4xl lg:text-6xl font-bold text-slate-900 leading-tight">
               Modern Standards. <br />
               <span className="text-slate-400">Proven Results.</span>
             </h2>

@@ -15,7 +15,7 @@ const Testimonials = () => {
               ))}
             </div>
           </div>
-          <h2 className="text-4xl font-bold text-slate-900">Trusted by Thousands</h2>
+          <h2 className="text-4xl lg:text-6xl font-bold text-slate-900 tracking-tight">Trusted by <br className="hidden sm:block" /> Thousands</h2>
           <p className="text-slate-500 max-w-xl">
             Our patients travel from across the country for the unique "Dental Studio" experience.
           </p>

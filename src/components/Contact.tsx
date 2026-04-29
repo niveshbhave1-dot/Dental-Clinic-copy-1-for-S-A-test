@@ -19,7 +19,7 @@ const Contact = () => {
         <div className="grid lg:grid-cols-2 gap-16">
           <div className="space-y-10">
             <div className="space-y-4">
-              <h2 className="text-4xl font-bold text-slate-900 tracking-tight">Get in Touch</h2>
+              <h2 className="text-4xl lg:text-6xl font-bold text-slate-900 tracking-tight">Get in <br className="hidden sm:block" /> Touch</h2>
               <p className="text-lg text-slate-600">
                 Ready for your transformation? Contact us today to book your consultation or ask any questions.
               </p>

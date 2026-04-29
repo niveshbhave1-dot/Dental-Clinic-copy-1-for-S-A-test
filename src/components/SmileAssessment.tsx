@@ -47,7 +47,7 @@ const SmileAssessment = () => {
               <Sparkles size={14} className="text-amber-400" />
               <span>Smile Discovery Tool</span>
             </div>
-            <h2 className="text-5xl lg:text-6xl font-bold leading-tight">
+            <h2 className="text-4xl lg:text-6xl font-bold leading-tight">
               Discover Your <br />
               <span className="text-slate-500">Perfect Smile.</span>
             </h2>

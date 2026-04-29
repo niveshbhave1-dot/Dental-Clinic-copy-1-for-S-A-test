@@ -38,7 +38,7 @@ const About = () => {
 
           <div className="space-y-8">
             <div className="space-y-4">
-              <h2 className="text-4xl font-bold text-slate-900 tracking-tight">A Different Kind of Dental Experience</h2>
+              <h2 className="text-4xl lg:text-6xl font-bold text-slate-900 tracking-tight">A Different Kind <br className="hidden sm:block" /> of Experience</h2>
               <p className="text-lg text-slate-600 leading-relaxed">
                 We believe that great dentistry is built on trust. Our clinic is a space where you are heard, your concerns are validated, and your treatment is never rushed.
               </p>

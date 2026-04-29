@@ -49,7 +49,7 @@ const Services = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
           <div className="max-w-2xl space-y-4">
-            <h2 className="text-4xl font-bold text-slate-900 tracking-tight">Modern Care, Human Touch</h2>
+            <h2 className="text-4xl lg:text-6xl font-bold text-slate-900 tracking-tight">Modern Care, <br className="hidden sm:block" /> Human Touch</h2>
             <p className="text-lg text-slate-600">
               We use the world's best technology so you can spend less time in the chair and more time smiling.
             </p>
