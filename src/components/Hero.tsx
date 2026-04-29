@@ -2,7 +2,6 @@
 
 import React from 'react';
 import { Button } from '@/components/ui/button';
-import { motion } from 'framer-motion';
 
 const Hero = () => {
   return (
@@ -10,12 +9,7 @@ const Hero = () => {
       <div className="max-w-7xl mx-auto px-6 w-full grid lg:grid-cols-12 gap-12 items-center">
         
         <div className="lg:col-span-7 z-10">
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="space-y-8"
-          >
+          <div className="space-y-8 animate-in fade-in slide-in-from-bottom-8 duration-1000 ease-out">
             <div className="flex items-center gap-4">
               <div className="h-[1px] w-12 bg-slate-300" />
               <span className="text-xs font-bold tracking-[0.3em] text-slate-400 uppercase">Est. 2012 • Luxury Dental Care</span>
@@ -42,34 +36,24 @@ const Hero = () => {
                 View Smile Gallery
               </button>
             </div>
-          </motion.div>
+          </div>
         </div>
 
         <div className="lg:col-span-5 relative">
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.2, delay: 0.2 }}
-            className="relative aspect-[4/5] rounded-[100px] overflow-hidden shadow-[0_80px_120px_-30px_rgba(0,0,0,0.2)]"
-          >
+          <div className="relative aspect-[4/5] rounded-[100px] overflow-hidden shadow-[0_80px_120px_-30px_rgba(0,0,0,0.2)] animate-in fade-in zoom-in-95 duration-1000 delay-200 fill-mode-both">
             <img 
               src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&q=80&w=800" 
               alt="Luxury Smile" 
               className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-slate-900/40 via-transparent to-transparent" />
-          </motion.div>
+          </div>
           
           {/* Floating Stats */}
-          <motion.div 
-            initial={{ x: 50, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            transition={{ delay: 0.8 }}
-            className="absolute -right-8 top-1/4 bg-white p-8 rounded-[40px] shadow-2xl border border-slate-50 hidden xl:block"
-          >
+          <div className="absolute -right-8 top-1/4 bg-white p-8 rounded-[40px] shadow-2xl border border-slate-50 hidden xl:block animate-in fade-in slide-in-from-right-8 duration-1000 delay-500 fill-mode-both">
             <p className="text-4xl font-bold text-slate-900">98%</p>
             <p className="text-[10px] font-bold text-slate-400 tracking-widest uppercase mt-1">Success Rate</p>
-          </motion.div>
+          </div>
         </div>
       </div>
 
