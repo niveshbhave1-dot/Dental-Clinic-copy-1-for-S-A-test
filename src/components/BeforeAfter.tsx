@@ -1,9 +1,8 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from 'react';
-import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
 
 const cases = [
   {
@@ -71,20 +70,20 @@ const ComparisonSlider = ({ before, after }: { before: string; after: string }) 
 
       {/* Slider Handle */}
       <div 
-        className="absolute inset-y-0 w-1 bg-white shadow-[0_0_15px_rgba(0,0,0,0.3)] z-10"
+        className="absolute inset-y-0 w-[2px] bg-white/50 backdrop-blur-sm z-10"
         style={{ left: `${sliderPos}%` }}
       >
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 bg-white rounded-full shadow-xl flex items-center justify-center">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 bg-white rounded-full shadow-2xl flex items-center justify-center border border-slate-100">
           <div className="flex gap-1">
-            <ChevronLeft size={14} className="text-slate-400" />
-            <ChevronRight size={14} className="text-slate-400" />
+            <ChevronLeft size={16} className="text-slate-400" />
+            <ChevronRight size={16} className="text-slate-400" />
           </div>
         </div>
       </div>
 
       {/* Labels */}
-      <div className="absolute bottom-6 left-6 bg-black/20 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-bold text-white uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">Before</div>
-      <div className="absolute bottom-6 right-6 bg-emerald-500/80 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-bold text-white uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">After</div>
+      <div className="absolute top-6 left-6 bg-white/10 backdrop-blur-md border border-white/20 px-4 py-1.5 rounded-full text-[10px] font-bold text-white uppercase tracking-widest">Before</div>
+      <div className="absolute top-6 right-6 bg-white/10 backdrop-blur-md border border-white/20 px-4 py-1.5 rounded-full text-[10px] font-bold text-white uppercase tracking-widest">After</div>
     </div>
   );
 };
@@ -93,61 +92,63 @@ const BeforeAfter = () => {
   return (
     <section id="results" className="py-32 bg-slate-50 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-16 gap-8">
-          <div className="max-w-2xl space-y-4">
-            <div className="inline-flex items-center gap-2 text-slate-400 text-[10px] font-bold tracking-[0.2em] uppercase">
-              <div className="h-[1px] w-8 bg-slate-300" />
-              Clinical Excellence
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-20 gap-8">
+          <div className="max-w-2xl space-y-6">
+            <div className="inline-flex items-center gap-3 text-slate-400 text-[10px] font-bold tracking-[0.3em] uppercase">
+              <Sparkles size={14} className="text-amber-400" />
+              Clinical Artistry
             </div>
-            <h2 className="text-4xl lg:text-6xl font-bold text-slate-900 tracking-tight">
+            <h2 className="text-4xl lg:text-6xl font-bold text-slate-900 tracking-tight leading-[1.1]">
               Real Results. <br />
               <span className="text-slate-400">Proven Transformations.</span>
             </h2>
           </div>
           <p className="text-lg text-slate-500 max-w-md leading-relaxed">
-            Every smile we create is a balance of clinical precision and artistic vision. Slide to see the difference.
+            Every smile we create is a balance of clinical precision and artistic vision. Slide to see the difference our signature approach makes.
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16">
           {cases.map((item, index) => (
-            <div key={index} className="group space-y-6">
-              <div className="rounded-[40px] overflow-hidden shadow-2xl shadow-slate-200 bg-white border border-slate-100">
+            <div key={index} className="group space-y-8">
+              <div className="rounded-[40px] overflow-hidden shadow-2xl shadow-slate-200 bg-white border border-slate-100 transition-transform duration-500 group-hover:scale-[1.01]">
                 <ComparisonSlider before={item.before} after={item.after} />
               </div>
               
-              <div className="px-4 space-y-3">
-                <div className="flex items-center gap-3">
-                  <span className="text-[10px] font-bold text-emerald-600 uppercase tracking-widest bg-emerald-50 px-3 py-1 rounded-full">
+              <div className="px-4 space-y-4">
+                <div className="flex items-center gap-4">
+                  <span className="text-[10px] font-bold text-slate-900 uppercase tracking-widest bg-white border border-slate-100 px-4 py-1.5 rounded-full shadow-sm">
                     {item.category}
                   </span>
-                  <div className="h-[1px] flex-1 bg-slate-100" />
+                  <div className="h-[1px] flex-1 bg-slate-200" />
                 </div>
                 <h3 className="text-2xl font-bold text-slate-900">{item.title}</h3>
                 <p className="text-slate-500 leading-relaxed">{item.desc}</p>
-                <button className="flex items-center gap-2 text-sm font-bold text-slate-900 group/btn">
+                <button className="flex items-center gap-3 text-sm font-bold text-slate-900 group/btn">
                   View Case Details 
-                  <ArrowRight size={16} className="transition-transform group-hover/btn:translate-x-1" />
+                  <div className="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center group-hover/btn:bg-slate-900 group-hover/btn:text-white transition-all">
+                    <ArrowRight size={14} />
+                  </div>
                 </button>
               </div>
             </div>
           ))}
         </div>
 
-        <div className="mt-24 p-12 rounded-[40px] bg-slate-900 text-white relative overflow-hidden">
-          <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
-            <div className="text-center lg:text-left space-y-2">
-              <h3 className="text-3xl font-bold">Ready for your transformation?</h3>
-              <p className="text-slate-400">Join 500+ patients who found their perfect smile.</p>
+        <div className="mt-24 p-12 lg:p-20 rounded-[60px] bg-slate-900 text-white relative overflow-hidden">
+          <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-12">
+            <div className="text-center lg:text-left space-y-4">
+              <h3 className="text-3xl lg:text-4xl font-bold tracking-tight">Ready for your transformation?</h3>
+              <p className="text-slate-400 text-lg">Join 500+ patients who found their perfect smile at The Dental Studio.</p>
             </div>
-            <Button size="lg" className="bg-white text-slate-900 hover:bg-slate-100 rounded-2xl px-10 h-16 text-sm font-bold tracking-widest uppercase transition-all">
+            <Button size="lg" className="bg-white text-slate-900 hover:bg-slate-100 rounded-2xl px-12 h-16 text-sm font-bold tracking-widest uppercase transition-all shadow-xl shadow-black/20">
               Book Your Consultation
             </Button>
           </div>
           
-          {/* Decorative background pattern */}
-          <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -mr-32 -mt-32 blur-3xl" />
-          <div className="absolute bottom-0 left-0 w-64 h-64 bg-emerald-500/10 rounded-full -ml-32 -mb-32 blur-3xl" />
+          {/* Decorative background elements */}
+          <div className="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full -mr-48 -mt-48 blur-3xl" />
+          <div className="absolute bottom-0 left-0 w-96 h-96 bg-emerald-500/10 rounded-full -ml-48 -mb-48 blur-3xl" />
         </div>
       </div>
     </section>
