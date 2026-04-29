@@ -1,8 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from 'react';
-import { Button } from '@/components/ui/button';
-import { ArrowRight, ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Sparkles, ArrowRight } from 'lucide-react';
 
 const cases = [
   {
@@ -133,22 +132,6 @@ const BeforeAfter = () => {
               </div>
             </div>
           ))}
-        </div>
-
-        <div className="mt-24 p-12 lg:p-20 rounded-[60px] bg-slate-900 text-white relative overflow-hidden">
-          <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-12">
-            <div className="text-center lg:text-left space-y-4">
-              <h3 className="text-3xl lg:text-4xl font-bold tracking-tight">Ready for your transformation?</h3>
-              <p className="text-slate-400 text-lg">Join 500+ patients who found their perfect smile at The Dental Studio.</p>
-            </div>
-            <Button size="lg" className="bg-white text-slate-900 hover:bg-slate-100 rounded-2xl px-12 h-16 text-sm font-bold tracking-widest uppercase transition-all shadow-xl shadow-black/20">
-              Book Your Consultation
-            </Button>
-          </div>
-          
-          {/* Decorative background elements */}
-          <div className="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full -mr-48 -mt-48 blur-3xl" />
-          <div className="absolute bottom-0 left-0 w-96 h-96 bg-emerald-500/10 rounded-full -ml-48 -mb-48 blur-3xl" />
         </div>
       </div>
     </section>
