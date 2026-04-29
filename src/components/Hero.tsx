@@ -15,8 +15,8 @@ const Hero = () => {
               <span className="text-[10px] lg:text-xs font-bold tracking-[0.3em] text-slate-400 uppercase">The Dental Studio • City Center</span>
             </div>
             
-            <h1 className="text-4xl sm:text-5xl lg:text-[90px] font-bold text-slate-900 leading-[0.95] lg:leading-[0.9] tracking-tighter">
-              A Smile That <br />
+            <h1 className="text-5xl lg:text-[90px] font-bold text-slate-900 leading-[0.95] lg:leading-[0.9] tracking-tighter">
+              A Smile That <br className="hidden sm:block" />
               <span className="text-slate-400 italic font-light">Feels Like</span> <br />
               You.
             </h1>
