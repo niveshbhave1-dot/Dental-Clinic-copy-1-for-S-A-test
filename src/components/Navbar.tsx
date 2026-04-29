@@ -1,9 +1,16 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Phone } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+
+const navLinks = [
+  { name: 'Services', href: '#services' },
+  { name: 'The Clinic', href: '#the-clinic' },
+  { name: 'Results', href: '#results' },
+  { name: 'Contact', href: '#contact' }
+];
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -21,7 +28,7 @@ const Navbar = () => {
       scrolled ? "bg-white/80 backdrop-blur-xl border-b border-slate-100 py-3" : "bg-transparent"
     )}>
       <div className="max-w-7xl mx-auto flex justify-between items-center">
-        <div className="flex items-center gap-3 group cursor-pointer">
+        <a href="#home" className="flex items-center gap-3 group cursor-pointer">
           <div className="w-10 h-10 bg-slate-900 flex items-center justify-center rounded-full transition-transform duration-500 group-hover:rotate-[360deg]">
             <span className="text-white font-serif text-xl">S</span>
           </div>
@@ -29,35 +36,49 @@ const Navbar = () => {
             <span className="text-lg font-bold tracking-[0.2em] text-slate-900 leading-none">STUDIO</span>
             <span className="text-[10px] font-medium text-slate-400 tracking-[0.4em] uppercase">Dental Excellence</span>
           </div>
-        </div>
+        </a>
         
         <div className="hidden md:flex items-center gap-10">
-          {['Services', 'The Clinic', 'Results', 'Contact'].map((item) => (
+          {navLinks.map((item) => (
             <a 
-              key={item} 
-              href={`#${item.toLowerCase().replace(' ', '-')}`} 
+              key={item.name} 
+              href={item.href} 
               className="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors tracking-widest uppercase"
             >
-              {item}
+              {item.name}
             </a>
           ))}
-          <Button className="bg-slate-900 hover:bg-slate-800 text-white rounded-full px-8 h-12 text-xs tracking-widest uppercase shadow-2xl shadow-slate-200">
-            Book Your Visit
+          <Button asChild className="bg-slate-900 hover:bg-slate-800 text-white rounded-full px-8 h-12 text-xs tracking-widest uppercase shadow-2xl shadow-slate-200">
+            <a href="#contact">Book Your Visit</a>
           </Button>
         </div>
 
-        <button onClick={() => setIsOpen(!isOpen)} className="md:hidden text-slate-900">
+        <button 
+          onClick={() => setIsOpen(!isOpen)} 
+          className="md:hidden text-slate-900 p-2"
+          aria-label={isOpen ? "Close menu" : "Open menu"}
+          aria-expanded={isOpen}
+        >
           {isOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="absolute top-full left-0 right-0 bg-white border-b border-slate-100 p-8 space-y-6 animate-in fade-in slide-in-from-top-4 duration-300">
-          {['Services', 'The Clinic', 'Results', 'Contact'].map((item) => (
-            <a key={item} href="#" className="block text-2xl font-bold text-slate-900" onClick={() => setIsOpen(false)}>{item}</a>
+        <div className="absolute top-full left-0 right-0 bg-white border-b border-slate-100 p-8 space-y-6 animate-in fade-in slide-in-from-top-4 duration-300 shadow-xl">
+          {navLinks.map((item) => (
+            <a 
+              key={item.name} 
+              href={item.href} 
+              className="block text-2xl font-bold text-slate-900" 
+              onClick={() => setIsOpen(false)}
+            >
+              {item.name}
+            </a>
           ))}
-          <Button className="w-full bg-slate-900 h-14 rounded-full text-lg">Book Appointment</Button>
+          <Button asChild className="w-full bg-slate-900 h-14 rounded-full text-lg">
+            <a href="#contact" onClick={() => setIsOpen(false)}>Book Appointment</a>
+          </Button>
         </div>
       )}
     </nav>
