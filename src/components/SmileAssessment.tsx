@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { CheckCircle2, ArrowRight, Sparkles } from 'lucide-react';
+import { CheckCircle2, ArrowRight, Sparkles, Wand2 } from 'lucide-react';
 import { showSuccess } from '@/utils/toast';
 
 const steps = [
@@ -39,73 +39,108 @@ const SmileAssessment = () => {
   };
 
   return (
-    <section className="py-32 bg-slate-900 text-white overflow-hidden">
+    <section className="py-32 bg-slate-950 relative overflow-hidden">
+      {/* Decorative Background Elements */}
+      <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-blue-500/10 rounded-full blur-[120px] -z-10" />
+      <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-emerald-500/10 rounded-full blur-[120px] -z-10" />
+
       <div className="max-w-7xl mx-auto px-6">
-        <div className="grid lg:grid-cols-2 gap-20 items-center">
-          <div className="space-y-8">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-xs font-bold tracking-widest uppercase">
-              <Sparkles size={14} className="text-amber-400" />
-              <span>Smile Discovery Tool</span>
+        <div className="grid lg:grid-cols-2 gap-24 items-center">
+          <div className="space-y-10">
+            <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-amber-400 text-xs font-bold tracking-[0.2em] uppercase backdrop-blur-sm">
+              <Wand2 size={14} />
+              <span>Interactive Discovery</span>
             </div>
-            <h2 className="text-4xl lg:text-6xl font-bold leading-tight">
-              Discover Your <br />
-              <span className="text-slate-500">Perfect Smile.</span>
-            </h2>
-            <p className="text-xl text-slate-400 leading-relaxed">
-              Answer 3 quick questions to help us understand your goals. We'll provide a personalized recommendation for your journey.
-            </p>
             
-            <div className="space-y-4 pt-4">
-              {["Personalized Recommendations", "No-Pressure Consultation", "Expert Guidance"].map((item, i) => (
-                <div key={i} className="flex items-center gap-3">
-                  <CheckCircle2 className="text-emerald-500" size={20} />
-                  <span className="text-slate-300 font-medium">{item}</span>
+            <div className="space-y-6">
+              <h2 className="text-5xl lg:text-7xl font-bold text-white leading-[1.1] tracking-tight">
+                Your Future <br />
+                <span className="text-slate-500 italic font-serif">Smile, Visualized.</span>
+              </h2>
+              <p className="text-xl text-slate-400 leading-relaxed max-w-lg">
+                Take a moment to define your goals. Our specialists use these insights to craft a treatment plan as unique as your signature.
+              </p>
+            </div>
+            
+            <div className="grid gap-6">
+              {[
+                { title: "Precision Planning", desc: "Tailored to your facial symmetry." },
+                { title: "Expert Consultation", desc: "Direct access to lead specialists." }
+              ].map((item, i) => (
+                <div key={i} className="flex gap-4 items-start group">
+                  <div className="mt-1 w-6 h-6 rounded-full bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400 group-hover:bg-emerald-500 group-hover:text-white transition-all duration-500">
+                    <CheckCircle2 size={14} />
+                  </div>
+                  <div>
+                    <h4 className="text-white font-bold">{item.title}</h4>
+                    <p className="text-slate-500 text-sm">{item.desc}</p>
+                  </div>
                 </div>
               ))}
             </div>
           </div>
 
           <div className="relative">
-            <div className="bg-white rounded-[40px] p-10 lg:p-16 text-slate-900 shadow-2xl relative z-10 min-h-[500px] flex flex-col justify-center">
+            <div className="bg-white/[0.03] backdrop-blur-2xl rounded-[60px] border border-white/10 p-8 lg:p-16 shadow-2xl relative z-10 min-h-[600px] flex flex-col">
               {!isFinished ? (
-                <div className={`space-y-8 transition-all duration-300 ${isAnimating ? 'opacity-0 translate-x-4' : 'opacity-100 translate-x-0'}`}>
-                  <div className="flex justify-between items-center">
-                    <span className="text-xs font-bold text-slate-400 tracking-widest uppercase">Question 0{currentStep + 1} / 03</span>
-                    <div className="flex gap-1">
-                      {[0, 1, 2].map((i) => (
-                        <div key={i} className={`h-1 w-8 rounded-full transition-colors ${i <= currentStep ? 'bg-slate-900' : 'bg-slate-100'}`} />
-                      ))}
+                <div className={`flex-1 flex flex-col transition-all duration-500 ${isAnimating ? 'opacity-0 scale-95' : 'opacity-100 scale-100'}`}>
+                  <div className="flex justify-between items-center mb-12">
+                    <div className="space-y-1">
+                      <p className="text-[10px] font-bold text-slate-500 tracking-[0.3em] uppercase">Step 0{currentStep + 1}</p>
+                      <div className="flex gap-1.5">
+                        {[0, 1, 2].map((i) => (
+                          <div key={i} className={`h-1 w-10 rounded-full transition-all duration-500 ${i <= currentStep ? 'bg-amber-400' : 'bg-white/10'}`} />
+                        ))}
+                      </div>
                     </div>
+                    <Sparkles className="text-amber-400/50" size={20} />
                   </div>
                   
-                  <h3 className="text-3xl font-bold">{steps[currentStep].question}</h3>
+                  <h3 className="text-3xl lg:text-4xl font-bold text-white mb-10 leading-tight">
+                    {steps[currentStep].question}
+                  </h3>
                   
-                  <div className="grid gap-4">
+                  <div className="grid gap-4 mt-auto">
                     {steps[currentStep].options.map((option, i) => (
                       <button 
                         key={i}
                         onClick={handleNext}
-                        className="w-full text-left p-6 rounded-2xl border border-slate-100 hover:border-slate-900 hover:bg-slate-50 transition-all group flex justify-between items-center"
+                        className="w-full text-left p-6 rounded-[24px] bg-white/5 border border-white/5 hover:border-amber-400/50 hover:bg-white/10 transition-all group flex justify-between items-center"
                       >
-                        <span className="font-bold text-slate-700">{option}</span>
-                        <ArrowRight size={18} className="opacity-0 group-hover:opacity-100 transition-opacity" />
+                        <span className="font-medium text-slate-300 group-hover:text-white transition-colors">{option}</span>
+                        <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-amber-400 group-hover:text-slate-950 transition-all">
+                          <ArrowRight size={16} />
+                        </div>
                       </button>
                     ))}
                   </div>
                 </div>
               ) : (
-                <div className="text-center space-y-6 py-10 animate-in zoom-in-95 duration-500">
-                  <div className="w-20 h-20 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-6">
-                    <CheckCircle2 size={40} />
+                <div className="flex-1 flex flex-col items-center justify-center text-center space-y-8 py-10 animate-in zoom-in-95 duration-700">
+                  <div className="relative">
+                    <div className="absolute inset-0 bg-emerald-500 blur-3xl opacity-20 animate-pulse" />
+                    <div className="w-24 h-24 bg-emerald-500 text-white rounded-full flex items-center justify-center relative z-10 shadow-2xl shadow-emerald-500/20">
+                      <CheckCircle2 size={48} />
+                    </div>
                   </div>
-                  <h3 className="text-3xl font-bold">Almost There!</h3>
-                  <p className="text-slate-500">We've received your preferences. Our team will contact you shortly to discuss your options.</p>
-                  <Button onClick={() => setIsFinished(false)} className="bg-slate-900 rounded-full px-10 h-14">Back to Home</Button>
+                  <div className="space-y-4">
+                    <h3 className="text-4xl font-bold text-white">Discovery Complete</h3>
+                    <p className="text-slate-400 max-w-xs mx-auto leading-relaxed">
+                      We've analyzed your preferences. A concierge will contact you within 24 hours to discuss your path forward.
+                    </p>
+                  </div>
+                  <Button 
+                    onClick={() => setIsFinished(false)} 
+                    className="bg-white text-slate-950 hover:bg-slate-200 rounded-full px-12 h-16 text-lg font-bold transition-all hover:scale-105"
+                  >
+                    Return to Studio
+                  </Button>
                 </div>
               )}
             </div>
             
-            <div className="absolute -inset-4 bg-gradient-to-tr from-slate-800 to-slate-700 rounded-[50px] -z-10 blur-2xl opacity-50" />
+            {/* Decorative Ring */}
+            <div className="absolute -inset-10 border border-white/5 rounded-[80px] -z-10 pointer-events-none" />
           </div>
         </div>
       </div>
