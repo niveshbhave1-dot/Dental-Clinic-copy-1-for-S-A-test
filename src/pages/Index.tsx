@@ -13,7 +13,7 @@ import Testimonials from '@/components/Testimonials';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import WhatsAppFAB from '@/components/WhatsAppFAB';
-import { MadeWithDyad } from "@/components/made-with-dyad";
+import BottomDock from '@/components/BottomDock';
 
 const Index = () => {
   return (
@@ -31,7 +31,7 @@ const Index = () => {
         <Contact />
       </main>
       <Footer />
-      <MadeWithDyad />
+      <BottomDock />
       <WhatsAppFAB />
     </div>
   );
