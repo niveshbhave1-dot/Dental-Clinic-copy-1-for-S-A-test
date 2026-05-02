@@ -4,25 +4,13 @@ import React from 'react';
 
 const BottomDock = () => {
   return (
-    <div className="relative bg-slate-950 py-12 overflow-hidden border-t border-white/5">
-      {/* Ambient glow specifically positioned for the FAB landing */}
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-blue-600/10 rounded-full blur-[100px] translate-x-1/3 translate-y-1/3 pointer-events-none" />
+    <div className="relative h-32 bg-[#FAF9F6] flex items-center justify-end px-8 overflow-hidden border-t border-slate-100">
+      {/* The "Landing Pad" visual - a subtle architectural anchor */}
+      <div className="absolute bottom-0 right-0 w-48 h-48 bg-slate-900/[0.02] rounded-full translate-x-1/4 translate-y-1/4 border border-slate-900/5" />
       
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
-        <div className="flex flex-col items-center md:items-start">
-          <span className="text-[10px] font-bold text-blue-500 tracking-[0.4em] uppercase mb-2">Status</span>
-          <div className="flex items-center gap-2">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-            </span>
-            <span className="text-slate-400 text-xs font-medium">Consultants available for immediate chat</span>
-          </div>
-        </div>
-
-        <div className="hidden lg:block text-right mr-32">
-          <p className="text-white/10 text-4xl font-serif italic select-none">Your journey starts here.</p>
-        </div>
+      <div className="relative z-10 flex flex-col items-end opacity-30 select-none">
+        <span className="text-[9px] font-bold text-slate-900 tracking-[0.5em] uppercase mb-1">Direct Line</span>
+        <div className="w-12 h-[1px] bg-slate-900/20" />
       </div>
     </div>
   );
