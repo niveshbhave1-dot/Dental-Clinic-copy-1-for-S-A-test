@@ -68,7 +68,7 @@ const Testimonials = () => {
             <span className="text-[10px] font-bold text-slate-900 tracking-widest uppercase ml-2">4.9/5 Google Rating</span>
           </div>
           
-          <h2 className="text-5xl lg:text-7xl font-bold text-slate-900 tracking-tight leading-[1.1]">
+          <h2 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-slate-900 tracking-tight leading-[1.1]">
             Voices of <br />
             <span className="text-slate-400 italic font-serif">Transformation.</span>
           </h2>
