@@ -53,7 +53,7 @@ const Contact = () => {
               <div className="absolute -inset-1 bg-gradient-to-r from-emerald-500 to-teal-500 rounded-[32px] lg:rounded-[40px] blur opacity-10 group-hover:opacity-20 transition duration-1000" />
               <div className="relative p-8 lg:p-10 bg-emerald-50/50 rounded-[32px] lg:rounded-[40px] border border-emerald-100/50 flex flex-col sm:flex-row items-center gap-6 lg:gap-8">
                 <div className="bg-emerald-500 w-14 h-14 lg:w-16 lg:h-16 rounded-2xl flex items-center justify-center text-white shadow-xl shadow-emerald-500/20 shrink-0">
-                  <MessageSquare size={24} lg:size={28} />
+                  <MessageSquare className="w-6 h-6 lg:w-7 lg:h-7" />
                 </div>
                 <div className="flex-1 text-center sm:text-left space-y-1">
                   <h3 className="text-lg lg:text-xl font-bold text-emerald-900">WhatsApp Concierge</h3>
