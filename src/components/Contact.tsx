@@ -15,7 +15,7 @@ const Contact = () => {
 
   return (
     <section id="contact" className="py-32 bg-white">
-      <div className="max-w-7xl mx-auto px-6">
+      <div className="max-w-7xl mx-auto px-6 md:px-20">
         <div className="grid lg:grid-cols-12 gap-20">
           {/* Left Column: Info & Concierge */}
           <div className="lg:col-span-5 space-y-16">

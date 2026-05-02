@@ -6,7 +6,7 @@ import { Stethoscope, Instagram, Facebook, Linkedin } from 'lucide-react';
 const Footer = () => {
   return (
     <footer className="bg-slate-900 text-white py-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-6 md:px-20">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
           <div className="col-span-1 md:col-span-1 space-y-6">
             <div className="flex items-center gap-2">

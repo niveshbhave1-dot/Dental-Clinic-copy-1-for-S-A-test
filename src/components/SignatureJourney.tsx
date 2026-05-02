@@ -23,7 +23,7 @@ const steps = [
 const SignatureJourney = () => {
   return (
     <section className="py-32 bg-white">
-      <div className="max-w-7xl mx-auto px-6">
+      <div className="max-w-7xl mx-auto px-6 md:px-20">
         <div className="text-center mb-24 space-y-4">
           <h2 className="text-xs font-bold tracking-[0.4em] text-slate-400 uppercase">Your Experience</h2>
           <p className="text-4xl lg:text-6xl font-bold text-slate-900 tracking-tight">Simple. Seamless. <br className="hidden sm:block" /> Life-Changing.</p>

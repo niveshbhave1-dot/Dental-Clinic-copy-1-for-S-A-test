@@ -29,7 +29,7 @@ const TechSection = () => {
 
   return (
     <section className="py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-6 md:px-20">
         <div className="grid lg:grid-cols-2 gap-20 items-center">
           <div className="space-y-8">
             <h2 className="text-4xl lg:text-6xl font-bold text-slate-900 leading-tight">

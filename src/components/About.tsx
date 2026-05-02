@@ -6,7 +6,7 @@ import { CheckCircle2, Heart, Shield, Star } from 'lucide-react';
 const About = () => {
   return (
     <section id="the-clinic" className="py-24 bg-slate-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-6 md:px-20">
         <div className="grid lg:grid-cols-2 gap-20 items-center">
           <div className="relative">
             <div className="grid grid-cols-2 gap-4">

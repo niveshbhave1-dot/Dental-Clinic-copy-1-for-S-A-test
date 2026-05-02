@@ -6,7 +6,7 @@ import { Star, Quote } from 'lucide-react';
 const Testimonials = () => {
   return (
     <section className="py-24 bg-slate-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-6 md:px-20">
         <div className="flex flex-col items-center text-center mb-16 space-y-4">
           <div className="bg-white p-3 rounded-2xl shadow-sm border border-slate-100">
             <div className="flex gap-1">
