@@ -1,7 +1,7 @@
 "use client";
 
 import React from 'react';
-import { Star, Quote, CheckCircle2 } from 'lucide-react';
+import { Star, Quote, CheckCircle2, ArrowRight } from 'lucide-react';
 
 const testimonials = [
   {
@@ -120,13 +120,32 @@ const Testimonials = () => {
           ))}
         </div>
 
-        <div className="mt-20 text-center">
-          <button className="inline-flex items-center gap-3 text-slate-900 font-bold hover:gap-5 transition-all group">
-            <span className="border-b-2 border-slate-900 pb-1">Read all 1,200+ reviews</span>
-            <div className="w-10 h-10 rounded-full bg-slate-900 text-white flex items-center justify-center group-hover:scale-110 transition-transform">
-              <Star size={16} />
+        <div className="mt-24 flex flex-col items-center">
+          <div className="bg-white/50 backdrop-blur-sm border border-slate-100 p-8 lg:p-12 rounded-[40px] flex flex-col items-center gap-8 max-w-2xl w-full text-center">
+            <div className="flex -space-x-3">
+              {testimonials.slice(0, 5).map((item, i) => (
+                <img 
+                  key={i}
+                  src={item.image} 
+                  alt="" 
+                  className="w-12 h-12 rounded-full border-4 border-white object-cover shadow-sm"
+                />
+              ))}
+              <div className="w-12 h-12 rounded-full bg-slate-900 border-4 border-white flex items-center justify-center text-[10px] font-bold text-white shadow-sm">
+                +1.2k
+              </div>
             </div>
-          </button>
+            
+            <div className="space-y-3">
+              <p className="text-slate-900 font-bold text-2xl lg:text-3xl tracking-tight">Join our community of happy smiles</p>
+              <p className="text-slate-500 text-lg">Experience the gold standard in modern dentistry with over 1,200+ verified reviews.</p>
+            </div>
+
+            <button className="group relative inline-flex items-center justify-center px-10 py-5 font-bold text-white transition-all duration-300 bg-slate-900 rounded-2xl hover:bg-slate-800 hover:scale-[1.02] active:scale-[0.98] shadow-lg shadow-slate-200">
+              Read all 1,200+ reviews
+              <ArrowRight className="ml-3 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+            </button>
+          </div>
         </div>
       </div>
     </section>
