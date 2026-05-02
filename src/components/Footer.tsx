@@ -13,11 +13,11 @@ const Footer = () => {
         {/* Top CTA Section */}
         <div className="relative group mb-24">
           <div className="absolute -inset-1 bg-gradient-to-r from-blue-500/20 to-cyan-500/20 rounded-[32px] lg:rounded-[40px] blur-xl opacity-50 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
-          <div className="relative bg-white/[0.03] backdrop-blur-xl border border-white/10 rounded-[32px] lg:rounded-[40px] p-8 lg:p-16 flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-12 overflow-hidden">
+          <div className="relative bg-white/[0.03] backdrop-blur-xl border border-white/10 rounded-[32px] lg:rounded-[40px] p-8 md:p-12 lg:p-16 flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-16 overflow-hidden">
             {/* Decorative circles */}
             <div className="absolute top-0 left-0 w-64 h-64 bg-blue-500/10 rounded-full -translate-x-1/2 -translate-y-1/2 blur-3xl pointer-events-none" />
             
-            <div className="max-w-xl text-center lg:text-left space-y-6 relative z-10">
+            <div className="max-w-2xl text-center lg:text-left space-y-6 relative z-10">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[10px] font-bold text-blue-400 tracking-widest uppercase">
                 <span className="relative flex h-2 w-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
@@ -25,21 +25,20 @@ const Footer = () => {
                 </span>
                 Limited Slots Available
               </div>
-              <h2 className="text-3xl sm:text-4xl lg:text-6xl font-bold tracking-tight text-white leading-[1.2] lg:leading-[1.1]">
-                Ready to transform <br />
-                <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-cyan-300 italic font-serif">your smile?</span>
+              <h2 className="text-4xl sm:text-5xl lg:text-7xl font-bold tracking-tight text-white leading-[1.1] lg:leading-[1.05]">
+                Ready to transform <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-cyan-300 italic font-serif">your smile?</span>
               </h2>
-              <p className="text-slate-400 text-base sm:text-lg lg:text-xl leading-relaxed">
-                Join over 5,000+ happy patients who trust us with their dental health and aesthetics. Your journey to a perfect smile starts here.
+              <p className="text-slate-400 text-lg lg:text-xl leading-relaxed max-w-lg mx-auto lg:mx-0">
+                Join over 5,000+ happy patients who trust us with their dental health and aesthetics. Your journey starts here.
               </p>
             </div>
             
             <div className="relative z-10 flex flex-col items-center lg:items-end gap-4 w-full lg:w-auto">
-              <button className="group relative bg-white text-slate-950 w-full lg:w-auto px-8 lg:px-12 py-5 lg:py-6 rounded-2xl font-bold flex items-center justify-center gap-3 hover:bg-blue-50 transition-all shadow-[0_0_40px_rgba(255,255,255,0.1)] hover:shadow-[0_0_50px_rgba(255,255,255,0.2)] active:scale-95">
-                Book Your Consultation
+              <button className="group relative bg-white text-slate-950 w-full lg:w-auto px-10 lg:px-14 py-5 lg:py-7 rounded-2xl font-bold text-lg flex items-center justify-center gap-3 hover:bg-blue-50 transition-all shadow-[0_0_40px_rgba(255,255,255,0.1)] hover:shadow-[0_0_50px_rgba(255,255,255,0.2)] active:scale-95">
+                Book Consultation
                 <ArrowRight className="group-hover:translate-x-2 transition-transform" />
               </button>
-              <p className="text-[10px] sm:text-xs text-slate-500 font-medium">No credit card required for booking</p>
+              <p className="text-[10px] sm:text-xs text-slate-500 font-medium tracking-wider uppercase">No credit card required</p>
             </div>
           </div>
         </div>
