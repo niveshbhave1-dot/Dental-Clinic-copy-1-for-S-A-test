@@ -126,7 +126,7 @@ const SmileAssessment = () => {
                   <div className="space-y-4">
                     <h3 className="text-4xl font-bold text-white">Discovery Complete</h3>
                     <p className="text-slate-400 max-w-xs mx-auto leading-relaxed">
-                      We've analyzed your preferences. A concierge will contact you within 24 hours to discuss your path forward.
+                      We've analyzed your preferences. A patient coordinator will contact you within 24 hours to discuss your path forward.
                     </p>
                   </div>
                   <Button 

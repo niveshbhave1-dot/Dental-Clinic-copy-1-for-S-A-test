@@ -17,11 +17,11 @@ const Contact = () => {
     <section id="contact" className="py-24 lg:py-32 bg-white">
       <div className="max-w-7xl mx-auto px-6 md:px-20">
         <div className="grid lg:grid-cols-12 gap-16 lg:gap-20">
-          {/* Left Column: Info & Concierge */}
+          {/* Left Column: Info & Support */}
           <div className="lg:col-span-5 space-y-12 lg:space-y-16">
             <div className="space-y-6">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-500 text-[10px] font-bold tracking-[0.2em] uppercase">
-                Concierge Service
+                Priority Support
               </div>
               <h2 className="text-5xl lg:text-7xl font-bold text-slate-900 tracking-tight leading-[1.1]">
                 Begin Your <br />
@@ -56,7 +56,7 @@ const Contact = () => {
                   <MessageSquare className="w-6 h-6 lg:w-7 lg:h-7" />
                 </div>
                 <div className="flex-1 text-center sm:text-left space-y-1">
-                  <h3 className="text-lg lg:text-xl font-bold text-emerald-900">WhatsApp Concierge</h3>
+                  <h3 className="text-lg lg:text-xl font-bold text-emerald-900">WhatsApp Support</h3>
                   <p className="text-emerald-700/70 text-xs lg:text-sm">Instant booking and support via chat.</p>
                 </div>
                 <Button className="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white rounded-full px-8 h-12 lg:h-14 shadow-lg shadow-emerald-200 transition-all hover:scale-105">

@@ -52,7 +52,7 @@ const Index = () => {
           <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 1 1-7.6-10.6 8.38 8.38 0 0 1 3.8.9L21 3z"></path>
         </svg>
         <span className="max-w-0 overflow-hidden group-hover:max-w-xs group-hover:ml-3 transition-all duration-500 font-bold tracking-widest uppercase text-[10px] whitespace-nowrap">
-          Concierge Booking
+          Priority Booking
         </span>
       </a>
     </div>
