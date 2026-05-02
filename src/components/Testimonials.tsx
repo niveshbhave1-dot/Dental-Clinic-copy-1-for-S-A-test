@@ -50,7 +50,7 @@ const testimonials = [
 
 const Testimonials = () => {
   return (
-    <section className="py-24 lg:py-40 bg-[#FAF9F6] relative overflow-hidden">
+    <section className="py-24 lg:py-32 bg-[#FAF9F6] relative overflow-hidden">
       {/* Decorative Background */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
         <div className="absolute top-[-10%] right-[-5%] w-[40%] h-[40%] bg-slate-100 rounded-full blur-[120px] opacity-50" />
@@ -58,24 +58,23 @@ const Testimonials = () => {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="flex flex-col items-center text-center mb-24 space-y-10">
-          <div className="inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-white shadow-sm border border-slate-100">
+        <div className="flex flex-col items-center text-center mb-20 space-y-6">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white shadow-sm border border-slate-100">
             <div className="flex gap-0.5">
               {[1, 2, 3, 4, 5].map((i) => (
                 <Star key={i} size={14} className="fill-amber-400 text-amber-400" />
               ))}
             </div>
-            <span className="text-[10px] font-bold text-slate-900 tracking-[0.2em] uppercase ml-2">4.9/5 Google Rating</span>
+            <span className="text-[10px] font-bold text-slate-900 tracking-widest uppercase ml-2">4.9/5 Google Rating</span>
           </div>
           
-          <div className="max-w-4xl space-y-8">
-            <h2 className="text-5xl md:text-7xl lg:text-8xl font-bold text-slate-900 tracking-tight leading-[1.05]">
-              Voices of <span className="text-slate-400 italic font-serif block sm:inline">Transformation.</span>
-            </h2>
-            <p className="text-lg lg:text-2xl text-slate-500 max-w-2xl mx-auto leading-relaxed font-medium">
-              Our patients travel from across the country for the unique "Dental Studio" experience.
-            </p>
-          </div>
+          <h2 className="text-5xl lg:text-7xl font-bold text-slate-900 tracking-tight leading-[1.1]">
+            Voices of <br />
+            <span className="text-slate-400 italic font-serif">Transformation.</span>
+          </h2>
+          <p className="text-lg lg:text-xl text-slate-500 max-w-2xl leading-relaxed">
+            Our patients travel from across the country for the unique "Dental Studio" experience. Here is what they have to say.
+          </p>
         </div>
 
         <div className="columns-1 md:columns-2 lg:columns-3 gap-8 space-y-8">
@@ -121,11 +120,11 @@ const Testimonials = () => {
           ))}
         </div>
 
-        <div className="mt-24 text-center">
-          <button className="inline-flex items-center gap-4 text-slate-900 font-bold hover:gap-6 transition-all group">
-            <span className="border-b-2 border-slate-900 pb-1 text-lg">Read all 1,200+ reviews</span>
-            <div className="w-12 h-12 rounded-full bg-slate-900 text-white flex items-center justify-center group-hover:scale-110 transition-transform shadow-xl shadow-slate-200">
-              <Star size={18} />
+        <div className="mt-20 text-center">
+          <button className="inline-flex items-center gap-3 text-slate-900 font-bold hover:gap-5 transition-all group">
+            <span className="border-b-2 border-slate-900 pb-1">Read all 1,200+ reviews</span>
+            <div className="w-10 h-10 rounded-full bg-slate-900 text-white flex items-center justify-center group-hover:scale-110 transition-transform">
+              <Star size={16} />
             </div>
           </button>
         </div>
