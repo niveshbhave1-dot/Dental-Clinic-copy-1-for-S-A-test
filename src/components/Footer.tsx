@@ -5,7 +5,7 @@ import { Stethoscope, Instagram, Facebook, Linkedin, Mail, Phone, MapPin, ArrowR
 
 const Footer = () => {
   return (
-    <footer className="bg-slate-950 text-white pt-24 pb-12 overflow-hidden relative">
+    <footer className="bg-slate-950 text-white pt-24 pb-24 md:pb-32 overflow-hidden relative">
       {/* Decorative Background Element */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-500/5 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2 pointer-events-none" />
       
