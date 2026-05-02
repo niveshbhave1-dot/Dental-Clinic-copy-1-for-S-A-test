@@ -11,15 +11,37 @@ const Footer = () => {
       
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
         {/* Top CTA Section */}
-        <div className="bg-white/5 border border-white/10 rounded-[40px] p-8 lg:p-16 mb-24 flex flex-col lg:flex-row items-center justify-between gap-12">
-          <div className="max-w-xl text-center lg:text-left space-y-4">
-            <h2 className="text-3xl lg:text-5xl font-bold tracking-tight">Ready to transform <br /><span className="text-slate-400 italic font-serif">your smile?</span></h2>
-            <p className="text-slate-400 text-lg">Join over 5,000+ happy patients who trust us with their dental health and aesthetics.</p>
+        <div className="relative group mb-24">
+          <div className="absolute -inset-1 bg-gradient-to-r from-blue-500/20 to-cyan-500/20 rounded-[40px] blur-xl opacity-50 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
+          <div className="relative bg-white/[0.03] backdrop-blur-xl border border-white/10 rounded-[40px] p-8 lg:p-16 flex flex-col lg:flex-row items-center justify-between gap-12 overflow-hidden">
+            {/* Decorative circles */}
+            <div className="absolute top-0 left-0 w-64 h-64 bg-blue-500/10 rounded-full -translate-x-1/2 -translate-y-1/2 blur-3xl pointer-events-none" />
+            
+            <div className="max-w-xl text-center lg:text-left space-y-6 relative z-10">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[10px] font-bold text-blue-400 tracking-widest uppercase">
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+                </span>
+                Limited Slots Available
+              </div>
+              <h2 className="text-4xl lg:text-6xl font-bold tracking-tight text-white leading-[1.1]">
+                Ready to transform <br />
+                <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-cyan-300 italic font-serif">your smile?</span>
+              </h2>
+              <p className="text-slate-400 text-lg lg:text-xl leading-relaxed">
+                Join over 5,000+ happy patients who trust us with their dental health and aesthetics. Your journey to a perfect smile starts here.
+              </p>
+            </div>
+            
+            <div className="relative z-10 flex flex-col items-center lg:items-end gap-4">
+              <button className="group relative bg-white text-slate-950 px-12 py-6 rounded-2xl font-bold flex items-center gap-3 hover:bg-blue-50 transition-all shadow-[0_0_40px_rgba(255,255,255,0.1)] hover:shadow-[0_0_50px_rgba(255,255,255,0.2)] active:scale-95 whitespace-nowrap">
+                Book Your Consultation
+                <ArrowRight className="group-hover:translate-x-2 transition-transform" />
+              </button>
+              <p className="text-xs text-slate-500 font-medium">No credit card required for booking</p>
+            </div>
           </div>
-          <button className="group bg-white text-slate-950 px-10 py-5 rounded-2xl font-bold flex items-center gap-3 hover:bg-slate-200 transition-all whitespace-nowrap">
-            Book Your Consultation
-            <ArrowRight className="group-hover:translate-x-1 transition-transform" />
-          </button>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-24">
