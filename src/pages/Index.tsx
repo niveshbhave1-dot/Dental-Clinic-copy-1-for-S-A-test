@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import SEO from '@/components/SEO';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import Services from '@/components/Services';
@@ -12,11 +13,12 @@ import About from '@/components/About';
 import Testimonials from '@/components/Testimonials';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
-import WhatsAppFAB from '@/components/WhatsAppFAB';
+import StickyCTA from '@/components/StickyCTA';
 
 const Index = () => {
   return (
     <div className="min-h-screen bg-[#FAF9F6] selection:bg-slate-900 selection:text-white">
+      <SEO />
       <Navbar />
       <main>
         <Hero />
@@ -30,7 +32,7 @@ const Index = () => {
         <Contact />
       </main>
       <Footer />
-      <WhatsAppFAB />
+      <StickyCTA />
     </div>
   );
 };
