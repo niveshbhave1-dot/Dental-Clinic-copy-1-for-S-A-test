@@ -24,11 +24,11 @@ const Navbar = () => {
 
   return (
     <nav className={cn(
-      "fixed top-0 left-0 right-0 z-50 transition-all duration-500 px-6 md:px-20 py-4",
+      "fixed top-0 left-0 right-0 z-50 transition-all duration-500 px-6 lg:px-20 md:px-10 py-4",
       scrolled ? "bg-white/80 backdrop-blur-xl border-b border-slate-100 py-3" : "bg-transparent"
     )}>
       <div className="max-w-7xl mx-auto flex justify-between items-center">
-        <a href="#home" className="flex items-center gap-3 group cursor-pointer">
+        <a href="#home" className="flex items-center gap-3 group cursor-pointer shrink-0">
           <div className="w-10 h-10 bg-slate-900 flex items-center justify-center rounded-full transition-transform duration-500 group-hover:rotate-[360deg]">
             <span className="text-white font-serif text-xl">S</span>
           </div>
@@ -38,24 +38,24 @@ const Navbar = () => {
           </div>
         </a>
         
-        <div className="hidden md:flex items-center gap-10">
+        <div className="hidden lg:flex items-center gap-6 xl:gap-10">
           {navLinks.map((item) => (
             <a 
               key={item.name} 
               href={item.href} 
-              className="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors tracking-widest uppercase"
+              className="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors tracking-widest uppercase whitespace-nowrap"
             >
               {item.name}
             </a>
           ))}
-          <Button asChild className="bg-slate-900 hover:bg-slate-800 text-white rounded-full px-8 h-12 text-xs tracking-widest uppercase shadow-2xl shadow-slate-200">
+          <Button asChild className="bg-slate-900 hover:bg-slate-800 text-white rounded-full px-6 xl:px-8 h-12 text-xs tracking-widest uppercase shadow-2xl shadow-slate-200">
             <a href="#contact">Book Your Visit</a>
           </Button>
         </div>
 
         <button 
           onClick={() => setIsOpen(!isOpen)} 
-          className="md:hidden text-slate-900 p-2"
+          className="lg:hidden text-slate-900 p-2"
           aria-label={isOpen ? "Close menu" : "Open menu"}
           aria-expanded={isOpen}
         >
@@ -65,7 +65,7 @@ const Navbar = () => {
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="absolute top-full left-0 right-0 bg-white border-b border-slate-100 p-8 space-y-6 animate-in fade-in slide-in-from-top-4 duration-300 shadow-xl">
+        <div className="absolute top-full left-0 right-0 bg-white border-b border-slate-100 p-8 space-y-6 animate-in fade-in slide-in-from-top-4 duration-300 shadow-xl lg:hidden">
           {navLinks.map((item) => (
             <a 
               key={item.name} 
