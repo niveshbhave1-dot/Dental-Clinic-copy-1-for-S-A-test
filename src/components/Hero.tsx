@@ -6,12 +6,12 @@ import { ArrowRight, Play } from 'lucide-react';
 
 const Hero = () => {
   return (
-    <section className="relative min-h-screen flex items-center pt-20 pb-24 lg:pb-32 overflow-hidden bg-white">
-      {/* Subtle background element to match the 'About' section feel */}
+    <section className="relative min-h-screen flex items-center pt-20 pb-32 lg:pb-40 overflow-hidden bg-white">
+      {/* Subtle background element */}
       <div className="absolute top-0 right-0 w-1/3 h-full bg-slate-50 -z-10 hidden lg:block" />
       
       <div className="max-w-7xl mx-auto px-6 md:px-20 w-full">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <div className="grid lg:grid-cols-2 gap-16 lg:gap-20 items-center">
           
           <div className="space-y-8 lg:space-y-10 animate-in fade-in slide-in-from-left-8 duration-1000">
             <div className="space-y-4">
@@ -59,7 +59,7 @@ const Hero = () => {
             </div>
           </div>
 
-          <div className="relative">
+          <div className="relative mt-12 lg:mt-0">
             <div className="relative aspect-[4/5] rounded-[40px] overflow-hidden shadow-2xl z-10">
               <img 
                 src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&q=80&w=800" 
@@ -68,14 +68,13 @@ const Hero = () => {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-900/40 via-transparent to-transparent" />
               
-              {/* Video Play Button Overlay - matches the 'Tech' section vibe */}
               <button className="absolute inset-0 m-auto w-20 h-20 bg-white/20 backdrop-blur-md border border-white/30 rounded-full flex items-center justify-center text-white hover:scale-110 transition-transform group">
                 <Play className="fill-white ml-1" />
               </button>
             </div>
             
-            {/* Floating Card - matches the 'About' section card style */}
-            <div className="absolute -bottom-6 -left-6 lg:-left-12 bg-white p-6 rounded-3xl shadow-xl border border-slate-50 z-20 max-w-[240px] animate-in slide-in-from-bottom-4 duration-1000 delay-500">
+            {/* Floating Card - Adjusted positioning for mobile safety */}
+            <div className="absolute -bottom-8 left-4 lg:-left-12 bg-white p-6 rounded-3xl shadow-xl border border-slate-50 z-20 max-w-[240px] animate-in slide-in-from-bottom-4 duration-1000 delay-500">
               <div className="flex items-center gap-3 mb-3">
                 <div className="w-10 h-10 rounded-full bg-emerald-50 flex items-center justify-center text-emerald-600">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
@@ -87,7 +86,6 @@ const Hero = () => {
               </p>
             </div>
 
-            {/* Decorative elements to match the 'SignatureJourney' section */}
             <div className="absolute -top-10 -right-10 w-40 h-40 bg-slate-100 rounded-full -z-10 blur-3xl opacity-50" />
           </div>
         </div>

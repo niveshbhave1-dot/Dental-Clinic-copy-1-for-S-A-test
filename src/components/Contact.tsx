@@ -16,15 +16,15 @@ const Contact = () => {
   return (
     <section id="contact" className="py-24 lg:py-40 bg-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 md:px-20">
-        <div className="grid lg:grid-cols-2 gap-20 lg:gap-32 items-start">
+        <div className="grid lg:grid-cols-2 gap-16 lg:gap-32 items-start">
           
           {/* Left Column: Narrative & Info */}
-          <div className="space-y-12 lg:sticky lg:top-32">
+          <div className="space-y-10 lg:space-y-12 lg:sticky lg:top-32">
             <div className="space-y-6">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-50 text-slate-400 text-[10px] font-bold tracking-[0.2em] uppercase border border-slate-100">
                 Get in Touch
               </div>
-              <h2 className="text-5xl lg:text-7xl font-bold text-slate-900 tracking-tight leading-[1.1]">
+              <h2 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-slate-900 tracking-tight leading-[1.1]">
                 Let's start your <br />
                 <span className="text-slate-400 italic font-serif">transformation.</span>
               </h2>
@@ -33,7 +33,7 @@ const Contact = () => {
               </p>
             </div>
 
-            <div className="space-y-8 pt-4">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-1 gap-8 pt-4">
               {[
                 { icon: <Phone size={20} />, label: "Direct Line", value: "+91 98765 43210" },
                 { icon: <Mail size={20} />, label: "Email Support", value: "care@thedentalstudio.com" },
@@ -46,7 +46,7 @@ const Contact = () => {
                   </div>
                   <div className="space-y-1">
                     <p className="text-[10px] font-bold tracking-widest uppercase text-slate-400">{item.label}</p>
-                    <p className="text-slate-900 font-medium text-base lg:text-lg">{item.value}</p>
+                    <p className="text-slate-900 font-medium text-base">{item.value}</p>
                   </div>
                 </div>
               ))}
@@ -54,11 +54,10 @@ const Contact = () => {
           </div>
 
           {/* Right Column: The Form */}
-          <div className="relative">
-            {/* Subtle background decoration */}
+          <div className="relative mt-8 lg:mt-0">
             <div className="absolute -top-20 -right-20 w-64 h-64 bg-slate-100 rounded-full blur-3xl opacity-50 -z-10" />
             
-            <div className="bg-slate-50 rounded-[40px] p-8 lg:p-12 border border-slate-100">
+            <div className="bg-slate-50 rounded-[32px] lg:rounded-[40px] p-6 sm:p-8 lg:p-12 border border-slate-100 shadow-sm">
               <div className="mb-10">
                 <h3 className="text-2xl lg:text-3xl font-bold text-slate-900 mb-2">Request an Appointment</h3>
                 <p className="text-slate-500 text-sm">We'll get back to you within 2 hours during business hours.</p>
@@ -86,13 +85,18 @@ const Contact = () => {
                 
                 <div className="space-y-2">
                   <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase ml-1">Preferred Service</label>
-                  <select className="w-full h-14 rounded-xl border border-slate-200 bg-white px-5 text-base text-slate-600 focus:ring-2 focus:ring-slate-900 outline-none appearance-none cursor-pointer">
-                    <option>General Checkup</option>
-                    <option>Smile Makeover</option>
-                    <option>Dental Implants</option>
-                    <option>Invisalign</option>
-                    <option>Other</option>
-                  </select>
+                  <div className="relative">
+                    <select className="w-full h-14 rounded-xl border border-slate-200 bg-white px-5 text-base text-slate-600 focus:ring-2 focus:ring-slate-900 outline-none appearance-none cursor-pointer">
+                      <option>General Checkup</option>
+                      <option>Smile Makeover</option>
+                      <option>Dental Implants</option>
+                      <option>Invisalign</option>
+                      <option>Other</option>
+                    </select>
+                    <div className="absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400">
+                      <ArrowRight size={16} className="rotate-90" />
+                    </div>
+                  </div>
                 </div>
 
                 <div className="space-y-2">
