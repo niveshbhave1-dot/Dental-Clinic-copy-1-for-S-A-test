@@ -56,9 +56,9 @@ const services = [
 
 const Services = () => {
   return (
-    <section id="services" className="py-32 bg-white">
+    <section id="services" className="py-16 md:py-24 bg-white">
       <div className="max-w-7xl mx-auto px-6 md:px-20">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-20 gap-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-16 gap-8">
           <div className="max-w-2xl space-y-6">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-500 text-[10px] font-bold tracking-[0.2em] uppercase">
               Our Expertise

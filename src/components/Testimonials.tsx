@@ -50,7 +50,7 @@ const testimonials = [
 
 const Testimonials = () => {
   return (
-    <section className="py-24 lg:py-32 bg-[#FAF9F6] relative overflow-hidden">
+    <section className="py-16 md:py-24 bg-[#FAF9F6] relative overflow-hidden">
       {/* Decorative Background */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
         <div className="absolute top-[-10%] right-[-5%] w-[40%] h-[40%] bg-slate-100 rounded-full blur-[120px] opacity-50" />
@@ -58,7 +58,7 @@ const Testimonials = () => {
       </div>
 
       <div className="max-w-7xl mx-auto px-6 md:px-20 relative z-10">
-        <div className="flex flex-col items-center text-center mb-20 space-y-6">
+        <div className="flex flex-col items-center text-center mb-12 md:mb-16 space-y-6">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white shadow-sm border border-slate-100">
             <div className="flex gap-0.5">
               {[1, 2, 3, 4, 5].map((i) => (
@@ -120,7 +120,7 @@ const Testimonials = () => {
           ))}
         </div>
 
-        <div className="mt-24 flex flex-col items-center">
+        <div className="mt-16 md:mt-24 flex flex-col items-center">
           <div className="bg-white/50 backdrop-blur-sm border border-slate-100 p-8 lg:p-12 rounded-[40px] flex flex-col items-center gap-8 max-w-2xl w-full text-center">
             <div className="flex -space-x-3">
               {testimonials.slice(0, 5).map((item, i) => (
