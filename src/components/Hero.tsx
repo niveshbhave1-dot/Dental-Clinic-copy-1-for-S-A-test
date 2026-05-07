@@ -6,7 +6,7 @@ import { ArrowRight, Play } from 'lucide-react';
 
 const Hero = () => {
   return (
-    <section className="relative min-h-[80vh] flex items-center pt-24 pb-16 md:pb-24 overflow-hidden bg-white">
+    <section className="relative min-h-[85vh] flex items-center pt-32 pb-24 md:pt-40 md:pb-32 overflow-hidden bg-white">
       {/* Subtle background element */}
       <div className="absolute top-0 right-0 w-1/3 h-full bg-slate-50 -z-10 hidden lg:block" />
       

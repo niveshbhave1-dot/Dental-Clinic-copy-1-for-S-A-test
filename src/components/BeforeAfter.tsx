@@ -89,7 +89,7 @@ const ComparisonSlider = ({ before, after }: { before: string; after: string }) 
 
 const BeforeAfter = () => {
   return (
-    <section id="results" className="py-16 md:py-24 bg-slate-50 overflow-hidden">
+    <section id="results" className="py-24 md:py-32 bg-slate-50 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 md:px-20">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-16 gap-8">
           <div className="max-w-2xl space-y-6">
