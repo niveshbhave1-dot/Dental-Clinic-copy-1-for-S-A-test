@@ -1,17 +1,6 @@
 "use client";
 
 // Types
-export interface SiteConfig {
-  clinicName: string;
-  tagline: string;
-  phone: string;
-  email: string;
-  address: string;
-  heroTitle: string;
-  heroSubtitle: string;
-  primaryColor: string;
-}
-
 export interface Service {
   id: string;
   title: string;
@@ -39,9 +28,6 @@ export interface CaseStudy {
   desc: string;
   before: string;
   after: string;
-  detailedDesc: string;
-  duration: string;
-  procedure: string[];
 }
 
 export interface GalleryImage {
@@ -52,17 +38,6 @@ export interface GalleryImage {
 }
 
 // Initial Data
-const DEFAULT_CONFIG: SiteConfig = {
-  clinicName: "The Dental Studio",
-  tagline: "Dental Excellence",
-  phone: "+91 98765 43210",
-  email: "care@thedentalstudio.com",
-  address: "Suite 402, Medical Plaza, Hyderabad",
-  heroTitle: "A Smile That Feels Like You.",
-  heroSubtitle: "Expert cosmetic dentistry designed to enhance your natural beauty. We focus on texture, light, and personality.",
-  primaryColor: "#0f172a"
-};
-
 const INITIAL_SERVICES: Service[] = [
   {
     id: '1',
@@ -98,50 +73,48 @@ const INITIAL_CASES: CaseStudy[] = [
     id: '1',
     title: "Full Mouth Rehabilitation",
     category: "Restorative",
-    desc: "A comprehensive approach to restoring both function and natural aesthetics.",
+    desc: "A comprehensive approach to restoring both function and natural aesthetics for a life-changing result.",
     before: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&q=80&w=800",
-    after: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&q=80&w=800",
-    detailedDesc: "This patient presented with multiple missing teeth and severe wear. We utilized a combination of implants and porcelain crowns to restore full function and a youthful appearance.",
-    duration: "4 Months",
-    procedure: ["Digital Smile Design", "Guided Implant Placement", "Custom Zirconia Crowns"]
+    after: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&q=80&w=800"
   },
   {
     id: '2',
     title: "Signature Porcelain Veneers",
     category: "Cosmetic",
-    desc: "Hand-crafted ceramics designed to match natural tooth texture.",
+    desc: "Hand-crafted ceramics designed to match the patient's natural tooth texture and light reflection.",
     before: "https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&q=80&w=800",
-    after: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=800",
-    detailedDesc: "The goal was to correct minor crowding and discoloration. We used 8 ultra-thin porcelain veneers to create a brighter, more symmetrical smile while preserving natural tooth structure.",
-    duration: "2 Weeks",
-    procedure: ["Minimal Prep Veneers", "Shade Matching", "Digital Mockup"]
+    after: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=800"
   }
 ];
 
+const INITIAL_GALLERY: GalleryImage[] = [
+  { id: '1', url: 'https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&q=80&w=600', caption: 'Modern Operatory', category: 'Clinic' },
+  { id: '2', url: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=600', caption: 'Digital Scanning', category: 'Tech' },
+  { id: '3', url: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=600', caption: 'Patient Comfort', category: 'Clinic' },
+];
+
+// Storage Keys
 const KEYS = {
-  CONFIG: 'ds_config',
   SERVICES: 'ds_services',
   LEADS: 'ds_leads',
   CASES: 'ds_cases',
-  GALLERY: 'ds_gallery'
+  GALLERY: 'ds_gallery',
+  TESTIMONIALS: 'ds_testimonials'
 };
 
 export const contentService = {
-  getData: <T>(key: string, initial: T): T => {
+  // Generic Get/Set
+  getData: <T>(key: string, initial: T[]): T[] => {
     if (typeof window === 'undefined') return initial;
     const saved = localStorage.getItem(key);
     return saved ? JSON.parse(saved) : initial;
   },
-  setData: <T>(key: string, data: T) => {
+  setData: <T>(key: string, data: T[]) => {
     localStorage.setItem(key, JSON.stringify(data));
   },
 
-  // Config
-  getConfig: () => contentService.getData<SiteConfig>(KEYS.CONFIG, DEFAULT_CONFIG),
-  saveConfig: (config: SiteConfig) => contentService.setData(KEYS.CONFIG, config),
-
   // Services
-  getServices: () => contentService.getData<Service[]>(KEYS.SERVICES, INITIAL_SERVICES),
+  getServices: () => contentService.getData<Service>(KEYS.SERVICES, INITIAL_SERVICES),
   saveService: (service: Service) => {
     const services = contentService.getServices();
     const index = services.findIndex(s => s.id === service.id);
@@ -155,7 +128,7 @@ export const contentService = {
   },
 
   // Leads
-  getLeads: () => contentService.getData<Lead[]>(KEYS.LEADS, []),
+  getLeads: () => contentService.getData<Lead>(KEYS.LEADS, []),
   addLead: (lead: Omit<Lead, 'id' | 'status' | 'createdAt'>) => {
     const leads = contentService.getLeads();
     const newLead: Lead = {
@@ -177,7 +150,7 @@ export const contentService = {
   },
 
   // Cases
-  getCases: () => contentService.getData<CaseStudy[]>(KEYS.CASES, INITIAL_CASES),
+  getCases: () => contentService.getData<CaseStudy>(KEYS.CASES, INITIAL_CASES),
   saveCase: (caseStudy: CaseStudy) => {
     const cases = contentService.getCases();
     const index = cases.findIndex(c => c.id === caseStudy.id);
@@ -191,7 +164,7 @@ export const contentService = {
   },
 
   // Gallery
-  getGallery: () => contentService.getData<GalleryImage[]>(KEYS.GALLERY, []),
+  getGallery: () => contentService.getData<GalleryImage>(KEYS.GALLERY, INITIAL_GALLERY),
   saveGalleryImage: (image: GalleryImage) => {
     const gallery = contentService.getGallery();
     const index = gallery.findIndex(g => g.id === image.id);
