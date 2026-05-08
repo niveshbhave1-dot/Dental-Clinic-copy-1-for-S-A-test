@@ -3,18 +3,21 @@
 import React from 'react';
 import AdminLayout from '@/components/admin/AdminLayout';
 import { contentService } from '@/services/contentService';
-import { Users, Stethoscope, TrendingUp, MessageSquare } from 'lucide-react';
+import { Users, Stethoscope, TrendingUp, MessageSquare, Sparkles, Camera, Monitor } from 'lucide-react';
 
 const Dashboard = () => {
   const leads = contentService.getLeads();
   const services = contentService.getServices();
+  const cases = contentService.getCases();
+  const gallery = contentService.getGallery();
+  const tech = contentService.getTech();
   const newLeads = leads.filter(l => l.status === 'new').length;
 
   const stats = [
-    { label: 'Total Leads', value: leads.length, icon: Users, color: 'text-blue-600', bg: 'bg-blue-50' },
-    { label: 'New Inquiries', value: newLeads, icon: MessageSquare, color: 'text-amber-600', bg: 'bg-amber-50' },
-    { label: 'Active Services', value: services.length, icon: Stethoscope, color: 'text-emerald-600', bg: 'bg-emerald-50' },
-    { label: 'Conversion Rate', value: '12%', icon: TrendingUp, color: 'text-purple-600', bg: 'bg-purple-50' },
+    { label: 'New Leads', value: newLeads, icon: MessageSquare, color: 'text-amber-600', bg: 'bg-amber-50' },
+    { label: 'Case Studies', value: cases.length, icon: Sparkles, color: 'text-blue-600', bg: 'bg-blue-50' },
+    { label: 'Gallery Photos', value: gallery.length, icon: Camera, color: 'text-emerald-600', bg: 'bg-emerald-50' },
+    { label: 'Tech Items', value: tech.length, icon: Monitor, color: 'text-purple-600', bg: 'bg-purple-50' },
   ];
 
   return (
@@ -22,7 +25,7 @@ const Dashboard = () => {
       <div className="space-y-10">
         <div>
           <h1 className="text-3xl font-bold text-slate-900">Studio Overview</h1>
-          <p className="text-slate-500">Welcome back. Here's what's happening today.</p>
+          <p className="text-slate-500">Welcome back. Your studio's digital presence at a glance.</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -60,9 +63,9 @@ const Dashboard = () => {
 
           <div className="bg-slate-900 p-8 rounded-[32px] text-white relative overflow-hidden">
             <div className="relative z-10">
-              <h3 className="text-xl font-bold mb-4">Quick Tip</h3>
+              <h3 className="text-xl font-bold mb-4">CMS Tip</h3>
               <p className="text-slate-400 leading-relaxed">
-                Responding to new leads within 2 hours increases conversion rates by up to 60%. Check your inbox regularly!
+                Keep your portfolio fresh! Adding a new case study every month improves your search ranking and builds trust with new patients.
               </p>
             </div>
             <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-white/5 rounded-full blur-3xl" />

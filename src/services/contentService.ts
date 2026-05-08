@@ -10,6 +10,14 @@ export interface ClinicSettings {
   email: string;
   address: string;
   whatsapp: string;
+  googleReviewsUrl: string;
+}
+
+export interface SectionContent {
+  id: string;
+  heading: string;
+  subheading: string;
+  ctaText: string;
 }
 
 export interface Service {
@@ -19,6 +27,15 @@ export interface Service {
   icon: string;
   image: string;
   size: 'sm' | 'lg';
+  color: string;
+}
+
+export interface TechItem {
+  id: string;
+  title: string;
+  desc: string;
+  icon: string;
+  image: string;
   color: string;
 }
 
@@ -60,7 +77,8 @@ const DEFAULT_SETTINGS: ClinicSettings = {
   phone: "+91 98765 43210",
   email: "care@thedentalstudio.com",
   address: "Suite 402, Medical Plaza, Hyderabad",
-  whatsapp: "919876543210"
+  whatsapp: "919876543210",
+  googleReviewsUrl: "https://maps.google.com"
 };
 
 const INITIAL_SERVICES: Service[] = [
@@ -69,17 +87,33 @@ const INITIAL_SERVICES: Service[] = [
   { id: '3', title: "Gentle Implants", desc: "Computer-guided precision for faster healing.", icon: "Sparkles", image: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&q=80&w=600", size: "sm", color: "bg-emerald-500" }
 ];
 
+const INITIAL_TECH: TechItem[] = [
+  { id: '1', title: "Digital Diagnostics", desc: "High-definition imaging for complete transparency.", icon: "Monitor", image: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=600", color: "bg-blue-500/10 text-blue-600" },
+  { id: '2', title: "Hospital-Grade Safety", desc: "Sterilization protocols that exceed international standards.", icon: "ShieldCheck", image: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&q=80&w=600", color: "bg-emerald-500/10 text-emerald-600" }
+];
+
 const INITIAL_CASES: CaseStudy[] = [
   {
     id: '1',
     title: "Full Mouth Rehabilitation",
     category: "Restorative",
     shortDesc: "A comprehensive approach to restoring both function and natural aesthetics.",
-    longDesc: "This patient presented with multiple missing teeth and severe wear. We utilized digital smile design to plan a full mouth reconstruction using a combination of zirconia crowns and dental implants. The result restored 100% chewing function and a youthful appearance.",
+    longDesc: "This patient presented with multiple missing teeth and severe wear. We utilized digital smile design to plan a full mouth reconstruction using a combination of zirconia crowns and dental implants.",
     before: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&q=80&w=800",
     after: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&q=80&w=800",
     duration: "4 Months",
     complexity: "Complex"
+  },
+  {
+    id: '2',
+    title: "Signature Porcelain Veneers",
+    category: "Cosmetic",
+    shortDesc: "Hand-crafted ceramics designed to match natural tooth texture.",
+    longDesc: "A complete smile makeover using 10 porcelain veneers. The goal was to correct minor crowding and discoloration while maintaining a natural, non-artificial look.",
+    before: "https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&q=80&w=800",
+    after: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=800",
+    duration: "2 Weeks",
+    complexity: "Moderate"
   }
 ];
 
@@ -87,6 +121,7 @@ const INITIAL_CASES: CaseStudy[] = [
 const KEYS = {
   SETTINGS: 'ds_settings',
   SERVICES: 'ds_services',
+  TECH: 'ds_tech',
   LEADS: 'ds_leads',
   CASES: 'ds_cases',
   GALLERY: 'ds_gallery'
@@ -118,6 +153,20 @@ export const contentService = {
   deleteService: (id: string) => {
     const services = contentService.getServices().filter(s => s.id !== id);
     contentService.setData(KEYS.SERVICES, services);
+  },
+
+  // Tech
+  getTech: () => contentService.getData<TechItem[]>(KEYS.TECH, INITIAL_TECH),
+  saveTech: (item: TechItem) => {
+    const tech = contentService.getTech();
+    const index = tech.findIndex(t => t.id === item.id);
+    if (index > -1) tech[index] = item;
+    else tech.push(item);
+    contentService.setData(KEYS.TECH, tech);
+  },
+  deleteTech: (id: string) => {
+    const tech = contentService.getTech().filter(t => t.id !== id);
+    contentService.setData(KEYS.TECH, tech);
   },
 
   // Leads
