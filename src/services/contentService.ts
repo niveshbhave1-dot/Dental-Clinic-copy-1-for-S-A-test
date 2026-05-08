@@ -45,6 +45,24 @@ export interface AboutContent {
   quoteAuthor: string;
 }
 
+export interface Testimonial {
+  id: string;
+  name: string;
+  role: string;
+  text: string;
+  rating: number;
+  image: string;
+}
+
+export interface FooterContent {
+  description: string;
+  instagram: string;
+  facebook: string;
+  linkedin: string;
+  newsletterTitle: string;
+  newsletterDesc: string;
+}
+
 export interface Service {
   id: string;
   title: string;
@@ -132,6 +150,34 @@ const DEFAULT_ABOUT: AboutContent = {
   quoteAuthor: "The Clinical Team"
 };
 
+const INITIAL_TESTIMONIALS: Testimonial[] = [
+  {
+    id: '1',
+    name: "Ananya Sharma",
+    role: "Fashion Designer",
+    text: "I was terrified of dentists until I found The Dental Studio. The technology they use is mind-blowing, and I didn't feel a thing during my root canal.",
+    rating: 5,
+    image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=150&h=150"
+  },
+  {
+    id: '2',
+    name: "Vikram Malhotra",
+    role: "CEO, Tech Solutions",
+    text: "The smile makeover changed how I present myself in boardrooms. It's not just dentistry; it's a confidence booster. The attention to detail is unparalleled.",
+    rating: 5,
+    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=150&h=150"
+  }
+];
+
+const DEFAULT_FOOTER: FooterContent = {
+  description: "Redefining the dental experience through art, science, and unparalleled patient care.",
+  instagram: "https://instagram.com",
+  facebook: "https://facebook.com",
+  linkedin: "https://linkedin.com",
+  newsletterTitle: "Newsletter",
+  newsletterDesc: "Subscribe to receive dental health tips and exclusive studio updates."
+};
+
 const INITIAL_SERVICES: Service[] = [
   { id: '1', title: "Smile Design", desc: "See your new smile in 3D before we even touch a tooth.", icon: "Smile", image: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=600", size: "lg", color: "bg-blue-500" },
   { id: '2', title: "Natural Veneers", desc: "Ultra-thin ceramics that mimic real enamel texture.", icon: "Shield", image: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=600", size: "sm", color: "bg-slate-900" },
@@ -190,7 +236,11 @@ const KEYS = {
   LEADS: 'ds_leads',
   CASES: 'ds_cases',
   CASES_HEADER: 'ds_cases_header',
-  GALLERY: 'ds_gallery'
+  GALLERY: 'ds_gallery',
+  TESTIMONIALS: 'ds_testimonials',
+  TESTIMONIALS_HEADER: 'ds_testimonials_header',
+  CONTACT_HEADER: 'ds_contact_header',
+  FOOTER: 'ds_footer'
 };
 
 export const contentService = {
@@ -270,6 +320,30 @@ export const contentService = {
     const cases = contentService.getCases().filter(c => c.id !== id);
     contentService.setData(KEYS.CASES, cases);
   },
+
+  // Testimonials
+  getTestimonialsHeader: () => contentService.getData<SectionHeader>(KEYS.TESTIMONIALS_HEADER, { title: "Voices of Transformation.", subtitle: "Patient Stories" }),
+  saveTestimonialsHeader: (header: SectionHeader) => contentService.setData(KEYS.TESTIMONIALS_HEADER, header),
+  getTestimonials: () => contentService.getData<Testimonial[]>(KEYS.TESTIMONIALS, INITIAL_TESTIMONIALS),
+  saveTestimonial: (testimonial: Testimonial) => {
+    const items = contentService.getTestimonials();
+    const index = items.findIndex(t => t.id === testimonial.id);
+    if (index > -1) items[index] = testimonial;
+    else items.push(testimonial);
+    contentService.setData(KEYS.TESTIMONIALS, items);
+  },
+  deleteTestimonial: (id: string) => {
+    const items = contentService.getTestimonials().filter(t => t.id !== id);
+    contentService.setData(KEYS.TESTIMONIALS, items);
+  },
+
+  // Contact
+  getContactHeader: () => contentService.getData<SectionHeader>(KEYS.CONTACT_HEADER, { title: "Let's start your transformation.", subtitle: "Get in Touch" }),
+  saveContactHeader: (header: SectionHeader) => contentService.setData(KEYS.CONTACT_HEADER, header),
+
+  // Footer
+  getFooter: () => contentService.getData<FooterContent>(KEYS.FOOTER, DEFAULT_FOOTER),
+  saveFooter: (footer: FooterContent) => contentService.setData(KEYS.FOOTER, footer),
 
   // Leads
   getLeads: () => contentService.getData<Lead[]>(KEYS.LEADS, []),

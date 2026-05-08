@@ -2,16 +2,16 @@
 
 import React, { useState, useEffect } from 'react';
 import AdminLayout from '@/components/admin/AdminLayout';
-import { contentService, HeroContent, JourneyStep, AssessmentStep, AboutContent, SectionHeader } from '@/services/contentService';
+import { contentService, HeroContent, JourneyStep, AssessmentStep, AboutContent, SectionHeader, FooterContent } from '@/services/contentService';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { showSuccess } from '@/utils/toast';
-import { Layout, Map, Wand2, Info, Plus, Trash2, Save, Stethoscope, Sparkles, Monitor } from 'lucide-react';
+import { Layout, Map, Wand2, Info, Plus, Trash2, Save, Stethoscope, Sparkles, Monitor, MessageSquare, Phone, LayoutPanelTop } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const SectionManager = () => {
-  const [activeTab, setActiveTab] = useState<'hero' | 'journey' | 'services' | 'results' | 'assessment' | 'tech' | 'about'>('hero');
+  const [activeTab, setActiveTab] = useState<'hero' | 'journey' | 'services' | 'results' | 'assessment' | 'tech' | 'about' | 'testimonials' | 'contact' | 'footer'>('hero');
   
   const [hero, setHero] = useState<HeroContent>(contentService.getHero());
   const [journey, setJourney] = useState<JourneyStep[]>(contentService.getJourney());
@@ -20,6 +20,9 @@ const SectionManager = () => {
   const [assessment, setAssessment] = useState<AssessmentStep[]>(contentService.getAssessment());
   const [techHeader, setTechHeader] = useState<SectionHeader>(contentService.getTechHeader());
   const [about, setAbout] = useState<AboutContent>(contentService.getAbout());
+  const [testimonialsHeader, setTestimonialsHeader] = useState<SectionHeader>(contentService.getTestimonialsHeader());
+  const [contactHeader, setContactHeader] = useState<SectionHeader>(contentService.getContactHeader());
+  const [footer, setFooter] = useState<FooterContent>(contentService.getFooter());
 
   const handleSaveHero = () => { contentService.saveHero(hero); showSuccess("Hero section updated."); };
   const handleSaveJourney = () => { contentService.saveJourney(journey); showSuccess("Journey steps updated."); };
@@ -28,6 +31,9 @@ const SectionManager = () => {
   const handleSaveAssessment = () => { contentService.saveAssessment(assessment); showSuccess("Assessment steps updated."); };
   const handleSaveTechHeader = () => { contentService.saveTechHeader(techHeader); showSuccess("Technology header updated."); };
   const handleSaveAbout = () => { contentService.saveAbout(about); showSuccess("About section updated."); };
+  const handleSaveTestimonialsHeader = () => { contentService.saveTestimonialsHeader(testimonialsHeader); showSuccess("Testimonials header updated."); };
+  const handleSaveContactHeader = () => { contentService.saveContactHeader(contactHeader); showSuccess("Contact header updated."); };
+  const handleSaveFooter = () => { contentService.saveFooter(footer); showSuccess("Footer content updated."); };
 
   return (
     <AdminLayout>
@@ -45,7 +51,10 @@ const SectionManager = () => {
             { id: 'results', label: 'Results', icon: Sparkles },
             { id: 'assessment', label: 'Discovery', icon: Wand2 },
             { id: 'tech', label: 'Technology', icon: Monitor },
-            { id: 'about', label: 'About', icon: Info }
+            { id: 'about', label: 'About', icon: Info },
+            { id: 'testimonials', label: 'Voices', icon: MessageSquare },
+            { id: 'contact', label: 'Contact', icon: Phone },
+            { id: 'footer', label: 'Footer', icon: LayoutPanelTop }
           ].map((tab) => (
             <button 
               key={tab.id}
@@ -195,6 +204,74 @@ const SectionManager = () => {
               </div>
             </div>
             <Button onClick={handleSaveAbout} className="bg-slate-900 h-12 px-8 rounded-xl"><Save className="mr-2" size={18} /> Save About</Button>
+          </div>
+        )}
+
+        {activeTab === 'testimonials' && (
+          <div className="bg-white p-8 rounded-[32px] border border-slate-200 shadow-sm space-y-8 animate-in fade-in duration-500">
+            <div className="grid gap-6">
+              <div className="space-y-2">
+                <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Section Title</label>
+                <Input value={testimonialsHeader.title} onChange={(e) => setTestimonialsHeader({...testimonialsHeader, title: e.target.value})} />
+              </div>
+              <div className="space-y-2">
+                <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Section Subtitle</label>
+                <Input value={testimonialsHeader.subtitle} onChange={(e) => setTestimonialsHeader({...testimonialsHeader, subtitle: e.target.value})} />
+              </div>
+            </div>
+            <Button onClick={handleSaveTestimonialsHeader} className="bg-slate-900 h-12 px-8 rounded-xl"><Save className="mr-2" size={18} /> Save Testimonials Header</Button>
+          </div>
+        )}
+
+        {activeTab === 'contact' && (
+          <div className="bg-white p-8 rounded-[32px] border border-slate-200 shadow-sm space-y-8 animate-in fade-in duration-500">
+            <div className="grid gap-6">
+              <div className="space-y-2">
+                <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Section Title</label>
+                <Input value={contactHeader.title} onChange={(e) => setContactHeader({...contactHeader, title: e.target.value})} />
+              </div>
+              <div className="space-y-2">
+                <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Section Subtitle</label>
+                <Input value={contactHeader.subtitle} onChange={(e) => setContactHeader({...contactHeader, subtitle: e.target.value})} />
+              </div>
+            </div>
+            <Button onClick={handleSaveContactHeader} className="bg-slate-900 h-12 px-8 rounded-xl"><Save className="mr-2" size={18} /> Save Contact Header</Button>
+          </div>
+        )}
+
+        {activeTab === 'footer' && (
+          <div className="bg-white p-8 rounded-[32px] border border-slate-200 shadow-sm space-y-8 animate-in fade-in duration-500">
+            <div className="grid gap-6">
+              <div className="space-y-2">
+                <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Footer Description</label>
+                <Textarea value={footer.description} onChange={(e) => setFooter({...footer, description: e.target.value})} />
+              </div>
+              <div className="grid sm:grid-cols-3 gap-6">
+                <div className="space-y-2">
+                  <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Instagram URL</label>
+                  <Input value={footer.instagram} onChange={(e) => setFooter({...footer, instagram: e.target.value})} />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Facebook URL</label>
+                  <Input value={footer.facebook} onChange={(e) => setFooter({...footer, facebook: e.target.value})} />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">LinkedIn URL</label>
+                  <Input value={footer.linkedin} onChange={(e) => setFooter({...footer, linkedin: e.target.value})} />
+                </div>
+              </div>
+              <div className="grid sm:grid-cols-2 gap-6">
+                <div className="space-y-2">
+                  <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Newsletter Title</label>
+                  <Input value={footer.newsletterTitle} onChange={(e) => setFooter({...footer, newsletterTitle: e.target.value})} />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Newsletter Description</label>
+                  <Input value={footer.newsletterDesc} onChange={(e) => setFooter({...footer, newsletterDesc: e.target.value})} />
+                </div>
+              </div>
+            </div>
+            <Button onClick={handleSaveFooter} className="bg-slate-900 h-12 px-8 rounded-xl"><Save className="mr-2" size={18} /> Save Footer Content</Button>
           </div>
         )}
       </div>

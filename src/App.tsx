@@ -15,6 +15,7 @@ import GalleryManager from "./pages/admin/GalleryManager";
 import SettingsManager from "./pages/admin/SettingsManager";
 import TechManager from "./pages/admin/TechManager";
 import SectionManager from "./pages/admin/SectionManager";
+import TestimonialsManager from "./pages/admin/TestimonialsManager";
 import ProtectedRoute from "./components/admin/ProtectedRoute";
 
 const queryClient = new QueryClient();
@@ -37,6 +38,7 @@ const App = () => (
           <Route path="/admin/services" element={ <ProtectedRoute><ServicesManager /></ProtectedRoute> } />
           <Route path="/admin/cases" element={ <ProtectedRoute><CasesManager /></ProtectedRoute> } />
           <Route path="/admin/tech" element={ <ProtectedRoute><TechManager /></ProtectedRoute> } />
+          <Route path="/admin/testimonials" element={ <ProtectedRoute><TestimonialsManager /></ProtectedRoute> } />
           <Route path="/admin/gallery" element={ <ProtectedRoute><GalleryManager /></ProtectedRoute> } />
           <Route path="/admin/settings" element={ <ProtectedRoute><SettingsManager /></ProtectedRoute> } />
 

@@ -12,7 +12,8 @@ import {
   Sparkles,
   Settings,
   Monitor,
-  LayoutTemplate
+  LayoutTemplate,
+  MessageSquare
 } from 'lucide-react';
 import { authService } from '@/services/authService';
 import { cn } from '@/lib/utils';
@@ -24,6 +25,7 @@ const menuItems = [
   { name: 'Services', icon: Stethoscope, path: '/admin/services' },
   { name: 'Case Studies', icon: Sparkles, path: '/admin/cases' },
   { name: 'Technology', icon: Monitor, path: '/admin/tech' },
+  { name: 'Testimonials', icon: MessageSquare, path: '/admin/testimonials' },
   { name: 'Gallery', icon: ImageIcon, path: '/admin/gallery' },
   { name: 'Settings', icon: Settings, path: '/admin/settings' },
 ];

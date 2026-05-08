@@ -1,37 +1,17 @@
 "use client";
 
 import React, { useEffect, useState } from 'react';
-import { Star, Quote, CheckCircle2, ArrowRight } from 'lucide-react';
-import { contentService, ClinicSettings } from '@/services/contentService';
-
-const testimonials = [
-  {
-    name: "Ananya Sharma",
-    role: "Fashion Designer",
-    text: "I was terrified of dentists until I found The Dental Studio. The technology they use is mind-blowing, and I didn't feel a thing during my root canal.",
-    rating: 5,
-    image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=150&h=150"
-  },
-  {
-    name: "Vikram Malhotra",
-    role: "CEO, Tech Solutions",
-    text: "The smile makeover changed how I present myself in boardrooms. It's not just dentistry; it's a confidence booster. The attention to detail is unparalleled.",
-    rating: 5,
-    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=150&h=150"
-  },
-  {
-    name: "Dr. Priya Iyer",
-    role: "Medical Professional",
-    text: "As a doctor myself, I am very picky about sterilization and clinical standards. This clinic exceeds international protocols. Truly world-class facility.",
-    rating: 5,
-    image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=150&h=150"
-  }
-];
+import { Star, Quote, ArrowRight } from 'lucide-react';
+import { contentService, Testimonial, SectionHeader, ClinicSettings } from '@/services/contentService';
 
 const Testimonials = () => {
+  const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
+  const [header, setHeader] = useState<SectionHeader>({ title: '', subtitle: '' });
   const [settings, setSettings] = useState<ClinicSettings | null>(null);
 
   useEffect(() => {
+    setTestimonials(contentService.getTestimonials());
+    setHeader(contentService.getTestimonialsHeader());
     setSettings(contentService.getSettings());
   }, []);
 
@@ -49,8 +29,8 @@ const Testimonials = () => {
           </div>
           
           <h2 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-slate-900 tracking-tight leading-[1.1]">
-            Voices of <br />
-            <span className="text-slate-400 italic font-serif">Transformation.</span>
+            {header.title.split('.')[0]} <br />
+            <span className="text-slate-400 italic font-serif">{header.title.split('.')[1] || 'Transformation.'}</span>
           </h2>
         </div>
 
@@ -77,7 +57,7 @@ const Testimonials = () => {
             rel="noopener noreferrer"
             className="group flex items-center gap-4 text-sm font-bold text-slate-900 tracking-widest uppercase"
           >
-            Read all 1,200+ reviews
+            Read all reviews
             <div className="w-12 h-12 rounded-full bg-slate-900 text-white flex items-center justify-center transition-transform group-hover:translate-x-2">
               <ArrowRight size={20} />
             </div>
