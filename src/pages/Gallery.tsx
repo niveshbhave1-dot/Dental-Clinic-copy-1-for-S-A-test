@@ -118,7 +118,7 @@ const Gallery = () => {
   const [gallery, setGallery] = useState<GalleryImage[]>([]);
   const [services, setServices] = useState<Service[]>([]);
   const [tech, setTech] = useState<TechItem[]>([]);
-  const [activeTab, setActiveTab] = useState<'cases' | 'services' | 'tech' | 'clinic'>('cases');
+  const [activeTab, setActiveTab] = useState<'clinic' | 'cases' | 'services' | 'tech'>('clinic');
   const [selectedCase, setSelectedCase] = useState<CaseStudy | null>(null);
 
   useEffect(() => {
@@ -128,9 +128,10 @@ const Gallery = () => {
     setTech(contentService.getTech());
     
     const tab = searchParams.get('tab');
-    if (tab === 'services') setActiveTab('services');
+    if (tab === 'cases') setActiveTab('cases');
+    else if (tab === 'services') setActiveTab('services');
     else if (tab === 'tech') setActiveTab('tech');
-    else if (tab === 'clinic') setActiveTab('clinic');
+    else setActiveTab('clinic');
     
     window.scrollTo(0, 0);
   }, [searchParams]);
@@ -155,10 +156,10 @@ const Gallery = () => {
 
           <div className="flex gap-4 mb-16 border-b border-slate-200 overflow-x-auto no-scrollbar">
             {[
+              { id: 'clinic', label: 'Studio Gallery' },
               { id: 'cases', label: 'Case Studies' },
               { id: 'services', label: 'Treatments' },
-              { id: 'tech', label: 'Technology' },
-              { id: 'clinic', label: 'Studio Gallery' }
+              { id: 'tech', label: 'Technology' }
             ].map((tab) => (
               <button 
                 key={tab.id}
@@ -173,6 +174,19 @@ const Gallery = () => {
               </button>
             ))}
           </div>
+
+          {activeTab === 'clinic' && (
+            <div className="columns-1 sm:columns-2 lg:columns-3 gap-8 space-y-8">
+              {gallery.map((img) => (
+                <div key={img.id} className="break-inside-avoid group relative rounded-[32px] overflow-hidden shadow-lg bg-white p-2">
+                  <img src={img.url} alt={img.caption} className="w-full h-auto rounded-[24px] transition-transform duration-700 group-hover:scale-105" />
+                  <div className="p-4">
+                    <p className="text-xs font-bold text-slate-900 uppercase tracking-widest">{img.caption}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
 
           {activeTab === 'cases' && (
             <div className="grid md:grid-cols-2 gap-12 lg:gap-20">
@@ -225,16 +239,6 @@ const Gallery = () => {
                   </div>
                 );
               })}
-            </div>
-          )}
-
-          {activeTab === 'clinic' && (
-            <div className="columns-1 sm:columns-2 lg:columns-3 gap-8 space-y-8">
-              {gallery.map((img) => (
-                <div key={img.id} className="break-inside-avoid group relative rounded-[32px] overflow-hidden shadow-lg">
-                  <img src={img.url} alt={img.caption} className="w-full h-auto transition-transform duration-700 group-hover:scale-110" />
-                </div>
-              ))}
             </div>
           )}
         </div>

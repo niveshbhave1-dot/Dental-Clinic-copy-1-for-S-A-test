@@ -13,13 +13,6 @@ export interface ClinicSettings {
   googleReviewsUrl: string;
 }
 
-export interface SectionContent {
-  id: string;
-  heading: string;
-  subheading: string;
-  ctaText: string;
-}
-
 export interface Service {
   id: string;
   title: string;
@@ -89,7 +82,8 @@ const INITIAL_SERVICES: Service[] = [
 
 const INITIAL_TECH: TechItem[] = [
   { id: '1', title: "Digital Diagnostics", desc: "High-definition imaging for complete transparency.", icon: "Monitor", image: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=600", color: "bg-blue-500/10 text-blue-600" },
-  { id: '2', title: "Hospital-Grade Safety", desc: "Sterilization protocols that exceed international standards.", icon: "ShieldCheck", image: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&q=80&w=600", color: "bg-emerald-500/10 text-emerald-600" }
+  { id: '2', title: "Hospital-Grade Safety", desc: "Sterilization protocols that exceed international standards.", icon: "ShieldCheck", image: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&q=80&w=600", color: "bg-emerald-500/10 text-emerald-600" },
+  { id: '3', title: "3D Smile Preview", desc: "Visualize your final results before starting treatment.", icon: "Zap", image: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=600", color: "bg-amber-500/10 text-amber-600" }
 ];
 
 const INITIAL_CASES: CaseStudy[] = [
@@ -115,6 +109,13 @@ const INITIAL_CASES: CaseStudy[] = [
     duration: "2 Weeks",
     complexity: "Moderate"
   }
+];
+
+const INITIAL_GALLERY: GalleryImage[] = [
+  { id: '1', url: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=800", caption: "Modern Consultation Room", category: "Clinic" },
+  { id: '2', url: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&q=80&w=800", caption: "Advanced Sterilization Lab", category: "Clinic" },
+  { id: '3', url: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=800", caption: "Patient Comfort Lounge", category: "Clinic" },
+  { id: '4', url: "https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&q=80&w=800", caption: "Digital Imaging Suite", category: "Clinic" }
 ];
 
 // Storage Keys
@@ -184,7 +185,7 @@ export const contentService = {
   },
 
   // Cases
-  getCases: () => contentService.getData<CaseStudy[]>(KEYS.CASES, INITIAL_CASES),
+  getCases: () => contentService.getData<CaseStudy>(KEYS.CASES, INITIAL_CASES),
   saveCase: (caseStudy: CaseStudy) => {
     const cases = contentService.getCases();
     const index = cases.findIndex(c => c.id === caseStudy.id);
@@ -198,7 +199,7 @@ export const contentService = {
   },
 
   // Gallery
-  getGallery: () => contentService.getData<GalleryImage[]>(KEYS.GALLERY, []),
+  getGallery: () => contentService.getData<GalleryImage[]>(KEYS.GALLERY, INITIAL_GALLERY),
   saveGalleryImage: (image: GalleryImage) => {
     const gallery = contentService.getGallery();
     const index = gallery.findIndex(g => g.id === image.id);
