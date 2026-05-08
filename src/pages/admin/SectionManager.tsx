@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { showSuccess } from '@/utils/toast';
-import { Layout, Map, Wand2, Info, Plus, Trash2, Save, Stethoscope, Sparkles, Monitor, MessageSquare, Phone, LayoutPanelTop } from 'lucide-react';
+import { Layout, Map, Wand2, Info, Plus, Trash2, Save, Stethoscope, Sparkles, Monitor, MessageSquare, Phone, LayoutPanelTop, Link as LinkIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const SectionManager = () => {
@@ -91,6 +91,10 @@ const SectionManager = () => {
                   <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Secondary CTA</label>
                   <Input value={hero.secondaryCtaText} onChange={(e) => setHero({...hero, secondaryCtaText: e.target.value})} />
                 </div>
+              </div>
+              <div className="space-y-2">
+                <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Hero Image URL</label>
+                <Input value={hero.image} onChange={(e) => setHero({...hero, image: e.target.value})} />
               </div>
             </div>
             <Button onClick={handleSaveHero} className="bg-slate-900 h-12 px-8 rounded-xl"><Save className="mr-2" size={18} /> Save Hero</Button>
@@ -268,6 +272,34 @@ const SectionManager = () => {
                 <div className="space-y-2">
                   <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Newsletter Description</label>
                   <Input value={footer.newsletterDesc} onChange={(e) => setFooter({...footer, newsletterDesc: e.target.value})} />
+                </div>
+              </div>
+              <div className="space-y-2">
+                <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Copyright Text</label>
+                <Input value={footer.copyright} onChange={(e) => setFooter({...footer, copyright: e.target.value})} />
+              </div>
+              
+              <div className="space-y-4">
+                <div className="flex justify-between items-center">
+                  <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Quick Links</label>
+                  <Button variant="ghost" size="sm" onClick={() => setFooter({...footer, links: [...footer.links, { label: '', href: '#' }]})}>
+                    <Plus size={14} className="mr-1" /> Add Link
+                  </Button>
+                </div>
+                <div className="grid sm:grid-cols-2 gap-4">
+                  {footer.links.map((link, i) => (
+                    <div key={i} className="flex gap-2">
+                      <Input value={link.label} onChange={(e) => {
+                        const newLinks = [...footer.links];
+                        newLinks[i].label = e.target.value;
+                        setFooter({...footer, links: newLinks});
+                      }} placeholder="Label" />
+                      <Button variant="ghost" size="sm" className="text-rose-500" onClick={() => {
+                        const newLinks = footer.links.filter((_, idx) => idx !== i);
+                        setFooter({...footer, links: newLinks});
+                      }}><Trash2 size={14} /></Button>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>

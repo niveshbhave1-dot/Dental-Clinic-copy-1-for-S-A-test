@@ -61,6 +61,8 @@ export interface FooterContent {
   linkedin: string;
   newsletterTitle: string;
   newsletterDesc: string;
+  copyright: string;
+  links: { label: string; href: string }[];
 }
 
 export interface Service {
@@ -151,22 +153,12 @@ const DEFAULT_ABOUT: AboutContent = {
 };
 
 const INITIAL_TESTIMONIALS: Testimonial[] = [
-  {
-    id: '1',
-    name: "Ananya Sharma",
-    role: "Fashion Designer",
-    text: "I was terrified of dentists until I found The Dental Studio. The technology they use is mind-blowing, and I didn't feel a thing during my root canal.",
-    rating: 5,
-    image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=150&h=150"
-  },
-  {
-    id: '2',
-    name: "Vikram Malhotra",
-    role: "CEO, Tech Solutions",
-    text: "The smile makeover changed how I present myself in boardrooms. It's not just dentistry; it's a confidence booster. The attention to detail is unparalleled.",
-    rating: 5,
-    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=150&h=150"
-  }
+  { id: '1', name: "Ananya Sharma", role: "Fashion Designer", text: "I was terrified of dentists until I found The Dental Studio. The technology they use is mind-blowing.", rating: 5, image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=150&h=150" },
+  { id: '2', name: "Vikram Malhotra", role: "CEO, Tech Solutions", text: "The smile makeover changed how I present myself in boardrooms. It's not just dentistry; it's a confidence booster.", rating: 5, image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=150&h=150" },
+  { id: '3', name: "Priya Reddy", role: "Architect", text: "The attention to detail is unparalleled. My veneers look so natural, even my friends couldn't tell!", rating: 5, image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=150&h=150" },
+  { id: '4', name: "Rahul Verma", role: "Software Engineer", text: "Pain-free treatment and a very professional team. Highly recommended for anyone with dental anxiety.", rating: 5, image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=150&h=150" },
+  { id: '5', name: "Sanya Gupta", role: "Influencer", text: "The best dental experience I've ever had. The studio feels more like a spa than a clinic.", rating: 5, image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=150&h=150" },
+  { id: '6', name: "Arjun Kapoor", role: "Entrepreneur", text: "Efficient, high-tech, and results that speak for themselves. My smile has never looked better.", rating: 5, image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150&h=150" }
 ];
 
 const DEFAULT_FOOTER: FooterContent = {
@@ -175,7 +167,15 @@ const DEFAULT_FOOTER: FooterContent = {
   facebook: "https://facebook.com",
   linkedin: "https://linkedin.com",
   newsletterTitle: "Newsletter",
-  newsletterDesc: "Subscribe to receive dental health tips and exclusive studio updates."
+  newsletterDesc: "Subscribe to receive dental health tips and exclusive studio updates.",
+  copyright: "Crafted for excellence.",
+  links: [
+    { label: "Cosmetic Dentistry", href: "#" },
+    { label: "Dental Implants", href: "#" },
+    { label: "Orthodontics", href: "#" },
+    { label: "Pediatric Care", href: "#" },
+    { label: "Teeth Whitening", href: "#" }
+  ]
 };
 
 const INITIAL_SERVICES: Service[] = [
