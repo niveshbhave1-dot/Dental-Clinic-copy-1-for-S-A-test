@@ -36,10 +36,10 @@ const Hero = () => {
             
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
               <Button asChild size="lg" className="bg-slate-900 hover:bg-slate-800 text-white rounded-2xl px-10 h-16 text-sm font-bold tracking-widest uppercase shadow-xl shadow-slate-200 transition-all">
-                <a href="#contact">{settings.heroCTA}</a>
+                <a href="#contact">Book Consultation</a>
               </Button>
               <Button asChild variant="ghost" size="lg" className="rounded-2xl h-16 px-8 text-slate-900 font-bold tracking-widest uppercase hover:bg-slate-50 group">
-                <Link to="/gallery?tab=clinic">
+                <Link to="/gallery">
                   View Gallery
                   <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Link>

@@ -1,17 +1,15 @@
 "use client";
 
+// Types
 export interface ClinicSettings {
   name: string;
   tagline: string;
   heroTitle: string;
   heroSubtitle: string;
-  heroCTA: string;
   phone: string;
   email: string;
   address: string;
   whatsapp: string;
-  techTitle: string;
-  techSubtitle: string;
 }
 
 export interface Service {
@@ -24,12 +22,14 @@ export interface Service {
   color: string;
 }
 
-export interface TechItem {
+export interface Lead {
   id: string;
-  title: string;
-  desc: string;
-  icon: string;
-  image: string;
+  name: string;
+  phone: string;
+  service: string;
+  message?: string;
+  status: 'new' | 'contacted' | 'completed';
+  createdAt: string;
 }
 
 export interface CaseStudy {
@@ -44,16 +44,6 @@ export interface CaseStudy {
   complexity: 'Simple' | 'Moderate' | 'Complex';
 }
 
-export interface Lead {
-  id: string;
-  name: string;
-  phone: string;
-  service: string;
-  message?: string;
-  status: 'new' | 'contacted' | 'completed';
-  createdAt: string;
-}
-
 export interface GalleryImage {
   id: string;
   url: string;
@@ -61,18 +51,16 @@ export interface GalleryImage {
   category: string;
 }
 
+// Initial Data
 const DEFAULT_SETTINGS: ClinicSettings = {
   name: "The Dental Studio",
   tagline: "Dental Excellence",
   heroTitle: "A Smile That Feels Like You.",
   heroSubtitle: "Expert cosmetic dentistry designed to enhance your natural beauty. We focus on texture, light, and personality.",
-  heroCTA: "Book Consultation",
   phone: "+91 98765 43210",
   email: "care@thedentalstudio.com",
   address: "Suite 402, Medical Plaza, Hyderabad",
-  whatsapp: "919876543210",
-  techTitle: "Modern Standards. Proven Results.",
-  techSubtitle: "Technology is only as good as the hands that use it. We combine advanced clinical tools with years of expertise."
+  whatsapp: "919876543210"
 };
 
 const INITIAL_SERVICES: Service[] = [
@@ -81,40 +69,24 @@ const INITIAL_SERVICES: Service[] = [
   { id: '3', title: "Gentle Implants", desc: "Computer-guided precision for faster healing.", icon: "Sparkles", image: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&q=80&w=600", size: "sm", color: "bg-emerald-500" }
 ];
 
-const INITIAL_TECH: TechItem[] = [
-  { id: '1', title: "Digital Diagnostics", desc: "High-definition imaging for complete transparency.", icon: "Monitor", image: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=400" },
-  { id: '2', title: "Minimally Invasive", desc: "Modern instruments designed to minimize discomfort.", icon: "Zap", image: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&q=80&w=400" }
-];
-
 const INITIAL_CASES: CaseStudy[] = [
   {
     id: '1',
     title: "Full Mouth Rehabilitation",
     category: "Restorative",
     shortDesc: "A comprehensive approach to restoring both function and natural aesthetics.",
-    longDesc: "This patient presented with multiple missing teeth and severe wear. We utilized digital smile design to plan a full mouth reconstruction using a combination of zirconia crowns and dental implants.",
+    longDesc: "This patient presented with multiple missing teeth and severe wear. We utilized digital smile design to plan a full mouth reconstruction using a combination of zirconia crowns and dental implants. The result restored 100% chewing function and a youthful appearance.",
     before: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&q=80&w=800",
     after: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&q=80&w=800",
     duration: "4 Months",
     complexity: "Complex"
-  },
-  {
-    id: '2',
-    title: "Signature Porcelain Veneers",
-    category: "Cosmetic",
-    shortDesc: "Hand-crafted ceramics designed to match natural tooth texture.",
-    longDesc: "A complete smile makeover using 10 porcelain veneers. We focused on creating a natural 'incisal translucency' to ensure the teeth didn't look artificially white.",
-    before: "https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&q=80&w=800",
-    after: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=800",
-    duration: "2 Weeks",
-    complexity: "Moderate"
   }
 ];
 
+// Storage Keys
 const KEYS = {
   SETTINGS: 'ds_settings',
   SERVICES: 'ds_services',
-  TECH: 'ds_tech',
   LEADS: 'ds_leads',
   CASES: 'ds_cases',
   GALLERY: 'ds_gallery'
@@ -130,9 +102,11 @@ export const contentService = {
     localStorage.setItem(key, JSON.stringify(data));
   },
 
+  // Settings
   getSettings: () => contentService.getData<ClinicSettings>(KEYS.SETTINGS, DEFAULT_SETTINGS),
   saveSettings: (settings: ClinicSettings) => contentService.setData(KEYS.SETTINGS, settings),
 
+  // Services
   getServices: () => contentService.getData<Service[]>(KEYS.SERVICES, INITIAL_SERVICES),
   saveService: (service: Service) => {
     const services = contentService.getServices();
@@ -146,32 +120,7 @@ export const contentService = {
     contentService.setData(KEYS.SERVICES, services);
   },
 
-  getTech: () => contentService.getData<TechItem[]>(KEYS.TECH, INITIAL_TECH),
-  saveTech: (item: TechItem) => {
-    const tech = contentService.getTech();
-    const index = tech.findIndex(t => t.id === item.id);
-    if (index > -1) tech[index] = item;
-    else tech.push(item);
-    contentService.setData(KEYS.TECH, tech);
-  },
-  deleteTech: (id: string) => {
-    const tech = contentService.getTech().filter(t => t.id !== id);
-    contentService.setData(KEYS.TECH, tech);
-  },
-
-  getCases: () => contentService.getData<CaseStudy[]>(KEYS.CASES, INITIAL_CASES),
-  saveCase: (caseStudy: CaseStudy) => {
-    const cases = contentService.getCases();
-    const index = cases.findIndex(c => c.id === caseStudy.id);
-    if (index > -1) cases[index] = caseStudy;
-    else cases.push(caseStudy);
-    contentService.setData(KEYS.CASES, cases);
-  },
-  deleteCase: (id: string) => {
-    const cases = contentService.getCases().filter(c => c.id !== id);
-    contentService.setData(KEYS.CASES, cases);
-  },
-
+  // Leads
   getLeads: () => contentService.getData<Lead[]>(KEYS.LEADS, []),
   addLead: (lead: Omit<Lead, 'id' | 'status' | 'createdAt'>) => {
     const leads = contentService.getLeads();
@@ -185,6 +134,21 @@ export const contentService = {
     if (index > -1) { leads[index].status = status; contentService.setData(KEYS.LEADS, leads); }
   },
 
+  // Cases
+  getCases: () => contentService.getData<CaseStudy[]>(KEYS.CASES, INITIAL_CASES),
+  saveCase: (caseStudy: CaseStudy) => {
+    const cases = contentService.getCases();
+    const index = cases.findIndex(c => c.id === caseStudy.id);
+    if (index > -1) cases[index] = caseStudy;
+    else cases.push(caseStudy);
+    contentService.setData(KEYS.CASES, cases);
+  },
+  deleteCase: (id: string) => {
+    const cases = contentService.getCases().filter(c => c.id !== id);
+    contentService.setData(KEYS.CASES, cases);
+  },
+
+  // Gallery
   getGallery: () => contentService.getData<GalleryImage[]>(KEYS.GALLERY, []),
   saveGalleryImage: (image: GalleryImage) => {
     const gallery = contentService.getGallery();

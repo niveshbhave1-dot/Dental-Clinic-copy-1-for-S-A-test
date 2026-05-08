@@ -5,8 +5,8 @@ import { useSearchParams, Link } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import SEO from '@/components/SEO';
-import { contentService, CaseStudy, GalleryImage, Service, TechItem } from '@/services/contentService';
-import { ChevronLeft, ChevronRight, Sparkles, ArrowLeft, Clock, BarChart3, X, Monitor } from 'lucide-react';
+import { contentService, CaseStudy, GalleryImage, Service } from '@/services/contentService';
+import { ChevronLeft, ChevronRight, Sparkles, ArrowLeft, Clock, BarChart3, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const ComparisonSlider = ({ before, after }: { before: string; after: string }) => {
@@ -115,19 +115,16 @@ const Gallery = () => {
   const [cases, setCases] = useState<CaseStudy[]>([]);
   const [gallery, setGallery] = useState<GalleryImage[]>([]);
   const [services, setServices] = useState<Service[]>([]);
-  const [tech, setTech] = useState<TechItem[]>([]);
-  const [activeTab, setActiveTab] = useState<'cases' | 'services' | 'tech' | 'clinic'>('cases');
+  const [activeTab, setActiveTab] = useState<'cases' | 'services' | 'clinic'>('cases');
   const [selectedCase, setSelectedCase] = useState<CaseStudy | null>(null);
 
   useEffect(() => {
     setCases(contentService.getCases());
     setGallery(contentService.getGallery());
     setServices(contentService.getServices());
-    setTech(contentService.getTech());
     
     const tab = searchParams.get('tab');
     if (tab === 'services') setActiveTab('services');
-    else if (tab === 'tech') setActiveTab('tech');
     else if (tab === 'clinic') setActiveTab('clinic');
     
     window.scrollTo(0, 0);
@@ -152,22 +149,17 @@ const Gallery = () => {
           </div>
 
           <div className="flex gap-4 mb-16 border-b border-slate-200 overflow-x-auto no-scrollbar">
-            {[
-              { id: 'cases', label: 'Case Studies' },
-              { id: 'services', label: 'Treatments' },
-              { id: 'tech', label: 'Technology' },
-              { id: 'clinic', label: 'Studio Gallery' }
-            ].map((tab) => (
+            {['cases', 'services', 'clinic'].map((tab) => (
               <button 
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id as any)}
+                key={tab}
+                onClick={() => setActiveTab(tab as any)}
                 className={cn(
                   "pb-6 px-4 text-sm font-bold uppercase tracking-widest transition-all relative whitespace-nowrap",
-                  activeTab === tab.id ? "text-slate-900" : "text-slate-400 hover:text-slate-600"
+                  activeTab === tab ? "text-slate-900" : "text-slate-400 hover:text-slate-600"
                 )}
               >
-                {tab.label}
-                {activeTab === tab.id && <div className="absolute bottom-0 left-0 right-0 h-1 bg-slate-900 rounded-t-full" />}
+                {tab === 'cases' ? 'Case Studies' : tab === 'services' ? 'Treatments' : 'Studio Gallery'}
+                {activeTab === tab && <div className="absolute bottom-0 left-0 right-0 h-1 bg-slate-900 rounded-t-full" />}
               </button>
             ))}
           </div>
@@ -202,21 +194,6 @@ const Gallery = () => {
                   </div>
                   <h3 className="text-2xl font-bold text-slate-900 mb-4">{service.title}</h3>
                   <p className="text-slate-600 leading-relaxed">{service.desc}</p>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {activeTab === 'tech' && (
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-              {tech.map((item) => (
-                <div key={item.id} className="bg-white p-8 rounded-[40px] border border-slate-100 shadow-sm group">
-                  <div className="aspect-square rounded-3xl overflow-hidden mb-8 relative">
-                    <img src={item.image} alt={item.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                    <div className="absolute inset-0 bg-slate-900/10 group-hover:bg-transparent transition-colors" />
-                  </div>
-                  <h3 className="text-2xl font-bold text-slate-900 mb-4">{item.title}</h3>
-                  <p className="text-slate-600 leading-relaxed">{item.desc}</p>
                 </div>
               ))}
             </div>

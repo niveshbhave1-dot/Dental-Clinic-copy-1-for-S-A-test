@@ -6,8 +6,8 @@ import { contentService, ClinicSettings } from '@/services/contentService';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { showSuccess, showError } from '@/utils/toast';
-import { Save, Globe, Phone, Mail, MapPin, Monitor } from 'lucide-react';
+import { showSuccess } from '@/utils/toast';
+import { Save, Globe, Phone, Mail, MapPin } from 'lucide-react';
 
 const SettingsManager = () => {
   const [settings, setSettings] = useState<ClinicSettings | null>(null);
@@ -18,16 +18,10 @@ const SettingsManager = () => {
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!settings) return;
-
-    // Validation Feedback
-    if (settings.heroTitle.length > 100) {
-      showError("Hero Title is too long. Keep it under 100 characters for best design.");
-      return;
+    if (settings) {
+      contentService.saveSettings(settings);
+      showSuccess("Clinic settings updated successfully.");
     }
-
-    contentService.saveSettings(settings);
-    showSuccess("Clinic settings updated successfully.");
   };
 
   if (!settings) return null;
@@ -37,53 +31,38 @@ const SettingsManager = () => {
       <div className="space-y-10">
         <div>
           <h1 className="text-3xl font-bold text-slate-900">Studio Settings</h1>
-          <p className="text-slate-500">Manage your clinic's public identity and homepage content.</p>
+          <p className="text-slate-500">Manage your clinic's public identity and contact information.</p>
         </div>
 
         <form onSubmit={handleSave} className="space-y-8">
-          {/* Hero Section */}
           <div className="bg-white p-8 rounded-[32px] border border-slate-200 shadow-sm space-y-8">
             <div className="flex items-center gap-3 pb-6 border-b border-slate-100">
               <Globe className="text-slate-400" size={20} />
-              <h3 className="text-xl font-bold">Hero Section</h3>
+              <h3 className="text-xl font-bold">Brand Identity</h3>
             </div>
             
-            <div className="space-y-4">
+            <div className="grid sm:grid-cols-2 gap-6">
               <div className="space-y-2">
-                <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Hero Title</label>
-                <Input value={settings.heroTitle} onChange={(e) => setSettings({...settings, heroTitle: e.target.value})} />
+                <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Clinic Name</label>
+                <Input value={settings.name} onChange={(e) => setSettings({...settings, name: e.target.value})} />
               </div>
               <div className="space-y-2">
-                <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Hero Subtitle</label>
-                <Textarea value={settings.heroSubtitle} onChange={(e) => setSettings({...settings, heroSubtitle: e.target.value})} />
+                <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Tagline</label>
+                <Input value={settings.tagline} onChange={(e) => setSettings({...settings, tagline: e.target.value})} />
               </div>
-              <div className="space-y-2">
-                <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">CTA Button Text</label>
-                <Input value={settings.heroCTA} onChange={(e) => setSettings({...settings, heroCTA: e.target.value})} />
-              </div>
+            </div>
+
+            <div className="space-y-2">
+              <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Hero Title</label>
+              <Input value={settings.heroTitle} onChange={(e) => setSettings({...settings, heroTitle: e.target.value})} />
+            </div>
+            
+            <div className="space-y-2">
+              <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Hero Subtitle</label>
+              <Textarea value={settings.heroSubtitle} onChange={(e) => setSettings({...settings, heroSubtitle: e.target.value})} />
             </div>
           </div>
 
-          {/* Tech Section */}
-          <div className="bg-white p-8 rounded-[32px] border border-slate-200 shadow-sm space-y-8">
-            <div className="flex items-center gap-3 pb-6 border-b border-slate-100">
-              <Monitor className="text-slate-400" size={20} />
-              <h3 className="text-xl font-bold">Technology Section</h3>
-            </div>
-            
-            <div className="space-y-4">
-              <div className="space-y-2">
-                <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Section Title</label>
-                <Input value={settings.techTitle} onChange={(e) => setSettings({...settings, techTitle: e.target.value})} />
-              </div>
-              <div className="space-y-2">
-                <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Section Subtitle</label>
-                <Textarea value={settings.techSubtitle} onChange={(e) => setSettings({...settings, techSubtitle: e.target.value})} />
-              </div>
-            </div>
-          </div>
-
-          {/* Contact Info */}
           <div className="bg-white p-8 rounded-[32px] border border-slate-200 shadow-sm space-y-8">
             <div className="flex items-center gap-3 pb-6 border-b border-slate-100">
               <Phone className="text-slate-400" size={20} />
@@ -100,7 +79,7 @@ const SettingsManager = () => {
                 <Input value={settings.email} onChange={(e) => setSettings({...settings, email: e.target.value})} />
               </div>
               <div className="space-y-2">
-                <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">WhatsApp Number</label>
+                <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">WhatsApp Number (with country code)</label>
                 <Input value={settings.whatsapp} onChange={(e) => setSettings({...settings, whatsapp: e.target.value})} />
               </div>
               <div className="space-y-2">
