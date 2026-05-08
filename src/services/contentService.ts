@@ -12,6 +12,14 @@ export interface ClinicSettings {
   whatsapp: string;
 }
 
+export interface SectionContent {
+  id: string;
+  title: string;
+  subtitle: string;
+  description?: string;
+  ctaText?: string;
+}
+
 export interface Service {
   id: string;
   title: string;
@@ -44,11 +52,28 @@ export interface CaseStudy {
   complexity: 'Simple' | 'Moderate' | 'Complex';
 }
 
+export interface TechItem {
+  id: string;
+  title: string;
+  desc: string;
+  icon: string;
+  color: string;
+}
+
 export interface GalleryImage {
   id: string;
   url: string;
   caption: string;
   category: string;
+}
+
+export interface Testimonial {
+  id: string;
+  name: string;
+  role: string;
+  text: string;
+  rating: number;
+  image: string;
 }
 
 // Initial Data
@@ -62,6 +87,13 @@ const DEFAULT_SETTINGS: ClinicSettings = {
   address: "Suite 402, Medical Plaza, Hyderabad",
   whatsapp: "919876543210"
 };
+
+const INITIAL_SECTIONS: SectionContent[] = [
+  { id: 'services', title: 'Modern Care, Human Touch.', subtitle: 'Our Expertise', description: 'We combine world-class technology with a gentle, patient-first philosophy.' },
+  { id: 'cases', title: 'Real Results. Proven Transformations.', subtitle: 'Clinical Artistry', description: 'Every smile we create is a balance of clinical precision and artistic vision.' },
+  { id: 'tech', title: 'Modern Standards. Proven Results.', subtitle: 'The Clinical Edge', description: 'Technology is only as good as the hands that use it.' },
+  { id: 'testimonials', title: 'Voices of Transformation.', subtitle: 'Patient Stories', description: 'Our patients travel from across the country for the unique experience.' }
+];
 
 const INITIAL_SERVICES: Service[] = [
   { id: '1', title: "Smile Design", desc: "See your new smile in 3D before we even touch a tooth.", icon: "Smile", image: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=600", size: "lg", color: "bg-blue-500" },
@@ -80,16 +112,39 @@ const INITIAL_CASES: CaseStudy[] = [
     after: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&q=80&w=800",
     duration: "4 Months",
     complexity: "Complex"
+  },
+  {
+    id: '2',
+    title: "Signature Porcelain Veneers",
+    category: "Cosmetic",
+    shortDesc: "Hand-crafted ceramics designed to match natural tooth texture.",
+    longDesc: "A smile makeover using 10 hand-layered porcelain veneers. We focused on creating a natural 'imperfection' that mimics real teeth, avoiding the artificial white look.",
+    before: "https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&q=80&w=800",
+    after: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=800",
+    duration: "2 Weeks",
+    complexity: "Moderate"
   }
+];
+
+const INITIAL_TECH: TechItem[] = [
+  { id: '1', title: "Digital Diagnostics", desc: "High-definition imaging for complete transparency.", icon: "Monitor", color: "bg-blue-500/10 text-blue-600" },
+  { id: '2', title: "Hospital-Grade Safety", desc: "Sterilization protocols that exceed standards.", icon: "ShieldCheck", color: "bg-emerald-500/10 text-emerald-600" }
+];
+
+const INITIAL_TESTIMONIALS: Testimonial[] = [
+  { id: '1', name: "Ananya Sharma", role: "Fashion Designer", text: "I was terrified of dentists until I found The Dental Studio. Truly a different world of care.", rating: 5, image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=150" }
 ];
 
 // Storage Keys
 const KEYS = {
   SETTINGS: 'ds_settings',
+  SECTIONS: 'ds_sections',
   SERVICES: 'ds_services',
   LEADS: 'ds_leads',
   CASES: 'ds_cases',
-  GALLERY: 'ds_gallery'
+  TECH: 'ds_tech',
+  GALLERY: 'ds_gallery',
+  TESTIMONIALS: 'ds_testimonials'
 };
 
 export const contentService = {
@@ -102,9 +157,16 @@ export const contentService = {
     localStorage.setItem(key, JSON.stringify(data));
   },
 
-  // Settings
+  // Settings & Sections
   getSettings: () => contentService.getData<ClinicSettings>(KEYS.SETTINGS, DEFAULT_SETTINGS),
   saveSettings: (settings: ClinicSettings) => contentService.setData(KEYS.SETTINGS, settings),
+  getSections: () => contentService.getData<SectionContent[]>(KEYS.SECTIONS, INITIAL_SECTIONS),
+  saveSection: (section: SectionContent) => {
+    const sections = contentService.getSections();
+    const index = sections.findIndex(s => s.id === section.id);
+    if (index > -1) sections[index] = section;
+    contentService.setData(KEYS.SECTIONS, sections);
+  },
 
   // Services
   getServices: () => contentService.getData<Service[]>(KEYS.SERVICES, INITIAL_SERVICES),
@@ -148,6 +210,20 @@ export const contentService = {
     contentService.setData(KEYS.CASES, cases);
   },
 
+  // Tech
+  getTech: () => contentService.getData<TechItem[]>(KEYS.TECH, INITIAL_TECH),
+  saveTech: (item: TechItem) => {
+    const tech = contentService.getTech();
+    const index = tech.findIndex(t => t.id === item.id);
+    if (index > -1) tech[index] = item;
+    else tech.push(item);
+    contentService.setData(KEYS.TECH, tech);
+  },
+  deleteTech: (id: string) => {
+    const tech = contentService.getTech().filter(t => t.id !== id);
+    contentService.setData(KEYS.TECH, tech);
+  },
+
   // Gallery
   getGallery: () => contentService.getData<GalleryImage[]>(KEYS.GALLERY, []),
   saveGalleryImage: (image: GalleryImage) => {
@@ -160,5 +236,19 @@ export const contentService = {
   deleteGalleryImage: (id: string) => {
     const gallery = contentService.getGallery().filter(g => g.id !== id);
     contentService.setData(KEYS.GALLERY, gallery);
+  },
+
+  // Testimonials
+  getTestimonials: () => contentService.getData<Testimonial[]>(KEYS.TESTIMONIALS, INITIAL_TESTIMONIALS),
+  saveTestimonial: (testimonial: Testimonial) => {
+    const testimonials = contentService.getTestimonials();
+    const index = testimonials.findIndex(t => t.id === testimonial.id);
+    if (index > -1) testimonials[index] = testimonial;
+    else testimonials.push(testimonial);
+    contentService.setData(KEYS.TESTIMONIALS, testimonials);
+  },
+  deleteTestimonial: (id: string) => {
+    const testimonials = contentService.getTestimonials().filter(t => t.id !== id);
+    contentService.setData(KEYS.TESTIMONIALS, testimonials);
   }
 };

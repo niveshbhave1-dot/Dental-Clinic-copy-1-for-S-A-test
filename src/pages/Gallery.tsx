@@ -5,9 +5,11 @@ import { useSearchParams, Link } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import SEO from '@/components/SEO';
-import { contentService, CaseStudy, GalleryImage, Service } from '@/services/contentService';
-import { ChevronLeft, ChevronRight, Sparkles, ArrowLeft, Clock, BarChart3, X } from 'lucide-react';
+import { contentService, CaseStudy, GalleryImage, Service, TechItem } from '@/services/contentService';
+import { ChevronLeft, ChevronRight, Sparkles, ArrowLeft, Clock, BarChart3, X, Monitor, ShieldCheck, Zap, HeartPulse } from 'lucide-react';
 import { cn } from '@/lib/utils';
+
+const iconMap: Record<string, any> = { Monitor, ShieldCheck, Zap, HeartPulse };
 
 const ComparisonSlider = ({ before, after }: { before: string; after: string }) => {
   const [sliderPos, setSliderPos] = useState(50);
@@ -115,16 +117,19 @@ const Gallery = () => {
   const [cases, setCases] = useState<CaseStudy[]>([]);
   const [gallery, setGallery] = useState<GalleryImage[]>([]);
   const [services, setServices] = useState<Service[]>([]);
-  const [activeTab, setActiveTab] = useState<'cases' | 'services' | 'clinic'>('cases');
+  const [tech, setTech] = useState<TechItem[]>([]);
+  const [activeTab, setActiveTab] = useState<'services' | 'cases' | 'tech' | 'clinic'>('services');
   const [selectedCase, setSelectedCase] = useState<CaseStudy | null>(null);
 
   useEffect(() => {
     setCases(contentService.getCases());
     setGallery(contentService.getGallery());
     setServices(contentService.getServices());
+    setTech(contentService.getTech());
     
     const tab = searchParams.get('tab');
-    if (tab === 'services') setActiveTab('services');
+    if (tab === 'cases') setActiveTab('cases');
+    else if (tab === 'tech') setActiveTab('tech');
     else if (tab === 'clinic') setActiveTab('clinic');
     
     window.scrollTo(0, 0);
@@ -149,20 +154,39 @@ const Gallery = () => {
           </div>
 
           <div className="flex gap-4 mb-16 border-b border-slate-200 overflow-x-auto no-scrollbar">
-            {['cases', 'services', 'clinic'].map((tab) => (
+            {[
+              { id: 'services', label: 'Treatments' },
+              { id: 'cases', label: 'Case Studies' },
+              { id: 'tech', label: 'Technology' },
+              { id: 'clinic', label: 'Studio Gallery' }
+            ].map((tab) => (
               <button 
-                key={tab}
-                onClick={() => setActiveTab(tab as any)}
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id as any)}
                 className={cn(
                   "pb-6 px-4 text-sm font-bold uppercase tracking-widest transition-all relative whitespace-nowrap",
-                  activeTab === tab ? "text-slate-900" : "text-slate-400 hover:text-slate-600"
+                  activeTab === tab.id ? "text-slate-900" : "text-slate-400 hover:text-slate-600"
                 )}
               >
-                {tab === 'cases' ? 'Case Studies' : tab === 'services' ? 'Treatments' : 'Studio Gallery'}
-                {activeTab === tab && <div className="absolute bottom-0 left-0 right-0 h-1 bg-slate-900 rounded-t-full" />}
+                {tab.label}
+                {activeTab === tab.id && <div className="absolute bottom-0 left-0 right-0 h-1 bg-slate-900 rounded-t-full" />}
               </button>
             ))}
           </div>
+
+          {activeTab === 'services' && (
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+              {services.map((service) => (
+                <div key={service.id} className="bg-white p-8 rounded-[40px] border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-500">
+                  <div className="aspect-video rounded-3xl overflow-hidden mb-8">
+                    <img src={service.image} alt={service.title} className="w-full h-full object-cover" />
+                  </div>
+                  <h3 className="text-2xl font-bold text-slate-900 mb-4">{service.title}</h3>
+                  <p className="text-slate-600 leading-relaxed">{service.desc}</p>
+                </div>
+              ))}
+            </div>
+          )}
 
           {activeTab === 'cases' && (
             <div className="grid md:grid-cols-2 gap-12 lg:gap-20">
@@ -185,17 +209,22 @@ const Gallery = () => {
             </div>
           )}
 
-          {activeTab === 'services' && (
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-              {services.map((service) => (
-                <div key={service.id} className="bg-white p-8 rounded-[40px] border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-500">
-                  <div className="aspect-video rounded-3xl overflow-hidden mb-8">
-                    <img src={service.image} alt={service.title} className="w-full h-full object-cover" />
+          {activeTab === 'tech' && (
+            <div className="grid sm:grid-cols-2 gap-8">
+              {tech.map((item) => {
+                const Icon = iconMap[item.icon] || Monitor;
+                return (
+                  <div key={item.id} className="bg-white p-10 rounded-[40px] border border-slate-100 shadow-sm flex gap-8 items-start">
+                    <div className={cn("w-16 h-16 rounded-2xl flex items-center justify-center shrink-0", item.color)}>
+                      <Icon size={32} />
+                    </div>
+                    <div className="space-y-3">
+                      <h3 className="text-2xl font-bold text-slate-900">{item.title}</h3>
+                      <p className="text-slate-600 leading-relaxed">{item.desc}</p>
+                    </div>
                   </div>
-                  <h3 className="text-2xl font-bold text-slate-900 mb-4">{service.title}</h3>
-                  <p className="text-slate-600 leading-relaxed">{service.desc}</p>
-                </div>
-              ))}
+                );
+              })}
             </div>
           )}
 
