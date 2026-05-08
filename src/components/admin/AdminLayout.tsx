@@ -9,7 +9,8 @@ import {
   Image as ImageIcon, 
   LogOut,
   ChevronRight,
-  Sparkles
+  Sparkles,
+  Settings
 } from 'lucide-react';
 import { authService } from '@/services/authService';
 import { cn } from '@/lib/utils';
@@ -20,6 +21,7 @@ const menuItems = [
   { name: 'Services', icon: Stethoscope, path: '/admin/services' },
   { name: 'Case Studies', icon: Sparkles, path: '/admin/cases' },
   { name: 'Gallery', icon: ImageIcon, path: '/admin/gallery' },
+  { name: 'Site Settings', icon: Settings, path: '/admin/settings' },
 ];
 
 const AdminLayout = ({ children }: { children: React.ReactNode }) => {
@@ -41,9 +43,6 @@ const AdminLayout = ({ children }: { children: React.ReactNode }) => {
               <span className="text-white font-bold text-sm">S</span>
             </div>
             <span className="font-bold tracking-widest text-xs uppercase">Admin Panel</span>
-          </div>
-          <div className="lg:hidden text-[10px] font-bold text-slate-400 uppercase tracking-widest">
-            Mobile View
           </div>
         </div>
 

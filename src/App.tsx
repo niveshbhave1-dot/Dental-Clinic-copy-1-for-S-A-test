@@ -12,6 +12,7 @@ import LeadsManager from "./pages/admin/LeadsManager";
 import ServicesManager from "./pages/admin/ServicesManager";
 import CasesManager from "./pages/admin/CasesManager";
 import GalleryManager from "./pages/admin/GalleryManager";
+import SettingsManager from "./pages/admin/SettingsManager";
 import ProtectedRoute from "./components/admin/ProtectedRoute";
 
 const queryClient = new QueryClient();
@@ -65,6 +66,14 @@ const App = () => (
             element={
               <ProtectedRoute>
                 <GalleryManager />
+              </ProtectedRoute>
+            } 
+          />
+          <Route 
+            path="/admin/settings" 
+            element={
+              <ProtectedRoute>
+                <SettingsManager />
               </ProtectedRoute>
             } 
           />

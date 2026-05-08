@@ -7,13 +7,14 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { showSuccess } from '@/utils/toast';
-import { Plus, Trash2, Edit2, X, Image as ImageIcon } from 'lucide-react';
+import { Plus, Trash2, Edit2, X, PlusCircle, MinusCircle } from 'lucide-react';
 
 const CasesManager = () => {
   const [cases, setCases] = useState<CaseStudy[]>([]);
   const [isEditing, setIsEditing] = useState(false);
   const [currentCase, setCurrentCase] = useState<Partial<CaseStudy>>({
-    id: '', title: '', category: 'Cosmetic', desc: '', before: '', after: ''
+    id: '', title: '', category: 'Cosmetic', desc: '', before: '', after: '',
+    detailedDesc: '', duration: '', procedure: ['']
   });
 
   useEffect(() => {
@@ -24,21 +25,29 @@ const CasesManager = () => {
     e.preventDefault();
     const caseToSave = {
       ...currentCase,
-      id: currentCase.id || Math.random().toString(36).substr(2, 9)
+      id: currentCase.id || Math.random().toString(36).substr(2, 9),
+      procedure: currentCase.procedure?.filter(p => p.trim() !== '') || []
     } as CaseStudy;
     
     contentService.saveCase(caseToSave);
     setCases(contentService.getCases());
     setIsEditing(false);
-    showSuccess("Case study saved.");
+    showSuccess("Case study saved successfully.");
   };
 
-  const handleDelete = (id: string) => {
-    if (confirm("Delete this case study?")) {
-      contentService.deleteCase(id);
-      setCases(contentService.getCases());
-      showSuccess("Case study removed.");
-    }
+  const handleProcedureChange = (index: number, value: string) => {
+    const newProcedure = [...(currentCase.procedure || [])];
+    newProcedure[index] = value;
+    setCurrentCase({ ...currentCase, procedure: newProcedure });
+  };
+
+  const addProcedureStep = () => {
+    setCurrentCase({ ...currentCase, procedure: [...(currentCase.procedure || []), ''] });
+  };
+
+  const removeProcedureStep = (index: number) => {
+    const newProcedure = (currentCase.procedure || []).filter((_, i) => i !== index);
+    setCurrentCase({ ...currentCase, procedure: newProcedure });
   };
 
   return (
@@ -47,9 +56,12 @@ const CasesManager = () => {
         <div className="flex justify-between items-end">
           <div>
             <h1 className="text-3xl font-bold text-slate-900">Case Studies</h1>
-            <p className="text-slate-500">Manage before/after transformations.</p>
+            <p className="text-slate-500">Manage detailed before/after transformations.</p>
           </div>
-          <Button onClick={() => { setCurrentCase({ id: '', title: '', category: 'Cosmetic', desc: '', before: '', after: '' }); setIsEditing(true); }} className="bg-slate-900 rounded-xl h-12 px-6">
+          <Button onClick={() => { 
+            setCurrentCase({ id: '', title: '', category: 'Cosmetic', desc: '', before: '', after: '', detailedDesc: '', duration: '', procedure: [''] }); 
+            setIsEditing(true); 
+          }} className="bg-slate-900 rounded-xl h-12 px-6">
             <Plus size={18} className="mr-2" /> Add Case
           </Button>
         </div>
@@ -60,7 +72,7 @@ const CasesManager = () => {
               <h3 className="text-xl font-bold">{currentCase.id ? 'Edit Case' : 'New Case Study'}</h3>
               <button onClick={() => setIsEditing(false)} className="text-slate-400 hover:text-slate-900"><X size={24} /></button>
             </div>
-            <form onSubmit={handleSave} className="space-y-6">
+            <form onSubmit={handleSave} className="space-y-8">
               <div className="grid sm:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Title</label>
@@ -71,6 +83,10 @@ const CasesManager = () => {
                   <Input value={currentCase.category} onChange={(e) => setCurrentCase({...currentCase, category: e.target.value})} placeholder="e.g. Cosmetic" required />
                 </div>
                 <div className="space-y-2">
+                  <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Duration</label>
+                  <Input value={currentCase.duration} onChange={(e) => setCurrentCase({...currentCase, duration: e.target.value})} placeholder="e.g. 2 Weeks" required />
+                </div>
+                <div className="space-y-2">
                   <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Before Image URL</label>
                   <Input value={currentCase.before} onChange={(e) => setCurrentCase({...currentCase, before: e.target.value})} placeholder="https://..." required />
                 </div>
@@ -79,12 +95,38 @@ const CasesManager = () => {
                   <Input value={currentCase.after} onChange={(e) => setCurrentCase({...currentCase, after: e.target.value})} placeholder="https://..." required />
                 </div>
               </div>
+
               <div className="space-y-2">
-                <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Description</label>
-                <Textarea value={currentCase.desc} onChange={(e) => setCurrentCase({...currentCase, desc: e.target.value})} placeholder="Describe the transformation..." required />
+                <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Short Description (Card)</label>
+                <Input value={currentCase.desc} onChange={(e) => setCurrentCase({...currentCase, desc: e.target.value})} placeholder="Brief summary..." required />
               </div>
-              <div className="flex gap-4">
-                <Button type="submit" className="bg-slate-900 rounded-xl h-12 px-8">Save Case</Button>
+
+              <div className="space-y-2">
+                <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Detailed Description (Modal)</label>
+                <Textarea value={currentCase.detailedDesc} onChange={(e) => setCurrentCase({...currentCase, detailedDesc: e.target.value})} placeholder="Full clinical story..." className="min-h-[120px]" required />
+              </div>
+
+              <div className="space-y-4">
+                <div className="flex justify-between items-center">
+                  <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Procedure Steps</label>
+                  <button type="button" onClick={addProcedureStep} className="text-slate-900 hover:text-slate-600 flex items-center gap-1 text-xs font-bold">
+                    <PlusCircle size={14} /> Add Step
+                  </button>
+                </div>
+                <div className="grid gap-3">
+                  {currentCase.procedure?.map((step, i) => (
+                    <div key={i} className="flex gap-2">
+                      <Input value={step} onChange={(e) => handleProcedureChange(i, e.target.value)} placeholder={`Step ${i + 1}`} required />
+                      <button type="button" onClick={() => removeProcedureStep(i)} className="text-rose-500 hover:text-rose-700">
+                        <MinusCircle size={20} />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex gap-4 pt-4">
+                <Button type="submit" className="bg-slate-900 rounded-xl h-12 px-8">Save Case Study</Button>
                 <Button type="button" variant="ghost" onClick={() => setIsEditing(false)} className="rounded-xl h-12">Cancel</Button>
               </div>
             </form>

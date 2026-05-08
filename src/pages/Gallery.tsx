@@ -1,12 +1,12 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
+import { useSearchParams, Link } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import SEO from '@/components/SEO';
-import { contentService, CaseStudy, GalleryImage } from '@/services/contentService';
-import { ChevronLeft, ChevronRight, Sparkles, Camera, ArrowLeft } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { contentService, CaseStudy, GalleryImage, Service } from '@/services/contentService';
+import { ChevronLeft, ChevronRight, Sparkles, Camera, ArrowLeft, Clock, CheckCircle2, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const ComparisonSlider = ({ before, after }: { before: string; after: string }) => {
@@ -53,22 +53,89 @@ const ComparisonSlider = ({ before, after }: { before: string; after: string }) 
           </div>
         </div>
       </div>
-      <div className="absolute top-4 left-4 bg-white/10 backdrop-blur-md border border-white/20 px-3 py-1 rounded-full text-[8px] font-bold text-white uppercase tracking-widest">Before</div>
-      <div className="absolute top-4 right-4 bg-white/10 backdrop-blur-md border border-white/20 px-3 py-1 rounded-full text-[8px] font-bold text-white uppercase tracking-widest">After</div>
+    </div>
+  );
+};
+
+const CaseDetailModal = ({ caseStudy, onClose }: { caseStudy: CaseStudy; onClose: () => void }) => {
+  return (
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6">
+      <div className="absolute inset-0 bg-slate-950/80 backdrop-blur-md" onClick={onClose} />
+      <div className="relative bg-white w-full max-w-5xl max-h-[90vh] overflow-y-auto rounded-[40px] shadow-2xl animate-in zoom-in-95 duration-300">
+        <button onClick={onClose} className="absolute top-8 right-8 w-12 h-12 bg-slate-100 rounded-full flex items-center justify-center hover:bg-slate-200 transition-colors z-10">
+          <X size={24} />
+        </button>
+        
+        <div className="grid lg:grid-cols-2 gap-12 p-8 lg:p-16">
+          <div className="space-y-8">
+            <ComparisonSlider before={caseStudy.before} after={caseStudy.after} />
+            <div className="grid grid-cols-2 gap-4">
+              <div className="p-6 bg-slate-50 rounded-3xl">
+                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">Duration</p>
+                <div className="flex items-center gap-2 text-slate-900 font-bold">
+                  <Clock size={16} />
+                  {caseStudy.duration}
+                </div>
+              </div>
+              <div className="p-6 bg-slate-50 rounded-3xl">
+                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">Category</p>
+                <div className="flex items-center gap-2 text-slate-900 font-bold">
+                  <Sparkles size={16} />
+                  {caseStudy.category}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="space-y-10">
+            <div className="space-y-4">
+              <h2 className="text-4xl font-bold text-slate-900">{caseStudy.title}</h2>
+              <p className="text-lg text-slate-600 leading-relaxed">{caseStudy.detailedDesc}</p>
+            </div>
+
+            <div className="space-y-6">
+              <h4 className="text-sm font-bold text-slate-900 uppercase tracking-widest">Procedure Steps</h4>
+              <div className="grid gap-4">
+                {caseStudy.procedure.map((step, i) => (
+                  <div key={i} className="flex items-center gap-4 p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                    <div className="w-8 h-8 rounded-full bg-slate-900 text-white flex items-center justify-center text-xs font-bold">
+                      {i + 1}
+                    </div>
+                    <span className="font-medium text-slate-700">{step}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <Link to="/#contact" onClick={onClose} className="block w-full bg-slate-900 text-white text-center py-6 rounded-2xl font-bold text-lg hover:bg-slate-800 transition-all">
+              Book a Similar Transformation
+            </Link>
+          </div>
+        </div>
+      </div>
     </div>
   );
 };
 
 const Gallery = () => {
+  const [searchParams] = useSearchParams();
   const [cases, setCases] = useState<CaseStudy[]>([]);
   const [gallery, setGallery] = useState<GalleryImage[]>([]);
-  const [activeTab, setActiveTab] = useState<'cases' | 'clinic'>('cases');
+  const [services, setServices] = useState<Service[]>([]);
+  const [activeTab, setActiveTab] = useState<'cases' | 'clinic' | 'treatments'>('cases');
+  const [selectedCase, setSelectedCase] = useState<CaseStudy | null>(null);
 
   useEffect(() => {
     setCases(contentService.getCases());
     setGallery(contentService.getGallery());
+    setServices(contentService.getServices());
+    
+    const tab = searchParams.get('tab');
+    if (tab === 'treatments') setActiveTab('treatments');
+    else if (tab === 'clinic') setActiveTab('clinic');
+    
     window.scrollTo(0, 0);
-  }, []);
+  }, [searchParams]);
 
   return (
     <div className="min-h-screen bg-[#FAF9F6]">
@@ -91,36 +158,30 @@ const Gallery = () => {
               The Art of <br />
               <span className="text-slate-400 italic font-serif">Transformation.</span>
             </h1>
-            <p className="text-xl text-slate-500 max-w-2xl leading-relaxed">
-              Explore our portfolio of life-changing smile makeovers and a glimpse inside our world-class facility.
-            </p>
           </div>
 
           {/* Tabs */}
-          <div className="flex gap-4 mb-16 border-b border-slate-200">
-            <button 
-              onClick={() => setActiveTab('cases')}
-              className={cn(
-                "pb-6 px-4 text-sm font-bold uppercase tracking-widest transition-all relative",
-                activeTab === 'cases' ? "text-slate-900" : "text-slate-400 hover:text-slate-600"
-              )}
-            >
-              Case Studies
-              {activeTab === 'cases' && <div className="absolute bottom-0 left-0 right-0 h-1 bg-slate-900 rounded-t-full" />}
-            </button>
-            <button 
-              onClick={() => setActiveTab('clinic')}
-              className={cn(
-                "pb-6 px-4 text-sm font-bold uppercase tracking-widest transition-all relative",
-                activeTab === 'clinic' ? "text-slate-900" : "text-slate-400 hover:text-slate-600"
-              )}
-            >
-              Studio Gallery
-              {activeTab === 'clinic' && <div className="absolute bottom-0 left-0 right-0 h-1 bg-slate-900 rounded-t-full" />}
-            </button>
+          <div className="flex gap-4 mb-16 border-b border-slate-200 overflow-x-auto no-scrollbar">
+            {[
+              { id: 'cases', label: 'Case Studies' },
+              { id: 'treatments', label: 'Treatments' },
+              { id: 'clinic', label: 'Studio Gallery' }
+            ].map((tab) => (
+              <button 
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id as any)}
+                className={cn(
+                  "pb-6 px-4 text-sm font-bold uppercase tracking-widest transition-all relative whitespace-nowrap",
+                  activeTab === tab.id ? "text-slate-900" : "text-slate-400 hover:text-slate-600"
+                )}
+              >
+                {tab.label}
+                {activeTab === tab.id && <div className="absolute bottom-0 left-0 right-0 h-1 bg-slate-900 rounded-t-full" />}
+              </button>
+            ))}
           </div>
 
-          {activeTab === 'cases' ? (
+          {activeTab === 'cases' && (
             <div className="grid md:grid-cols-2 gap-12 lg:gap-20">
               {cases.map((item) => (
                 <div key={item.id} className="space-y-8 group">
@@ -134,11 +195,42 @@ const Gallery = () => {
                     </div>
                     <h3 className="text-2xl font-bold text-slate-900">{item.title}</h3>
                     <p className="text-slate-500 leading-relaxed">{item.desc}</p>
+                    <button 
+                      onClick={() => setSelectedCase(item)}
+                      className="flex items-center gap-3 text-sm font-bold text-slate-900 group/btn"
+                    >
+                      View Case Details 
+                      <div className="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center group-hover/btn:bg-slate-900 group-hover/btn:text-white transition-all">
+                        <ChevronRight size={14} />
+                      </div>
+                    </button>
                   </div>
                 </div>
               ))}
             </div>
-          ) : (
+          )}
+
+          {activeTab === 'treatments' && (
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+              {services.map((service) => (
+                <div key={service.id} className="bg-white p-8 rounded-[40px] border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-500 group">
+                  <div className="aspect-video rounded-3xl overflow-hidden mb-8">
+                    <img src={service.image} alt={service.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                  </div>
+                  <h3 className="text-2xl font-bold text-slate-900 mb-4">{service.title}</h3>
+                  <p className="text-slate-500 leading-relaxed mb-8">{service.desc}</p>
+                  <Link to="/#contact" className="inline-flex items-center gap-2 text-sm font-bold text-slate-900 uppercase tracking-widest group/link">
+                    Inquire Now
+                    <div className="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center group-hover/link:bg-slate-900 group-hover/link:text-white transition-all">
+                      <ChevronRight size={14} />
+                    </div>
+                  </Link>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {activeTab === 'clinic' && (
             <div className="columns-1 sm:columns-2 lg:columns-3 gap-8 space-y-8">
               {gallery.map((img) => (
                 <div key={img.id} className="break-inside-avoid group relative rounded-[32px] overflow-hidden shadow-lg">
@@ -153,18 +245,10 @@ const Gallery = () => {
               ))}
             </div>
           )}
-
-          {/* Empty States */}
-          {activeTab === 'cases' && cases.length === 0 && (
-            <div className="text-center py-32 bg-white rounded-[40px] border border-dashed border-slate-200">
-              <Sparkles className="mx-auto text-slate-200 mb-4" size={48} />
-              <h3 className="text-xl font-bold text-slate-900">No cases published yet</h3>
-              <p className="text-slate-500">Check back soon for our latest transformations.</p>
-            </div>
-          )}
         </div>
       </main>
 
+      {selectedCase && <CaseDetailModal caseStudy={selectedCase} onClose={() => setSelectedCase(null)} />}
       <Footer />
     </div>
   );
