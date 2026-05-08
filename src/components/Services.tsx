@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowUpRight, Smile, Shield, Sparkles, Zap, HeartPulse, Microscope } from 'lucide-react';
 import { contentService, Service } from '@/services/contentService';
+import { Link } from 'react-router-dom';
 
 const iconMap: Record<string, any> = {
   Smile, Shield, Sparkles, Zap, HeartPulse, Microscope
@@ -76,12 +77,12 @@ const Services = () => {
         </div>
 
         <div className="mt-16 flex justify-center">
-          <button className="group flex items-center gap-4 text-sm font-bold text-slate-900 tracking-widest uppercase">
+          <Link to="/gallery?tab=services" className="group flex items-center gap-4 text-sm font-bold text-slate-900 tracking-widest uppercase">
             View All Treatments
             <div className="w-12 h-12 rounded-full bg-slate-900 text-white flex items-center justify-center transition-transform group-hover:translate-x-2">
               <ArrowUpRight size={20} />
             </div>
-          </button>
+          </Link>
         </div>
       </div>
     </section>
