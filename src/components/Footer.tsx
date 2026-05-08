@@ -1,20 +1,18 @@
 "use client";
 
 import React from 'react';
-import { Stethoscope, Instagram, Facebook, Linkedin, Mail, Phone, MapPin, ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Stethoscope, Instagram, Facebook, Linkedin, Mail, Phone, MapPin, ArrowRight, Lock } from 'lucide-react';
 
 const Footer = () => {
   return (
     <footer className="bg-slate-950 text-white pt-24 pb-24 md:pb-32 overflow-hidden relative">
-      {/* Decorative Background Element */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-500/5 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2 pointer-events-none" />
       
       <div className="max-w-7xl mx-auto px-6 md:px-20 relative z-10">
-        {/* Top CTA Section */}
         <div className="relative group mb-24">
           <div className="absolute -inset-1 bg-gradient-to-r from-blue-500/20 to-cyan-500/20 rounded-[32px] blur-xl opacity-50 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
           <div className="relative bg-white/[0.03] backdrop-blur-xl border border-white/10 rounded-[32px] p-8 md:p-12 lg:p-14 flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-12 overflow-hidden">
-            {/* Decorative circles */}
             <div className="absolute top-0 left-0 w-64 h-64 bg-blue-500/10 rounded-full -translate-x-1/2 -translate-y-1/2 blur-3xl pointer-events-none" />
             
             <div className="max-w-xl text-center lg:text-left space-y-5 relative z-10">
@@ -44,7 +42,6 @@ const Footer = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-24">
-          {/* Brand Section */}
           <div className="space-y-8">
             <div className="flex items-center gap-3">
               <div className="bg-white p-2.5 rounded-2xl">
@@ -67,7 +64,6 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* Services */}
           <div>
             <h4 className="text-lg font-bold mb-8 text-white">Our Services</h4>
             <ul className="space-y-4">
@@ -82,7 +78,6 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Contact Info */}
           <div>
             <h4 className="text-lg font-bold mb-8 text-white">Get in Touch</h4>
             <ul className="space-y-6">
@@ -116,7 +111,6 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Newsletter */}
           <div className="space-y-8">
             <div>
               <h4 className="text-lg font-bold mb-4 text-white">Newsletter</h4>
@@ -132,10 +126,15 @@ const Footer = () => {
                 Join
               </button>
             </div>
+            <div className="pt-4">
+              <Link to="/admin/login" className="inline-flex items-center gap-2 text-[10px] font-bold text-slate-600 hover:text-white transition-colors uppercase tracking-[0.2em]">
+                <Lock size={10} />
+                Staff Login
+              </Link>
+            </div>
           </div>
         </div>
         
-        {/* Bottom Bar */}
         <div className="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6 text-slate-500 text-sm">
           <p>© {new Date().getFullYear()} The Dental Studio. Crafted for excellence.</p>
           <div className="flex gap-8">
