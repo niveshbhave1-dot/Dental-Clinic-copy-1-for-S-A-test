@@ -13,13 +13,7 @@ const ServicesManager = () => {
   const [services, setServices] = useState<Service[]>([]);
   const [isEditing, setIsEditing] = useState(false);
   const [currentService, setCurrentService] = useState<Partial<Service>>({
-    id: '',
-    title: '',
-    desc: '',
-    icon: 'Smile',
-    image: '',
-    size: 'sm',
-    color: 'bg-slate-900'
+    id: '', title: '', desc: '', icon: 'Smile', image: '', size: 'sm', color: 'bg-slate-900'
   });
 
   useEffect(() => {
@@ -79,31 +73,16 @@ const ServicesManager = () => {
               <div className="grid sm:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Title</label>
-                  <Input 
-                    value={currentService.title}
-                    onChange={(e) => setCurrentService({...currentService, title: e.target.value})}
-                    placeholder="e.g. Smile Design"
-                    required
-                  />
+                  <Input value={currentService.title} onChange={(e) => setCurrentService({...currentService, title: e.target.value})} placeholder="e.g. Smile Design" required />
                 </div>
                 <div className="space-y-2">
                   <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Image URL</label>
-                  <Input 
-                    value={currentService.image}
-                    onChange={(e) => setCurrentService({...currentService, image: e.target.value})}
-                    placeholder="https://..."
-                    required
-                  />
+                  <Input value={currentService.image} onChange={(e) => setCurrentService({...currentService, image: e.target.value})} placeholder="https://..." required />
                 </div>
               </div>
               <div className="space-y-2">
                 <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Description</label>
-                <Textarea 
-                  value={currentService.desc}
-                  onChange={(e) => setCurrentService({...currentService, desc: e.target.value})}
-                  placeholder="Describe the treatment..."
-                  required
-                />
+                <Textarea value={currentService.desc} onChange={(e) => setCurrentService({...currentService, desc: e.target.value})} placeholder="Describe the treatment..." required />
               </div>
               <div className="flex gap-4">
                 <Button type="submit" className="bg-slate-900 rounded-xl h-12 px-8">Save Changes</Button>
@@ -122,20 +101,10 @@ const ServicesManager = () => {
               <h3 className="text-lg font-bold text-slate-900 mb-2">{service.title}</h3>
               <p className="text-sm text-slate-500 line-clamp-2 mb-6">{service.desc}</p>
               <div className="flex gap-2">
-                <button 
-                  onClick={() => {
-                    setCurrentService(service);
-                    setIsEditing(true);
-                  }}
-                  className="flex-1 h-10 rounded-xl border border-slate-100 text-slate-600 text-xs font-bold uppercase tracking-widest hover:bg-slate-50 transition-all flex items-center justify-center gap-2"
-                >
-                  <Edit2 size={14} />
-                  Edit
+                <button onClick={() => { setCurrentService(service); setIsEditing(true); }} className="flex-1 h-10 rounded-xl border border-slate-100 text-slate-600 text-xs font-bold uppercase tracking-widest hover:bg-slate-50 transition-all flex items-center justify-center gap-2">
+                  <Edit2 size={14} /> Edit
                 </button>
-                <button 
-                  onClick={() => handleDelete(service.id)}
-                  className="w-10 h-10 rounded-xl border border-slate-100 text-rose-500 hover:bg-rose-50 transition-all flex items-center justify-center"
-                >
+                <button onClick={() => handleDelete(service.id)} className="w-10 h-10 rounded-xl border border-slate-100 text-rose-500 hover:bg-rose-50 transition-all flex items-center justify-center">
                   <Trash2 size={14} />
                 </button>
               </div>
