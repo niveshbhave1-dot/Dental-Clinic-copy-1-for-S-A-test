@@ -3,6 +3,7 @@
 import React from 'react';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Play } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const Hero = () => {
   return (
@@ -34,13 +35,15 @@ const Hero = () => {
             </div>
             
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-              <Button size="lg" className="bg-slate-900 hover:bg-slate-800 text-white rounded-2xl px-10 h-16 text-sm font-bold tracking-widest uppercase shadow-xl shadow-slate-200 transition-all">
-                Book Consultation
+              <Button asChild size="lg" className="bg-slate-900 hover:bg-slate-800 text-white rounded-2xl px-10 h-16 text-sm font-bold tracking-widest uppercase shadow-xl shadow-slate-200 transition-all">
+                <a href="#contact">Book Consultation</a>
               </Button>
               
-              <Button variant="ghost" size="lg" className="rounded-2xl h-16 px-8 text-slate-900 font-bold tracking-widest uppercase hover:bg-slate-50 group">
-                View Gallery
-                <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+              <Button asChild variant="ghost" size="lg" className="rounded-2xl h-16 px-8 text-slate-900 font-bold tracking-widest uppercase hover:bg-slate-50 group">
+                <Link to="/gallery">
+                  View Gallery
+                  <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </Link>
               </Button>
             </div>
 

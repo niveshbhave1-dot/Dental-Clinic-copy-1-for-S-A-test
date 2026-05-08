@@ -1,0 +1,173 @@
+"use client";
+
+import React, { useState, useEffect } from 'react';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
+import SEO from '@/components/SEO';
+import { contentService, CaseStudy, GalleryImage } from '@/services/contentService';
+import { ChevronLeft, ChevronRight, Sparkles, Camera, ArrowLeft } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { cn } from '@/lib/utils';
+
+const ComparisonSlider = ({ before, after }: { before: string; after: string }) => {
+  const [sliderPos, setSliderPos] = useState(50);
+  const [isResizing, setIsResizing] = useState(false);
+  const containerRef = React.useRef<HTMLDivElement>(null);
+
+  const handleMove = (e: React.MouseEvent | React.TouchEvent) => {
+    if (!isResizing || !containerRef.current) return;
+    const rect = containerRef.current.getBoundingClientRect();
+    const x = 'touches' in e ? e.touches[0].clientX : e.clientX;
+    const position = ((x - rect.left) / rect.width) * 100;
+    if (position >= 0 && position <= 100) setSliderPos(position);
+  };
+
+  useEffect(() => {
+    const handleUp = () => setIsResizing(false);
+    window.addEventListener('mouseup', handleUp);
+    window.addEventListener('touchend', handleUp);
+    return () => {
+      window.removeEventListener('mouseup', handleUp);
+      window.removeEventListener('touchend', handleUp);
+    };
+  }, [isResizing]);
+
+  return (
+    <div 
+      ref={containerRef}
+      className="relative w-full aspect-[4/3] overflow-hidden cursor-ew-resize select-none rounded-[32px] border border-slate-100 shadow-xl"
+      onMouseDown={() => setIsResizing(true)}
+      onTouchStart={() => setIsResizing(true)}
+      onMouseMove={handleMove}
+      onTouchMove={handleMove}
+    >
+      <img src={after} alt="After" className="absolute inset-0 w-full h-full object-cover" />
+      <div className="absolute inset-0 w-full h-full overflow-hidden" style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}>
+        <img src={before} alt="Before" className="absolute inset-0 w-full h-full object-cover grayscale-[0.2]" />
+      </div>
+      <div className="absolute inset-y-0 w-[2px] bg-white/50 backdrop-blur-sm z-10" style={{ left: `${sliderPos}%` }}>
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 bg-white rounded-full shadow-2xl flex items-center justify-center border border-slate-100">
+          <div className="flex gap-0.5">
+            <ChevronLeft size={14} className="text-slate-400" />
+            <ChevronRight size={14} className="text-slate-400" />
+          </div>
+        </div>
+      </div>
+      <div className="absolute top-4 left-4 bg-white/10 backdrop-blur-md border border-white/20 px-3 py-1 rounded-full text-[8px] font-bold text-white uppercase tracking-widest">Before</div>
+      <div className="absolute top-4 right-4 bg-white/10 backdrop-blur-md border border-white/20 px-3 py-1 rounded-full text-[8px] font-bold text-white uppercase tracking-widest">After</div>
+    </div>
+  );
+};
+
+const Gallery = () => {
+  const [cases, setCases] = useState<CaseStudy[]>([]);
+  const [gallery, setGallery] = useState<GalleryImage[]>([]);
+  const [activeTab, setActiveTab] = useState<'cases' | 'clinic'>('cases');
+
+  useEffect(() => {
+    setCases(contentService.getCases());
+    setGallery(contentService.getGallery());
+    window.scrollTo(0, 0);
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-[#FAF9F6]">
+      <SEO title="Gallery | The Dental Studio Results" />
+      <Navbar />
+      
+      <main className="pt-32 pb-24">
+        <div className="max-w-7xl mx-auto px-6 md:px-20">
+          <Link to="/" className="inline-flex items-center gap-2 text-slate-400 hover:text-slate-900 transition-colors text-xs font-bold uppercase tracking-widest mb-12">
+            <ArrowLeft size={14} />
+            Back to Home
+          </Link>
+
+          <div className="space-y-6 mb-16">
+            <div className="inline-flex items-center gap-3 text-slate-400 text-[10px] font-bold tracking-[0.3em] uppercase">
+              <Sparkles size={14} className="text-amber-400" />
+              Visual Excellence
+            </div>
+            <h1 className="text-5xl lg:text-7xl font-bold text-slate-900 tracking-tight leading-[1.1]">
+              The Art of <br />
+              <span className="text-slate-400 italic font-serif">Transformation.</span>
+            </h1>
+            <p className="text-xl text-slate-500 max-w-2xl leading-relaxed">
+              Explore our portfolio of life-changing smile makeovers and a glimpse inside our world-class facility.
+            </p>
+          </div>
+
+          {/* Tabs */}
+          <div className="flex gap-4 mb-16 border-b border-slate-200">
+            <button 
+              onClick={() => setActiveTab('cases')}
+              className={cn(
+                "pb-6 px-4 text-sm font-bold uppercase tracking-widest transition-all relative",
+                activeTab === 'cases' ? "text-slate-900" : "text-slate-400 hover:text-slate-600"
+              )}
+            >
+              Case Studies
+              {activeTab === 'cases' && <div className="absolute bottom-0 left-0 right-0 h-1 bg-slate-900 rounded-t-full" />}
+            </button>
+            <button 
+              onClick={() => setActiveTab('clinic')}
+              className={cn(
+                "pb-6 px-4 text-sm font-bold uppercase tracking-widest transition-all relative",
+                activeTab === 'clinic' ? "text-slate-900" : "text-slate-400 hover:text-slate-600"
+              )}
+            >
+              Studio Gallery
+              {activeTab === 'clinic' && <div className="absolute bottom-0 left-0 right-0 h-1 bg-slate-900 rounded-t-full" />}
+            </button>
+          </div>
+
+          {activeTab === 'cases' ? (
+            <div className="grid md:grid-cols-2 gap-12 lg:gap-20">
+              {cases.map((item) => (
+                <div key={item.id} className="space-y-8 group">
+                  <ComparisonSlider before={item.before} after={item.after} />
+                  <div className="space-y-4">
+                    <div className="flex items-center gap-4">
+                      <span className="text-[10px] font-bold text-slate-900 uppercase tracking-widest bg-white border border-slate-100 px-4 py-1.5 rounded-full shadow-sm">
+                        {item.category}
+                      </span>
+                      <div className="h-[1px] flex-1 bg-slate-200" />
+                    </div>
+                    <h3 className="text-2xl font-bold text-slate-900">{item.title}</h3>
+                    <p className="text-slate-500 leading-relaxed">{item.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="columns-1 sm:columns-2 lg:columns-3 gap-8 space-y-8">
+              {gallery.map((img) => (
+                <div key={img.id} className="break-inside-avoid group relative rounded-[32px] overflow-hidden shadow-lg">
+                  <img src={img.url} alt={img.caption} className="w-full h-auto transition-transform duration-700 group-hover:scale-110" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-8">
+                    <div className="text-white">
+                      <p className="text-[10px] font-bold uppercase tracking-widest text-slate-300 mb-1">{img.category}</p>
+                      <p className="font-bold text-lg">{img.caption}</p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* Empty States */}
+          {activeTab === 'cases' && cases.length === 0 && (
+            <div className="text-center py-32 bg-white rounded-[40px] border border-dashed border-slate-200">
+              <Sparkles className="mx-auto text-slate-200 mb-4" size={48} />
+              <h3 className="text-xl font-bold text-slate-900">No cases published yet</h3>
+              <p className="text-slate-500">Check back soon for our latest transformations.</p>
+            </div>
+          )}
+        </div>
+      </main>
+
+      <Footer />
+    </div>
+  );
+};
+
+export default Gallery;

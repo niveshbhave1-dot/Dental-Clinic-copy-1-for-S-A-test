@@ -30,13 +30,11 @@ export interface CaseStudy {
   after: string;
 }
 
-export interface Testimonial {
+export interface GalleryImage {
   id: string;
-  name: string;
-  role: string;
-  text: string;
-  rating: number;
-  image: string;
+  url: string;
+  caption: string;
+  category: string;
 }
 
 // Initial Data
@@ -78,7 +76,21 @@ const INITIAL_CASES: CaseStudy[] = [
     desc: "A comprehensive approach to restoring both function and natural aesthetics for a life-changing result.",
     before: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&q=80&w=800",
     after: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&q=80&w=800"
+  },
+  {
+    id: '2',
+    title: "Signature Porcelain Veneers",
+    category: "Cosmetic",
+    desc: "Hand-crafted ceramics designed to match the patient's natural tooth texture and light reflection.",
+    before: "https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&q=80&w=800",
+    after: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=800"
   }
+];
+
+const INITIAL_GALLERY: GalleryImage[] = [
+  { id: '1', url: 'https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&q=80&w=600', caption: 'Modern Operatory', category: 'Clinic' },
+  { id: '2', url: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=600', caption: 'Digital Scanning', category: 'Tech' },
+  { id: '3', url: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=600', caption: 'Patient Comfort', category: 'Clinic' },
 ];
 
 // Storage Keys
@@ -86,6 +98,7 @@ const KEYS = {
   SERVICES: 'ds_services',
   LEADS: 'ds_leads',
   CASES: 'ds_cases',
+  GALLERY: 'ds_gallery',
   TESTIMONIALS: 'ds_testimonials'
 };
 
@@ -144,5 +157,23 @@ export const contentService = {
     if (index > -1) cases[index] = caseStudy;
     else cases.push(caseStudy);
     contentService.setData(KEYS.CASES, cases);
+  },
+  deleteCase: (id: string) => {
+    const cases = contentService.getCases().filter(c => c.id !== id);
+    contentService.setData(KEYS.CASES, cases);
+  },
+
+  // Gallery
+  getGallery: () => contentService.getData<GalleryImage>(KEYS.GALLERY, INITIAL_GALLERY),
+  saveGalleryImage: (image: GalleryImage) => {
+    const gallery = contentService.getGallery();
+    const index = gallery.findIndex(g => g.id === image.id);
+    if (index > -1) gallery[index] = image;
+    else gallery.push(image);
+    contentService.setData(KEYS.GALLERY, gallery);
+  },
+  deleteGalleryImage: (id: string) => {
+    const gallery = contentService.getGallery().filter(g => g.id !== id);
+    contentService.setData(KEYS.GALLERY, gallery);
   }
 };

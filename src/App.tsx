@@ -4,11 +4,14 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
+import Gallery from "./pages/Gallery";
 import NotFound from "./pages/NotFound";
 import Login from "./pages/admin/Login";
 import Dashboard from "./pages/admin/Dashboard";
 import LeadsManager from "./pages/admin/LeadsManager";
 import ServicesManager from "./pages/admin/ServicesManager";
+import CasesManager from "./pages/admin/CasesManager";
+import GalleryManager from "./pages/admin/GalleryManager";
 import ProtectedRoute from "./components/admin/ProtectedRoute";
 
 const queryClient = new QueryClient();
@@ -21,6 +24,7 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
+          <Route path="/gallery" element={<Gallery />} />
           
           {/* Admin Routes */}
           <Route path="/admin/login" element={<Login />} />
@@ -49,10 +53,18 @@ const App = () => (
             } 
           />
           <Route 
+            path="/admin/cases" 
+            element={
+              <ProtectedRoute>
+                <CasesManager />
+              </ProtectedRoute>
+            } 
+          />
+          <Route 
             path="/admin/gallery" 
             element={
               <ProtectedRoute>
-                <div className="p-8 text-center">Gallery Manager Coming Soon</div>
+                <GalleryManager />
               </ProtectedRoute>
             } 
           />
