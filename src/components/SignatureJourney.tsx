@@ -1,26 +1,15 @@
 "use client";
 
-import React from 'react';
-
-const steps = [
-  {
-    title: "The Discovery",
-    desc: "We listen to your goals and use 3D scans to show you what's possible. No messy molds, just a clear vision.",
-    image: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=400"
-  },
-  {
-    title: "The Preview",
-    desc: "Try on your new smile. We create a temporary version so you can see and feel the result before we finalize it.",
-    image: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&q=80&w=400"
-  },
-  {
-    title: "The Reveal",
-    desc: "Your custom-crafted smile is placed with precision. You leave with a look that is uniquely, beautifully yours.",
-    image: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=400"
-  }
-];
+import React, { useEffect, useState } from 'react';
+import { contentService, JourneyStep } from '@/services/contentService';
 
 const SignatureJourney = () => {
+  const [steps, setSteps] = useState<JourneyStep[]>([]);
+
+  useEffect(() => {
+    setSteps(contentService.getJourney());
+  }, []);
+
   return (
     <section className="py-24 md:py-32 bg-white">
       <div className="max-w-7xl mx-auto px-6 md:px-20">
@@ -31,7 +20,7 @@ const SignatureJourney = () => {
 
         <div className="grid lg:grid-cols-3 gap-16">
           {steps.map((step, i) => (
-            <div key={i} className="group space-y-8">
+            <div key={step.id} className="group space-y-8">
               <div className="relative aspect-[3/4] rounded-[60px] overflow-hidden">
                 <img 
                   src={step.image} 

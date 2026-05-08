@@ -1,29 +1,20 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { CheckCircle2, ArrowRight, Sparkles, Wand2 } from 'lucide-react';
 import { showSuccess } from '@/utils/toast';
-
-const steps = [
-  {
-    question: "What would you like to improve?",
-    options: ["The color of my teeth", "The shape or alignment", "Replacing a missing tooth", "A complete makeover"]
-  },
-  {
-    question: "What is most important to you?",
-    options: ["A natural look", "A bright 'Hollywood' look", "Fixing pain or function", "Speed of treatment"]
-  },
-  {
-    question: "How can we best help you today?",
-    options: ["I'm ready to book a visit", "I want a price estimate", "I have a few questions first"]
-  }
-];
+import { contentService, AssessmentStep } from '@/services/contentService';
 
 const SmileAssessment = () => {
+  const [steps, setSteps] = useState<AssessmentStep[]>([]);
   const [currentStep, setCurrentStep] = useState(0);
   const [isFinished, setIsFinished] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
+
+  useEffect(() => {
+    setSteps(contentService.getAssessment());
+  }, []);
 
   const handleNext = () => {
     setIsAnimating(true);
@@ -38,9 +29,10 @@ const SmileAssessment = () => {
     }, 300);
   };
 
+  if (steps.length === 0) return null;
+
   return (
     <section className="py-24 md:py-32 bg-slate-950 relative overflow-hidden">
-      {/* Decorative Background Elements */}
       <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-blue-500/10 rounded-full blur-[120px] -z-10" />
       <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-emerald-500/10 rounded-full blur-[120px] -z-10" />
 
@@ -61,23 +53,6 @@ const SmileAssessment = () => {
                 Take a moment to define your goals. Our specialists use these insights to craft a treatment plan as unique as your signature.
               </p>
             </div>
-            
-            <div className="grid gap-6">
-              {[
-                { title: "Precision Planning", desc: "Tailored to your facial symmetry." },
-                { title: "Expert Consultation", desc: "Direct access to lead specialists." }
-              ].map((item, i) => (
-                <div key={i} className="flex gap-4 items-start group">
-                  <div className="mt-1 w-6 h-6 rounded-full bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400 group-hover:bg-emerald-500 group-hover:text-white transition-all duration-500">
-                    <CheckCircle2 size={14} />
-                  </div>
-                  <div>
-                    <h4 className="text-white font-bold">{item.title}</h4>
-                    <p className="text-slate-500 text-sm">{item.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
           </div>
 
           <div className="relative">
@@ -88,7 +63,7 @@ const SmileAssessment = () => {
                     <div className="space-y-1">
                       <p className="text-[10px] font-bold text-slate-500 tracking-[0.3em] uppercase">Step 0{currentStep + 1}</p>
                       <div className="flex gap-1.5">
-                        {[0, 1, 2].map((i) => (
+                        {steps.map((_, i) => (
                           <div key={i} className={`h-1 w-10 rounded-full transition-all duration-500 ${i <= currentStep ? 'bg-amber-400' : 'bg-white/10'}`} />
                         ))}
                       </div>
@@ -117,30 +92,21 @@ const SmileAssessment = () => {
                 </div>
               ) : (
                 <div className="flex-1 flex flex-col items-center justify-center text-center space-y-8 py-10 animate-in zoom-in-95 duration-700">
-                  <div className="relative">
-                    <div className="absolute inset-0 bg-emerald-500 blur-3xl opacity-20 animate-pulse" />
-                    <div className="w-24 h-24 bg-emerald-500 text-white rounded-full flex items-center justify-center relative z-10 shadow-2xl shadow-emerald-500/20">
-                      <CheckCircle2 size={48} />
-                    </div>
+                  <div className="w-24 h-24 bg-emerald-500 text-white rounded-full flex items-center justify-center relative z-10 shadow-2xl shadow-emerald-500/20">
+                    <CheckCircle2 size={48} />
                   </div>
                   <div className="space-y-4">
                     <h3 className="text-4xl font-bold text-white">Discovery Complete</h3>
                     <p className="text-slate-400 max-w-xs mx-auto leading-relaxed">
-                      We've analyzed your preferences. A patient coordinator will contact you within 24 hours to discuss your path forward.
+                      We've analyzed your preferences. A patient coordinator will contact you within 24 hours.
                     </p>
                   </div>
-                  <Button 
-                    onClick={() => setIsFinished(false)} 
-                    className="bg-white text-slate-950 hover:bg-slate-200 rounded-full px-12 h-16 text-lg font-bold transition-all hover:scale-105"
-                  >
+                  <Button onClick={() => setIsFinished(false)} className="bg-white text-slate-950 hover:bg-slate-200 rounded-full px-12 h-16 text-lg font-bold">
                     Return to Studio
                   </Button>
                 </div>
               )}
             </div>
-            
-            {/* Decorative Ring */}
-            <div className="absolute -inset-10 border border-white/5 rounded-[80px] -z-10 pointer-events-none" />
           </div>
         </div>
       </div>

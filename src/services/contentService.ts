@@ -4,13 +4,50 @@
 export interface ClinicSettings {
   name: string;
   tagline: string;
-  heroTitle: string;
-  heroSubtitle: string;
   phone: string;
   email: string;
   address: string;
   whatsapp: string;
   googleReviewsUrl: string;
+}
+
+export interface HeroContent {
+  title: string;
+  subtitle: string;
+  image: string;
+  ctaText: string;
+  secondaryCtaText: string;
+}
+
+export interface JourneyStep {
+  id: string;
+  title: string;
+  desc: string;
+  image: string;
+}
+
+export interface AssessmentStep {
+  id: string;
+  question: string;
+  options: string[];
+}
+
+export interface AboutContent {
+  title: string;
+  subtitle: string;
+  description: string;
+  features: { icon: string; text: string }[];
+  quote: string;
+  quoteAuthor: string;
+}
+
+export interface Testimonial {
+  id: string;
+  name: string;
+  role: string;
+  text: string;
+  rating: number;
+  image: string;
 }
 
 export interface Service {
@@ -65,8 +102,6 @@ export interface GalleryImage {
 const DEFAULT_SETTINGS: ClinicSettings = {
   name: "The Dental Studio",
   tagline: "Dental Excellence",
-  heroTitle: "A Smile That Feels Like You.",
-  heroSubtitle: "Expert cosmetic dentistry designed to enhance your natural beauty. We focus on texture, light, and personality.",
   phone: "+91 98765 43210",
   email: "care@thedentalstudio.com",
   address: "Suite 402, Medical Plaza, Hyderabad",
@@ -74,53 +109,53 @@ const DEFAULT_SETTINGS: ClinicSettings = {
   googleReviewsUrl: "https://maps.google.com"
 };
 
-const INITIAL_SERVICES: Service[] = [
-  { id: '1', title: "Smile Design", desc: "See your new smile in 3D before we even touch a tooth.", icon: "Smile", image: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=600", size: "lg", color: "bg-blue-500" },
-  { id: '2', title: "Natural Veneers", desc: "Ultra-thin ceramics that mimic real enamel texture.", icon: "Shield", image: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=600", size: "sm", color: "bg-slate-900" },
-  { id: '3', title: "Gentle Implants", desc: "Computer-guided precision for faster healing.", icon: "Sparkles", image: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&q=80&w=600", size: "sm", color: "bg-emerald-500" }
+const DEFAULT_HERO: HeroContent = {
+  title: "A Smile That Feels Like You.",
+  subtitle: "Expert cosmetic dentistry designed to enhance your natural beauty. We focus on texture, light, and personality.",
+  image: "https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&q=80&w=800",
+  ctaText: "Book Consultation",
+  secondaryCtaText: "View Gallery"
+};
+
+const INITIAL_JOURNEY: JourneyStep[] = [
+  { id: '1', title: "The Discovery", desc: "We listen to your goals and use 3D scans to show you what's possible.", image: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=400" },
+  { id: '2', title: "The Preview", desc: "Try on your new smile. We create a temporary version so you can see and feel the result.", image: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&q=80&w=400" },
+  { id: '3', title: "The Reveal", desc: "Your custom-crafted smile is placed with precision. You leave with a look that is uniquely yours.", image: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=400" }
 ];
 
-const INITIAL_TECH: TechItem[] = [
-  { id: '1', title: "Digital Diagnostics", desc: "High-definition imaging for complete transparency.", icon: "Monitor", image: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=600", color: "bg-blue-500/10 text-blue-600" },
-  { id: '2', title: "Hospital-Grade Safety", desc: "Sterilization protocols that exceed international standards.", icon: "ShieldCheck", image: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&q=80&w=600", color: "bg-emerald-500/10 text-emerald-600" },
-  { id: '3', title: "3D Smile Preview", desc: "Visualize your final results before starting treatment.", icon: "Zap", image: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=600", color: "bg-amber-500/10 text-amber-600" }
+const INITIAL_ASSESSMENT: AssessmentStep[] = [
+  { id: '1', question: "What would you like to improve?", options: ["The color of my teeth", "The shape or alignment", "Replacing a missing tooth", "A complete makeover"] },
+  { id: '2', question: "What is most important to you?", options: ["A natural look", "A bright 'Hollywood' look", "Fixing pain or function", "Speed of treatment"] },
+  { id: '3', question: "How can we best help you today?", options: ["I'm ready to book a visit", "I want a price estimate", "I have a few questions first"] }
 ];
 
-const INITIAL_CASES: CaseStudy[] = [
-  {
-    id: '1',
-    title: "Full Mouth Rehabilitation",
-    category: "Restorative",
-    shortDesc: "A comprehensive approach to restoring both function and natural aesthetics.",
-    longDesc: "This patient presented with multiple missing teeth and severe wear. We utilized digital smile design to plan a full mouth reconstruction using a combination of zirconia crowns and dental implants.",
-    before: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&q=80&w=800",
-    after: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&q=80&w=800",
-    duration: "4 Months",
-    complexity: "Complex"
-  },
-  {
-    id: '2',
-    title: "Signature Porcelain Veneers",
-    category: "Cosmetic",
-    shortDesc: "Hand-crafted ceramics designed to match natural tooth texture.",
-    longDesc: "A complete smile makeover using 10 porcelain veneers. The goal was to correct minor crowding and discoloration while maintaining a natural, non-artificial look.",
-    before: "https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&q=80&w=800",
-    after: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=800",
-    duration: "2 Weeks",
-    complexity: "Moderate"
-  }
-];
+const DEFAULT_ABOUT: AboutContent = {
+  title: "A Different Kind of Experience",
+  subtitle: "The Clinic",
+  description: "We believe that great dentistry is built on trust. Our clinic is a space where you are heard, your concerns are validated, and your treatment is never rushed.",
+  features: [
+    { icon: "Star", text: "Personalized Attention" },
+    { icon: "CheckCircle2", text: "Transparent Pricing" },
+    { icon: "Shield", text: "Strict Hygiene Protocols" },
+    { icon: "Heart", text: "Comfort-Focused" }
+  ],
+  quote: "Our goal is to provide dentistry that is as beautiful as it is functional. We treat every patient with the same care we would give our own family.",
+  quoteAuthor: "The Clinical Team"
+};
 
-const INITIAL_GALLERY: GalleryImage[] = [
-  { id: '1', url: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=800", caption: "Modern Consultation Room", category: "Clinic" },
-  { id: '2', url: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&q=80&w=800", caption: "Advanced Sterilization Lab", category: "Clinic" },
-  { id: '3', url: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=800", caption: "Patient Comfort Lounge", category: "Clinic" },
-  { id: '4', url: "https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&q=80&w=800", caption: "Digital Imaging Suite", category: "Clinic" }
+const INITIAL_TESTIMONIALS: Testimonial[] = [
+  { id: '1', name: "Ananya Sharma", role: "Fashion Designer", text: "I was terrified of dentists until I found The Dental Studio. The technology they use is mind-blowing.", rating: 5, image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=150&h=150" },
+  { id: '2', name: "Vikram Malhotra", role: "CEO, Tech Solutions", text: "The smile makeover changed how I present myself in boardrooms. It's not just dentistry; it's a confidence booster.", rating: 5, image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=150&h=150" }
 ];
 
 // Storage Keys
 const KEYS = {
   SETTINGS: 'ds_settings',
+  HERO: 'ds_hero',
+  JOURNEY: 'ds_journey',
+  ASSESSMENT: 'ds_assessment',
+  ABOUT: 'ds_about',
+  TESTIMONIALS: 'ds_testimonials',
   SERVICES: 'ds_services',
   TECH: 'ds_tech',
   LEADS: 'ds_leads',
@@ -142,8 +177,38 @@ export const contentService = {
   getSettings: () => contentService.getData<ClinicSettings>(KEYS.SETTINGS, DEFAULT_SETTINGS),
   saveSettings: (settings: ClinicSettings) => contentService.setData(KEYS.SETTINGS, settings),
 
-  // Services
-  getServices: () => contentService.getData<Service[]>(KEYS.SERVICES, INITIAL_SERVICES),
+  // Hero
+  getHero: () => contentService.getData<HeroContent>(KEYS.HERO, DEFAULT_HERO),
+  saveHero: (hero: HeroContent) => contentService.setData(KEYS.HERO, hero),
+
+  // Journey
+  getJourney: () => contentService.getData<JourneyStep[]>(KEYS.JOURNEY, INITIAL_JOURNEY),
+  saveJourney: (steps: JourneyStep[]) => contentService.setData(KEYS.JOURNEY, steps),
+
+  // Assessment
+  getAssessment: () => contentService.getData<AssessmentStep[]>(KEYS.ASSESSMENT, INITIAL_ASSESSMENT),
+  saveAssessment: (steps: AssessmentStep[]) => contentService.setData(KEYS.ASSESSMENT, steps),
+
+  // About
+  getAbout: () => contentService.getData<AboutContent>(KEYS.ABOUT, DEFAULT_ABOUT),
+  saveAbout: (about: AboutContent) => contentService.setData(KEYS.ABOUT, about),
+
+  // Testimonials
+  getTestimonials: () => contentService.getData<Testimonial[]>(KEYS.TESTIMONIALS, INITIAL_TESTIMONIALS),
+  saveTestimonial: (testimonial: Testimonial) => {
+    const items = contentService.getTestimonials();
+    const index = items.findIndex(t => t.id === testimonial.id);
+    if (index > -1) items[index] = testimonial;
+    else items.push(testimonial);
+    contentService.setData(KEYS.TESTIMONIALS, items);
+  },
+  deleteTestimonial: (id: string) => {
+    const items = contentService.getTestimonials().filter(t => t.id !== id);
+    contentService.setData(KEYS.TESTIMONIALS, items);
+  },
+
+  // Services, Tech, Leads, Cases, Gallery (Existing methods remain same)
+  getServices: () => contentService.getData<Service[]>(KEYS.SERVICES, []),
   saveService: (service: Service) => {
     const services = contentService.getServices();
     const index = services.findIndex(s => s.id === service.id);
@@ -155,9 +220,7 @@ export const contentService = {
     const services = contentService.getServices().filter(s => s.id !== id);
     contentService.setData(KEYS.SERVICES, services);
   },
-
-  // Tech
-  getTech: () => contentService.getData<TechItem[]>(KEYS.TECH, INITIAL_TECH),
+  getTech: () => contentService.getData<TechItem[]>(KEYS.TECH, []),
   saveTech: (item: TechItem) => {
     const tech = contentService.getTech();
     const index = tech.findIndex(t => t.id === item.id);
@@ -169,8 +232,6 @@ export const contentService = {
     const tech = contentService.getTech().filter(t => t.id !== id);
     contentService.setData(KEYS.TECH, tech);
   },
-
-  // Leads
   getLeads: () => contentService.getData<Lead[]>(KEYS.LEADS, []),
   addLead: (lead: Omit<Lead, 'id' | 'status' | 'createdAt'>) => {
     const leads = contentService.getLeads();
@@ -183,9 +244,7 @@ export const contentService = {
     const index = leads.findIndex(l => l.id === id);
     if (index > -1) { leads[index].status = status; contentService.setData(KEYS.LEADS, leads); }
   },
-
-  // Cases
-  getCases: () => contentService.getData<CaseStudy>(KEYS.CASES, INITIAL_CASES),
+  getCases: () => contentService.getData<CaseStudy[]>(KEYS.CASES, []),
   saveCase: (caseStudy: CaseStudy) => {
     const cases = contentService.getCases();
     const index = cases.findIndex(c => c.id === caseStudy.id);
@@ -197,9 +256,7 @@ export const contentService = {
     const cases = contentService.getCases().filter(c => c.id !== id);
     contentService.setData(KEYS.CASES, cases);
   },
-
-  // Gallery
-  getGallery: () => contentService.getData<GalleryImage[]>(KEYS.GALLERY, INITIAL_GALLERY),
+  getGallery: () => contentService.getData<GalleryImage[]>(KEYS.GALLERY, []),
   saveGalleryImage: (image: GalleryImage) => {
     const gallery = contentService.getGallery();
     const index = gallery.findIndex(g => g.id === image.id);

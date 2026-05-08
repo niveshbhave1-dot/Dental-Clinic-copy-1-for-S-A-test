@@ -11,7 +11,8 @@ import {
   ChevronRight,
   Sparkles,
   Settings,
-  Monitor
+  Monitor,
+  LayoutTemplate
 } from 'lucide-react';
 import { authService } from '@/services/authService';
 import { cn } from '@/lib/utils';
@@ -19,6 +20,7 @@ import { cn } from '@/lib/utils';
 const menuItems = [
   { name: 'Overview', icon: LayoutDashboard, path: '/admin/dashboard' },
   { name: 'Leads Inbox', icon: Users, path: '/admin/leads' },
+  { name: 'Homepage Sections', icon: LayoutTemplate, path: '/admin/sections' },
   { name: 'Services', icon: Stethoscope, path: '/admin/services' },
   { name: 'Case Studies', icon: Sparkles, path: '/admin/cases' },
   { name: 'Technology', icon: Monitor, path: '/admin/tech' },
