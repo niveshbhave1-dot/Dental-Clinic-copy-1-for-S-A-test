@@ -1,94 +1,75 @@
 "use client";
 
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { CheckCircle2, Heart, Shield, Star } from 'lucide-react';
-import { contentService, AboutContent } from '@/services/contentService';
 
 const About = () => {
-  const [about, setAbout] = useState<AboutContent | null>(null);
-
-  useEffect(() => {
-    setAbout(contentService.getAbout());
-  }, []);
-
-  if (!about) return null;
-
-  const titleParts = about.title.split('.');
-
   return (
-    <section id="the-clinic" className="py-48 lg:py-64 bg-[#FAF9F6]">
+    <section id="the-clinic" className="py-24 md:py-32 bg-slate-50">
       <div className="max-w-7xl mx-auto px-6 md:px-20">
-        <div className="grid lg:grid-cols-2 gap-32 lg:gap-48 items-center">
+        <div className="grid lg:grid-cols-2 gap-20 items-center">
           <div className="relative">
-            <div className="grid grid-cols-2 gap-12">
-              <div className="space-y-12">
+            <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-4">
                 <img 
                   src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&q=80&w=400" 
                   alt="Clinic Interior" 
-                  className="rounded-[80px] shadow-2xl w-full h-96 object-cover"
+                  className="rounded-[32px] shadow-lg w-full h-64 object-cover"
                 />
-                <div className="bg-slate-900 p-14 rounded-[80px] text-white space-y-8">
-                  <p className="text-4xl font-heading">Patient-First</p>
-                  <p className="text-slate-400 text-lg leading-relaxed font-light tracking-wide">Our core philosophy for over a decade.</p>
+                <div className="bg-slate-900 p-8 rounded-[32px] text-white space-y-2">
+                  <p className="text-xl font-bold">Patient-First</p>
+                  <p className="text-slate-400 text-sm">Our core philosophy for over a decade.</p>
                 </div>
               </div>
-              <div className="space-y-12 pt-32">
-                <div className="bg-white p-14 rounded-[80px] border border-slate-100 shadow-sm space-y-8">
-                  <Heart className="text-slate-900 h-14 w-14" />
-                  <p className="text-4xl font-heading text-slate-900">Gentle Care</p>
-                  <p className="text-slate-500 text-lg leading-relaxed font-light tracking-wide">Designed for anxious patients.</p>
+              <div className="space-y-4 pt-12">
+                <div className="bg-white p-8 rounded-[32px] border border-slate-100 shadow-sm space-y-2">
+                  <Heart className="text-slate-900 h-8 w-8" />
+                  <p className="text-xl font-bold text-slate-900">Gentle Care</p>
+                  <p className="text-slate-500 text-sm">Designed for anxious patients.</p>
                 </div>
                 <img 
                   src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=400" 
                   alt="Doctor at work" 
-                  className="rounded-[80px] shadow-2xl w-full h-96 object-cover"
+                  className="rounded-[32px] shadow-lg w-full h-64 object-cover"
                 />
               </div>
             </div>
           </div>
 
-          <div className="space-y-20">
-            <div className="space-y-12">
-              <h2 className="text-7xl lg:text-[110px] font-heading text-slate-900 tracking-tight leading-[0.9]">
-                {titleParts[0]}
-                {titleParts[1] && (
-                  <>
-                    <br />
-                    <span className="text-slate-400 italic font-serif font-light block mt-8">{titleParts[1]}</span>
-                  </>
-                )}
-              </h2>
-              <p className="text-2xl text-slate-500 leading-relaxed font-light tracking-wide">
-                {about.description}
+          <div className="space-y-8">
+            <div className="space-y-4">
+              <h2 className="text-4xl lg:text-6xl font-bold text-slate-900 tracking-tight">A Different Kind <br className="hidden sm:block" /> of Experience</h2>
+              <p className="text-lg text-slate-600 leading-relaxed">
+                We believe that great dentistry is built on trust. Our clinic is a space where you are heard, your concerns are validated, and your treatment is never rushed.
               </p>
             </div>
             
-            <div className="grid sm:grid-cols-2 gap-10">
+            <div className="grid sm:grid-cols-2 gap-6">
               {[
-                { icon: <Star className="h-8 w-8" />, text: "Personalized Attention" },
-                { icon: <CheckCircle2 className="h-8 w-8" />, text: "Transparent Pricing" },
-                { icon: <Shield className="h-8 w-8" />, text: "Strict Hygiene Protocols" },
-                { icon: <Heart className="h-8 w-8" />, text: "Comfort-Focused" }
+                { icon: <Star className="h-5 w-5" />, text: "Personalized Attention" },
+                { icon: <CheckCircle2 className="h-5 w-5" />, text: "Transparent Pricing" },
+                { icon: <Shield className="h-5 w-5" />, text: "Strict Hygiene Protocols" },
+                { icon: <Heart className="h-5 w-5" />, text: "Comfort-Focused" }
               ].map((item, i) => (
-                <div key={i} className="flex items-center gap-8 p-10 bg-white rounded-[40px] border border-slate-100 shadow-sm">
+                <div key={i} className="flex items-center gap-3 p-4 bg-white rounded-2xl border border-slate-100">
                   <div className="text-slate-900">{item.icon}</div>
-                  <span className="text-slate-700 font-medium text-lg tracking-wide">{item.text}</span>
+                  <span className="text-slate-700 font-medium">{item.text}</span>
                 </div>
               ))}
             </div>
 
-            <div className="p-16 bg-slate-900 rounded-[80px] text-white relative overflow-hidden shadow-2xl">
+            <div className="p-8 bg-slate-900 rounded-[32px] text-white relative overflow-hidden">
               <div className="relative z-10">
-                <p className="text-3xl italic font-serif font-light mb-12 opacity-90 leading-relaxed">
-                  "{about.quote}"
+                <p className="text-lg italic mb-4 opacity-90">
+                  "Our goal is to provide dentistry that is as beautiful as it is functional. We treat every patient with the same care we would give our own family."
                 </p>
-                <div className="flex items-center gap-8">
-                  <div className="w-20 h-20 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center font-serif text-3xl">
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center font-bold">
                     DR
                   </div>
                   <div>
-                    <p className="font-heading text-2xl">{about.quoteAuthor}</p>
-                    <p className="text-[11px] font-bold text-slate-500 uppercase tracking-[0.4em]">Lead Specialists</p>
+                    <p className="font-bold">The Clinical Team</p>
+                    <p className="text-sm text-slate-400">Lead Specialists</p>
                   </div>
                 </div>
               </div>

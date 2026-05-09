@@ -17,38 +17,62 @@ const Footer = () => {
   if (!settings || !footer) return null;
 
   return (
-    <footer className="bg-slate-950 text-white pt-48 pb-24 md:pb-32 overflow-hidden relative">
+    <footer className="bg-slate-950 text-white pt-24 pb-24 md:pb-32 overflow-hidden relative">
       <div className="max-w-7xl mx-auto px-6 md:px-20 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-24 mb-48">
-          <div className="space-y-12">
-            <div className="flex items-center gap-4">
-              <div className="bg-white p-3 rounded-full">
+        <div className="relative group mb-24">
+          <div className="relative bg-white/[0.03] backdrop-blur-xl border border-white/10 rounded-[32px] p-8 md:p-12 lg:p-14 flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-12 overflow-hidden">
+            <div className="max-w-xl text-center lg:text-left space-y-5 relative z-10">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-tight">
+                Ready to transform <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-cyan-300 italic font-serif">your smile?</span>
+              </h2>
+              <p className="text-slate-400 text-base lg:text-lg leading-relaxed max-w-md mx-auto lg:mx-0">
+                Join over 5,000+ happy patients who trust us with their dental health and aesthetics.
+              </p>
+            </div>
+            
+            <div className="relative z-10 flex flex-col items-center lg:items-end gap-4 w-full lg:w-auto">
+              <a href="#contact" className="group relative bg-white text-slate-950 w-full sm:w-auto px-8 py-4 rounded-xl font-bold text-base flex items-center justify-center gap-3 hover:bg-blue-50 transition-all shadow-lg active:scale-95">
+                Book Consultation
+                <ArrowRight className="group-hover:translate-x-1 transition-transform" size={18} />
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-24">
+          <div className="space-y-8">
+            <div className="flex items-center gap-3">
+              <div className="bg-white p-2.5 rounded-2xl">
                 <Stethoscope className="h-6 w-6 text-slate-950" />
               </div>
               <div className="flex flex-col">
-                <span className="text-2xl font-heading text-white leading-none tracking-tight">{settings.name.toUpperCase()}</span>
-                <span className="text-[9px] font-bold text-slate-500 tracking-[0.4em] uppercase mt-1">{settings.tagline}</span>
+                <span className="text-xl font-bold text-white leading-none tracking-tight">{settings.name.toUpperCase()}</span>
+                <span className="text-[10px] font-bold text-slate-500 tracking-[0.2em] uppercase">{settings.tagline}</span>
               </div>
             </div>
-            <p className="text-slate-400 leading-relaxed text-xl font-light tracking-wide">
+            <p className="text-slate-400 leading-relaxed text-lg">
               {footer.description}
             </p>
-            <div className="flex gap-6">
-              {[Instagram, Facebook, Linkedin].map((Icon, i) => (
-                <a key={i} href="#" className="w-14 h-14 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white hover:text-slate-950 transition-all duration-500">
-                  <Icon size={20} />
-                </a>
-              ))}
+            <div className="flex gap-4">
+              <a href={footer.instagram} className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white hover:text-slate-950 transition-all duration-300">
+                <Instagram size={20} />
+              </a>
+              <a href={footer.facebook} className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white hover:text-slate-950 transition-all duration-300">
+                <Facebook size={20} />
+              </a>
+              <a href={footer.linkedin} className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white hover:text-slate-950 transition-all duration-300">
+                <Linkedin size={20} />
+              </a>
             </div>
           </div>
 
           <div>
-            <h4 className="text-[11px] font-bold mb-12 text-slate-500 uppercase tracking-[0.4em]">Our Expertise</h4>
-            <ul className="space-y-6">
+            <h4 className="text-lg font-bold mb-8 text-white">Our Services</h4>
+            <ul className="space-y-4">
               {['Cosmetic Dentistry', 'Dental Implants', 'Orthodontics', 'Pediatric Care', 'Teeth Whitening'].map((item) => (
                 <li key={item}>
-                  <a href="#" className="text-lg font-light tracking-wide text-slate-400 hover:text-white transition-colors flex items-center group">
-                    <span className="w-0 group-hover:w-6 h-[1px] bg-white mr-0 group-hover:mr-4 transition-all duration-500"></span>
+                  <a href="#" className="text-slate-400 hover:text-white transition-colors flex items-center group">
+                    <span className="w-0 group-hover:w-4 h-[1px] bg-white mr-0 group-hover:mr-2 transition-all duration-300"></span>
                     {item}
                   </a>
                 </li>
@@ -57,56 +81,64 @@ const Footer = () => {
           </div>
 
           <div>
-            <h4 className="text-[11px] font-bold mb-12 text-slate-500 uppercase tracking-[0.4em]">The Studio</h4>
-            <ul className="space-y-10">
-              {[
-                { icon: Phone, label: "Call", value: settings.phone },
-                { icon: Mail, label: "Email", value: settings.email },
-                { icon: MapPin, label: "Visit", value: settings.address }
-              ].map((item, i) => (
-                <li key={i} className="flex gap-6">
-                  <div className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
-                    <item.icon size={18} className="text-slate-400" />
-                  </div>
-                  <div>
-                    <p className="text-[9px] font-bold text-slate-600 uppercase tracking-widest mb-1">{item.label}</p>
-                    <p className="text-slate-200 font-medium text-lg">{item.value}</p>
-                  </div>
-                </li>
-              ))}
+            <h4 className="text-lg font-bold mb-8 text-white">Get in Touch</h4>
+            <ul className="space-y-6">
+              <li className="flex gap-4">
+                <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
+                  <Phone size={18} className="text-slate-400" />
+                </div>
+                <div>
+                  <p className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">Call Us</p>
+                  <p className="text-slate-200 font-medium">{settings.phone}</p>
+                </div>
+              </li>
+              <li className="flex gap-4">
+                <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
+                  <Mail size={18} className="text-slate-400" />
+                </div>
+                <div>
+                  <p className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">Email Us</p>
+                  <p className="text-slate-200 font-medium">{settings.email}</p>
+                </div>
+              </li>
+              <li className="flex gap-4">
+                <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
+                  <MapPin size={18} className="text-slate-400" />
+                </div>
+                <div>
+                  <p className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">Visit Us</p>
+                  <p className="text-slate-200 font-medium">{settings.address}</p>
+                </div>
+              </li>
             </ul>
           </div>
 
-          <div className="space-y-12">
+          <div className="space-y-8">
             <div>
-              <h4 className="text-[11px] font-bold mb-6 text-slate-500 uppercase tracking-[0.4em]">{footer.newsletterTitle}</h4>
-              <p className="text-slate-400 text-lg font-light tracking-wide leading-relaxed">{footer.newsletterDesc}</p>
+              <h4 className="text-lg font-bold mb-4 text-white">{footer.newsletterTitle}</h4>
+              <p className="text-slate-400 text-sm leading-relaxed">{footer.newsletterDesc}</p>
             </div>
             <div className="relative">
               <input 
                 type="email" 
-                placeholder="Email address" 
-                className="w-full bg-white/5 border border-white/10 rounded-full px-8 py-6 focus:ring-2 focus:ring-white/20 outline-none transition-all text-white placeholder:text-slate-700"
+                placeholder="Your email address" 
+                className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-white/20 outline-none transition-all text-white placeholder:text-slate-600"
               />
-              <button className="absolute right-3 top-3 bottom-3 bg-white text-slate-950 px-8 rounded-full font-bold text-[10px] tracking-widest uppercase hover:bg-slate-200 transition-colors">
+              <button className="absolute right-2 top-2 bottom-2 bg-white text-slate-950 px-4 rounded-xl font-bold hover:bg-slate-200 transition-colors">
                 Join
               </button>
             </div>
-            <div className="pt-8">
-              <Link to="/admin/login" className="inline-flex items-center gap-3 text-[10px] font-bold text-slate-700 hover:text-white transition-colors uppercase tracking-[0.3em]">
-                <Lock size={12} />
-                Staff Access
+            <div className="pt-4">
+              <Link to="/admin/login" className="inline-flex items-center gap-2 text-[10px] font-bold text-slate-600 hover:text-white transition-colors uppercase tracking-[0.2em]">
+                <Lock size={10} />
+                Staff Login
               </Link>
             </div>
           </div>
         </div>
         
-        <div className="pt-16 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-8 text-slate-600 text-[11px] font-bold tracking-[0.3em] uppercase">
-          <p>© {new Date().getFullYear()} {settings.name}. {footer.copyright}</p>
-          <div className="flex gap-12">
-            <a href="#" className="hover:text-white transition-colors">Privacy</a>
-            <a href="#" className="hover:text-white transition-colors">Terms</a>
-          </div>
+        <div className="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6 text-slate-500 text-sm">
+          <p>© {new Date().getFullYear()} {settings.name}. Crafted for excellence.</p>
         </div>
       </div>
     </footer>

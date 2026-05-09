@@ -43,19 +43,9 @@ const SectionManager = () => {
   return (
     <AdminLayout>
       <div className="space-y-10">
-        <div className="flex justify-between items-start">
-          <div>
-            <h1 className="text-3xl font-bold text-slate-900">Homepage Sections</h1>
-            <p className="text-slate-500">Manage the content and structure of your homepage.</p>
-          </div>
-          <div className="bg-amber-50 border border-amber-100 p-4 rounded-2xl max-w-xs">
-            <p className="text-[10px] font-bold text-amber-600 uppercase tracking-widest mb-1 flex items-center gap-2">
-              <Sparkles size={12} /> Design Tip
-            </p>
-            <p className="text-xs text-amber-700 leading-relaxed">
-              Use a period <span className="font-bold">.</span> to split headings. The second part will automatically become <span className="italic font-serif">premium italic</span>.
-            </p>
-          </div>
+        <div>
+          <h1 className="text-3xl font-bold text-slate-900">Homepage Sections</h1>
+          <p className="text-slate-500">Manage the content and structure of your homepage.</p>
         </div>
 
         <div className="flex gap-4 border-b border-slate-200 overflow-x-auto no-scrollbar">

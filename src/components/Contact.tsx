@@ -32,8 +32,6 @@ const Contact = () => {
 
   if (!settings) return null;
 
-  const titleParts = header.title.split('.');
-
   return (
     <section id="contact" className="py-24 md:py-32 bg-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 md:px-20">
@@ -45,13 +43,8 @@ const Contact = () => {
                 {header.subtitle}
               </div>
               <h2 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-slate-900 tracking-tight leading-[1.1]">
-                {titleParts[0]}
-                {titleParts[1] && (
-                  <>
-                    <br />
-                    <span className="text-slate-400 italic font-serif">{titleParts[1]}</span>
-                  </>
-                )}
+                {header.title.split('.')[0]} <br />
+                <span className="text-slate-400 italic font-serif">{header.title.split('.')[1] || 'transformation.'}</span>
               </h2>
             </div>
 
