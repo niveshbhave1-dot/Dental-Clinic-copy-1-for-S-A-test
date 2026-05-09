@@ -19,7 +19,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['Outfit', 'sans-serif'],
+        sans: ['Inter', 'sans-serif'],
+        heading: ['Tenor Sans', 'sans-serif'],
         serif: ['Cormorant Garamond', 'serif'],
       },
       colors: {
