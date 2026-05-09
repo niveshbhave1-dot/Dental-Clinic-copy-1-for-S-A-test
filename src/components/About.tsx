@@ -16,7 +16,7 @@ const About = () => {
   const titleParts = about.title.split('.');
 
   return (
-    <section id="the-clinic" className="py-48 lg:py-64 bg-slate-50/50">
+    <section id="the-clinic" className="py-48 lg:py-64 bg-[#FAF9F6]">
       <div className="max-w-7xl mx-auto px-6 md:px-20">
         <div className="grid lg:grid-cols-2 gap-32 lg:gap-48 items-center">
           <div className="relative">
@@ -28,15 +28,15 @@ const About = () => {
                   className="rounded-[80px] shadow-2xl w-full h-96 object-cover"
                 />
                 <div className="bg-slate-900 p-14 rounded-[80px] text-white space-y-8">
-                  <p className="text-4xl font-serif font-light">Patient-First</p>
-                  <p className="text-slate-400 text-lg leading-relaxed font-light">Our core philosophy for over a decade.</p>
+                  <p className="text-4xl font-heading">Patient-First</p>
+                  <p className="text-slate-400 text-lg leading-relaxed font-light tracking-wide">Our core philosophy for over a decade.</p>
                 </div>
               </div>
               <div className="space-y-12 pt-32">
                 <div className="bg-white p-14 rounded-[80px] border border-slate-100 shadow-sm space-y-8">
                   <Heart className="text-slate-900 h-14 w-14" />
-                  <p className="text-4xl font-serif font-light text-slate-900">Gentle Care</p>
-                  <p className="text-slate-500 text-lg leading-relaxed font-light">Designed for anxious patients.</p>
+                  <p className="text-4xl font-heading text-slate-900">Gentle Care</p>
+                  <p className="text-slate-500 text-lg leading-relaxed font-light tracking-wide">Designed for anxious patients.</p>
                 </div>
                 <img 
                   src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=400" 
@@ -49,12 +49,12 @@ const About = () => {
 
           <div className="space-y-20">
             <div className="space-y-12">
-              <h2 className="text-7xl lg:text-[110px] font-serif font-light text-slate-900 tracking-tight leading-[0.85]">
+              <h2 className="text-7xl lg:text-[110px] font-heading text-slate-900 tracking-tight leading-[0.9]">
                 {titleParts[0]}
                 {titleParts[1] && (
                   <>
                     <br />
-                    <span className="text-slate-400 italic font-light block mt-8">{titleParts[1]}</span>
+                    <span className="text-slate-400 italic font-serif font-light block mt-8">{titleParts[1]}</span>
                   </>
                 )}
               </h2>
@@ -87,7 +87,7 @@ const About = () => {
                     DR
                   </div>
                   <div>
-                    <p className="font-serif text-2xl font-light">{about.quoteAuthor}</p>
+                    <p className="font-heading text-2xl">{about.quoteAuthor}</p>
                     <p className="text-[11px] font-bold text-slate-500 uppercase tracking-[0.4em]">Lead Specialists</p>
                   </div>
                 </div>
