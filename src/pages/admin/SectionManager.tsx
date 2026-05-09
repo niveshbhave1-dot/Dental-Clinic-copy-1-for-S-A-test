@@ -316,7 +316,7 @@ const SectionManager = () => {
           </div>
         )}
       </div>
-    </LayoutDashboard>
+    </AdminLayout>
   );
 };
 
