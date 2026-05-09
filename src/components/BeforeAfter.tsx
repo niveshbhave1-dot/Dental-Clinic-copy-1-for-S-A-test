@@ -62,6 +62,8 @@ const BeforeAfter = () => {
     setHeader(contentService.getCasesHeader());
   }, []);
 
+  const titleParts = header.title.split('.');
+
   return (
     <section id="results" className="py-24 md:py-32 bg-slate-50 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 md:px-20">
@@ -72,7 +74,13 @@ const BeforeAfter = () => {
               {header.subtitle}
             </div>
             <h2 className="text-4xl lg:text-6xl font-bold text-slate-900 tracking-tight leading-[1.1]">
-              {header.title}
+              {titleParts[0]}
+              {titleParts[1] && (
+                <>
+                  <br />
+                  <span className="text-slate-400 italic font-serif">{titleParts[1]}</span>
+                </>
+              )}
             </h2>
           </div>
         </div>

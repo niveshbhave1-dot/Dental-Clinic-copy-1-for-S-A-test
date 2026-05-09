@@ -17,6 +17,8 @@ const TechSection = () => {
     setHeader(contentService.getTechHeader());
   }, []);
 
+  const titleParts = header.title.split('.');
+
   return (
     <section className="py-24 md:py-32 bg-white relative overflow-hidden">
       <div className="absolute top-0 right-0 w-1/2 h-full bg-slate-50/50 -z-10 rounded-l-[100px]" />
@@ -28,7 +30,13 @@ const TechSection = () => {
                 {header.subtitle}
               </div>
               <h2 className="text-5xl lg:text-7xl font-bold text-slate-900 leading-[1.1] tracking-tight">
-                {header.title}
+                {titleParts[0]}
+                {titleParts[1] && (
+                  <>
+                    <br />
+                    <span className="text-slate-400 italic font-serif">{titleParts[1]}</span>
+                  </>
+                )}
               </h2>
             </div>
             
