@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
-import { ArrowUpRight, Smile, Shield, Sparkles, Zap, HeartPulse, Microscope } from 'lucide-react';
+import { ArrowRight, Smile, Shield, Sparkles, Zap, HeartPulse, Microscope } from 'lucide-react';
 import { contentService, Service, SectionHeader } from '@/services/contentService';
 import { Link } from 'react-router-dom';
 
@@ -19,37 +19,73 @@ const Services = () => {
   const displayTitle = header.title.replace('.', '');
 
   return (
-    <section id="services" className="py-24 md:py-40 bg-white">
+    <section id="services" className="py-32 md:py-48 bg-white">
       <div className="max-w-7xl mx-auto px-6 md:px-20">
-        <div className="text-center mb-24 space-y-6">
-          <div className="text-[10px] font-bold text-slate-400 tracking-[0.4em] uppercase">
-            {header.subtitle}
+        
+        {/* Section Header */}
+        <div className="grid lg:grid-cols-12 gap-12 mb-32">
+          <div className="lg:col-span-8 space-y-8">
+            <div className="flex items-center gap-4">
+              <div className="h-[1px] w-12 bg-slate-300" />
+              <span className="text-[10px] font-bold tracking-[0.5em] uppercase text-slate-400">
+                {header.subtitle}
+              </span>
+            </div>
+            <h2 className="text-6xl lg:text-[100px] font-medium text-[#1A1A1A] leading-[0.9] tracking-[-0.04em] font-serif">
+              {displayTitle}
+            </h2>
           </div>
-          <h2 className="text-5xl lg:text-8xl font-medium text-slate-900 leading-tight font-serif max-w-4xl mx-auto">
-            {displayTitle}
-          </h2>
+          <div className="lg:col-span-4 flex items-end lg:justify-end">
+            <Link to="/gallery?tab=services" className="group flex items-center gap-4 text-[10px] font-bold tracking-[0.4em] uppercase text-slate-900">
+              View All Treatments
+              <div className="w-12 h-12 rounded-full border border-slate-200 flex items-center justify-center group-hover:bg-black group-hover:text-white transition-all">
+                <ArrowRight size={18} />
+              </div>
+            </Link>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
-          {services.map((service) => {
-            const Icon = iconMap[service.icon] || Smile;
+        {/* Staggered Grid */}
+        <div className="space-y-32 lg:space-y-64">
+          {services.map((service, i) => {
+            const isEven = i % 2 === 0;
             return (
-              <div key={service.id} className="group space-y-8">
-                <div className="relative aspect-[4/5] rounded-[40px] overflow-hidden bg-slate-50">
-                  <img src={service.image} alt={service.title} className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" />
-                  <div className="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/10 transition-colors" />
-                  <div className="absolute bottom-8 right-8 w-14 h-14 rounded-full bg-white flex items-center justify-center shadow-xl translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
-                    <ArrowUpRight size={24} className="text-slate-900" />
+              <div key={service.id} className={`grid lg:grid-cols-12 gap-12 lg:gap-24 items-center ${isEven ? '' : 'lg:flex-row-reverse'}`}>
+                
+                {/* Image Side */}
+                <div className={`lg:col-span-7 relative ${isEven ? 'order-1' : 'lg:order-2'}`}>
+                  <div className="aspect-[16/10] overflow-hidden shadow-2xl">
+                    <img 
+                      src={service.image} 
+                      alt={service.title} 
+                      className="w-full h-full object-cover hover:scale-105 transition-transform duration-1000" 
+                    />
+                  </div>
+                  <div className={`absolute -bottom-12 ${isEven ? '-right-12' : '-left-12'} text-[120px] lg:text-[200px] font-serif font-bold text-slate-100 -z-10 leading-none select-none`}>
+                    0{i + 1}
                   </div>
                 </div>
-                <div className="space-y-3 px-2">
-                  <h3 className="text-2xl font-bold text-slate-900 tracking-tight">{service.title}</h3>
-                  <p className="text-slate-500 leading-relaxed font-light">{service.desc}</p>
+
+                {/* Text Side */}
+                <div className={`lg:col-span-5 space-y-8 ${isEven ? 'order-2' : 'lg:order-1'}`}>
+                  <div className="space-y-4">
+                    <h3 className="text-4xl lg:text-5xl font-medium text-[#1A1A1A] font-serif tracking-tight">
+                      {service.title}
+                    </h3>
+                    <p className="text-lg text-slate-500 leading-relaxed font-light">
+                      {service.desc}
+                    </p>
+                  </div>
+                  <button className="text-[10px] font-bold tracking-[0.4em] uppercase text-slate-900 border-b border-slate-900 pb-2 hover:text-slate-500 hover:border-slate-500 transition-all">
+                    Learn More
+                  </button>
                 </div>
+
               </div>
             );
           })}
         </div>
+
       </div>
     </section>
   );
