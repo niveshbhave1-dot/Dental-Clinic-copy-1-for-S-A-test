@@ -32,16 +32,16 @@ const Hero = () => {
                 </span>
                 Now Accepting New Patients
               </div>
-              <h1 className="text-5xl lg:text-7xl font-bold text-slate-900 leading-[1.1] tracking-tight">
+              <h1 className="text-5xl lg:text-8xl font-extrabold text-slate-900 leading-[0.95] tracking-tighter">
                 {titleParts[0]}
                 {titleParts[1] && (
                   <>
                     <br />
-                    <span className="text-slate-400 italic font-serif">{titleParts[1]}</span>
+                    <span className="text-slate-400 italic font-serif font-normal">{titleParts[1]}</span>
                   </>
                 )}
               </h1>
-              <p className="text-lg lg:text-xl text-slate-600 max-w-lg leading-relaxed">
+              <p className="text-lg lg:text-xl text-slate-600 max-w-lg leading-relaxed font-medium">
                 {hero.subtitle}
               </p>
             </div>
