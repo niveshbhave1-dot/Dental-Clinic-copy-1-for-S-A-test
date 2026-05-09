@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { showSuccess } from '@/utils/toast';
-import { Layout, Map, Wand2, Info, Plus, Trash2, Save, Stethoscope, Sparkles, Monitor, MessageSquare, Phone, LayoutPanelTop } from 'lucide-react';
+import { Layout, Map, Wand2, Info, Plus, Trash2, Save, Stethoscope, Sparkles, Monitor, MessageSquare, Phone, LayoutPanelTop, Link as LinkIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const SectionManager = () => {
@@ -43,9 +43,19 @@ const SectionManager = () => {
   return (
     <AdminLayout>
       <div className="space-y-10">
-        <div>
-          <h1 className="text-3xl font-bold text-slate-900">Homepage Sections</h1>
-          <p className="text-slate-500">Manage the content and structure of your homepage.</p>
+        <div className="flex justify-between items-start">
+          <div>
+            <h1 className="text-3xl font-bold text-slate-900">Homepage Sections</h1>
+            <p className="text-slate-500">Manage the content and structure of your homepage.</p>
+          </div>
+          <div className="bg-amber-50 border border-amber-100 p-4 rounded-2xl max-w-xs">
+            <p className="text-[10px] font-bold text-amber-600 uppercase tracking-widest mb-1 flex items-center gap-2">
+              <Sparkles size={12} /> Design Tip
+            </p>
+            <p className="text-xs text-amber-700 leading-relaxed">
+              Use a period <span className="font-bold">.</span> to split headings. The second part will automatically become <span className="italic font-serif">premium italic</span>.
+            </p>
+          </div>
         </div>
 
         <div className="flex gap-4 border-b border-slate-200 overflow-x-auto no-scrollbar">
@@ -316,7 +326,7 @@ const SectionManager = () => {
           </div>
         )}
       </div>
-    </LayoutDashboard>
+    </AdminLayout>
   );
 };
 
