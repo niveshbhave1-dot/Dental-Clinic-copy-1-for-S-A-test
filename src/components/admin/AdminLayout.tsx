@@ -13,8 +13,7 @@ import {
   Settings,
   Monitor,
   LayoutTemplate,
-  MessageSquare,
-  ExternalLink
+  MessageSquare
 } from 'lucide-react';
 import { authService } from '@/services/authService';
 import { cn } from '@/lib/utils';
@@ -69,12 +68,6 @@ const AdminLayout = ({ children }: { children: React.ReactNode }) => {
               </Link>
             );
           })}
-          
-          <div className="pt-4 mt-4 border-t border-slate-100 hidden lg:block">
-            <a href="/" target="_blank" className="flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium text-slate-400 hover:text-slate-900 transition-all">
-              <div className="flex items-center gap-3"><ExternalLink size={18} /> Live Site</div>
-            </a>
-          </div>
         </nav>
 
         <div className="p-4 border-t border-slate-100 hidden lg:block">
