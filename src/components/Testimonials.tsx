@@ -21,6 +21,8 @@ const Testimonials = () => {
     setVisibleCount(prev => Math.min(prev + 3, testimonials.length));
   };
 
+  const titleParts = header.title.split('.');
+
   return (
     <section className="py-24 md:py-32 bg-[#FAF9F6] relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 md:px-20 relative z-10">
@@ -35,8 +37,13 @@ const Testimonials = () => {
           </div>
           
           <h2 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-slate-900 tracking-tight leading-[1.1]">
-            {header.title.split('.')[0]} <br />
-            <span className="text-slate-400 italic font-serif">{header.title.split('.')[1] || 'Transformation.'}</span>
+            {titleParts[0]}
+            {titleParts[1] && (
+              <>
+                <br />
+                <span className="text-slate-400 italic font-serif">{titleParts[1]}</span>
+              </>
+            )}
           </h2>
         </div>
 
