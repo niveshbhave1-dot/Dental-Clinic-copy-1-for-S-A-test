@@ -26,12 +26,12 @@ const Services = () => {
             <div className="inline-flex items-center gap-4 px-5 py-2 rounded-full bg-slate-50 text-slate-400 text-[10px] font-bold tracking-[0.5em] uppercase border border-slate-100">
               {header.subtitle}
             </div>
-            <h2 className="text-7xl lg:text-[110px] font-serif font-light text-slate-900 leading-[0.85] tracking-tight">
+            <h2 className="text-7xl lg:text-[110px] font-heading text-slate-900 leading-[0.9] tracking-tight">
               {titleParts[0]}
               {titleParts[1] && (
                 <>
                   <br />
-                  <span className="text-slate-300 italic font-light block mt-8">{titleParts[1]}</span>
+                  <span className="text-slate-300 italic font-serif font-light block mt-8">{titleParts[1]}</span>
                 </>
               )}
             </h2>
@@ -50,7 +50,7 @@ const Services = () => {
                 <div className="relative z-10 h-full p-20 flex flex-col justify-between">
                   <div className={`w-24 h-24 rounded-[40px] ${service.color} text-white flex items-center justify-center shadow-2xl shadow-current/20`}><Icon className="h-12 w-12" /></div>
                   <div className="space-y-10">
-                    <h3 className="text-5xl font-serif font-light text-slate-900 tracking-tight">{service.title}</h3>
+                    <h3 className="text-5xl font-heading text-slate-900 tracking-tight">{service.title}</h3>
                     <p className="text-slate-500 leading-relaxed text-xl font-light tracking-wide">{service.desc}</p>
                   </div>
                 </div>

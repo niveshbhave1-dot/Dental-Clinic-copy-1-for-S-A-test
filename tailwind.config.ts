@@ -21,6 +21,7 @@ export default {
       fontFamily: {
         sans: ['Inter', 'sans-serif'],
         serif: ['Cormorant Garamond', 'serif'],
+        heading: ['Tenor Sans', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",
