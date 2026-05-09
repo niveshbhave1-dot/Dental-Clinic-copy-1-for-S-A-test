@@ -18,53 +18,53 @@ const Hero = () => {
   const titleParts = hero.title.split('.');
 
   return (
-    <section className="relative min-h-screen flex items-center pt-40 pb-32 md:pt-56 md:pb-48 overflow-hidden bg-transparent">
+    <section className="relative min-h-screen flex items-center pt-48 pb-32 lg:pt-64 lg:pb-48 overflow-hidden bg-[#FAF9F6]">
       <div className="max-w-7xl mx-auto px-6 md:px-20 w-full">
-        <div className="grid lg:grid-cols-2 gap-24 lg:gap-32 items-center">
-          <div className="space-y-12 lg:space-y-16 animate-in fade-in slide-in-from-bottom-8 duration-1000">
-            <div className="space-y-8">
-              <div className="inline-flex items-center gap-4 px-5 py-2 rounded-full bg-white text-slate-400 text-[10px] font-bold tracking-[0.4em] uppercase border border-slate-100 shadow-sm">
+        <div className="grid lg:grid-cols-2 gap-24 lg:gap-40 items-center">
+          <div className="space-y-12 lg:space-y-20 animate-in fade-in slide-in-from-bottom-12 duration-1000">
+            <div className="space-y-10">
+              <div className="inline-flex items-center gap-4 px-6 py-2.5 rounded-full bg-white text-slate-400 text-[10px] font-bold tracking-[0.5em] uppercase border border-slate-100 shadow-sm">
                 <span className="w-1.5 h-1.5 rounded-full bg-slate-900 animate-pulse" />
                 Bespoke Dental Artistry
               </div>
               
-              <h1 className="text-6xl md:text-7xl lg:text-[90px] font-heading text-slate-900 leading-[1.1] tracking-tight">
+              <h1 className="text-6xl md:text-8xl lg:text-[110px] font-serif font-light text-slate-900 leading-[0.9] tracking-tight">
                 {titleParts[0]}
                 {titleParts[1] && (
                   <>
                     <br />
-                    <span className="text-slate-400 italic font-serif font-light tracking-normal block mt-4">
+                    <span className="text-slate-400 italic font-light block mt-6">
                       {titleParts[1]}
                     </span>
                   </>
                 )}
               </h1>
               
-              <p className="text-lg lg:text-xl text-slate-500 max-w-md leading-relaxed font-light tracking-wide">
+              <p className="text-xl lg:text-2xl text-slate-500 max-w-lg leading-relaxed font-light tracking-wide">
                 {hero.subtitle}
               </p>
             </div>
             
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-8">
-              <Button asChild size="lg" className="bg-slate-900 hover:bg-slate-800 text-white rounded-full px-14 h-16 text-[10px] font-bold tracking-[0.3em] uppercase shadow-2xl shadow-slate-200 transition-all hover:scale-105">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-10">
+              <Button asChild size="lg" className="bg-slate-900 hover:bg-slate-800 text-white rounded-full px-16 h-20 text-[11px] font-bold tracking-[0.4em] uppercase shadow-2xl shadow-slate-200 transition-all hover:scale-105 active:scale-95">
                 <a href="#contact">{hero.ctaText}</a>
               </Button>
-              <Button asChild variant="ghost" size="lg" className="rounded-full h-16 px-8 text-slate-900 font-bold tracking-[0.3em] uppercase hover:bg-transparent group transition-all">
-                <Link to="/gallery?tab=clinic" className="flex items-center gap-4">
-                  <Camera size={18} className="text-slate-300 group-hover:text-slate-900 transition-colors" />
+              <Button asChild variant="ghost" size="lg" className="rounded-full h-20 px-10 text-slate-900 font-bold tracking-[0.4em] uppercase hover:bg-transparent group transition-all">
+                <Link to="/gallery?tab=clinic" className="flex items-center gap-5">
+                  <Camera size={20} className="text-slate-300 group-hover:text-slate-900 transition-colors" />
                   {hero.secondaryCtaText}
-                  <ArrowRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-2" />
+                  <ArrowRight className="ml-1 h-5 w-5 transition-transform group-hover:translate-x-3" />
                 </Link>
               </Button>
             </div>
           </div>
 
           <div className="relative">
-            <div className="relative aspect-[4/5] rounded-[80px] overflow-hidden shadow-[0_80px_120px_-30px_rgba(0,0,0,0.1)] z-10">
-              <img src={hero.image} alt="Luxury Smile" className="w-full h-full object-cover" />
+            <div className="relative aspect-[4/5] rounded-[100px] overflow-hidden shadow-[0_100px_150px_-40px_rgba(0,0,0,0.12)] z-10">
+              <img src={hero.image} alt="Luxury Smile" className="w-full h-full object-cover scale-105 hover:scale-100 transition-transform duration-1000" />
             </div>
-            <div className="absolute -top-12 -right-12 w-48 h-48 bg-white rounded-full -z-10 blur-3xl opacity-50" />
-            <div className="absolute -bottom-12 -left-12 w-64 h-64 bg-slate-200 rounded-full -z-10 blur-3xl opacity-20" />
+            <div className="absolute -top-20 -right-20 w-64 h-64 bg-white rounded-full -z-10 blur-[120px] opacity-60" />
+            <div className="absolute -bottom-20 -left-20 w-80 h-80 bg-slate-200 rounded-full -z-10 blur-[120px] opacity-30" />
           </div>
         </div>
       </div>
