@@ -3,7 +3,8 @@
 import React from 'react';
 import AdminLayout from '@/components/admin/AdminLayout';
 import { contentService } from '@/services/contentService';
-import { Users, Stethoscope, TrendingUp, MessageSquare, Sparkles, Camera, Monitor } from 'lucide-react';
+import { Users, Stethoscope, TrendingUp, MessageSquare, Sparkles, Camera, Monitor, Plus, ExternalLink } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const Dashboard = () => {
   const leads = contentService.getLeads();
@@ -20,12 +21,24 @@ const Dashboard = () => {
     { label: 'Tech Items', value: tech.length, icon: Monitor, color: 'text-purple-600', bg: 'bg-purple-50' },
   ];
 
+  const quickActions = [
+    { label: 'Add Case Study', icon: Sparkles, path: '/admin/cases', color: 'bg-blue-500' },
+    { label: 'Add Service', icon: Stethoscope, path: '/admin/services', color: 'bg-slate-900' },
+    { label: 'Upload Photo', icon: Camera, path: '/admin/gallery', color: 'bg-emerald-500' },
+    { label: 'Edit Sections', icon: Monitor, path: '/admin/sections', color: 'bg-amber-500' },
+  ];
+
   return (
     <AdminLayout>
       <div className="space-y-10">
-        <div>
-          <h1 className="text-3xl font-bold text-slate-900">Studio Overview</h1>
-          <p className="text-slate-500">Welcome back. Your studio's digital presence at a glance.</p>
+        <div className="flex justify-between items-end">
+          <div>
+            <h1 className="text-3xl font-bold text-slate-900">Studio Overview</h1>
+            <p className="text-slate-500">Welcome back. Your studio's digital presence at a glance.</p>
+          </div>
+          <a href="/" target="_blank" className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-slate-400 hover:text-slate-900 transition-colors">
+            View Live Site <ExternalLink size={14} />
+          </a>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -40,9 +53,26 @@ const Dashboard = () => {
           ))}
         </div>
 
+        <div className="space-y-6">
+          <h3 className="text-xl font-bold text-slate-900">Quick Actions</h3>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            {quickActions.map((action, i) => (
+              <Link key={i} to={action.path} className="group bg-white p-6 rounded-[24px] border border-slate-100 shadow-sm hover:shadow-md transition-all flex flex-col items-center text-center gap-4">
+                <div className={`w-10 h-10 ${action.color} text-white rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform`}>
+                  <action.icon size={20} />
+                </div>
+                <span className="text-xs font-bold uppercase tracking-widest text-slate-600 group-hover:text-slate-900">{action.label}</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+
         <div className="grid lg:grid-cols-2 gap-8">
           <div className="bg-white p-8 rounded-[32px] border border-slate-100 shadow-sm">
-            <h3 className="text-xl font-bold mb-6">Recent Leads</h3>
+            <div className="flex justify-between items-center mb-6">
+              <h3 className="text-xl font-bold">Recent Leads</h3>
+              <Link to="/admin/leads" className="text-xs font-bold uppercase tracking-widest text-slate-400 hover:text-slate-900">View All</Link>
+            </div>
             <div className="space-y-4">
               {leads.slice(0, 5).map((lead) => (
                 <div key={lead.id} className="flex items-center justify-between p-4 rounded-2xl bg-slate-50">
@@ -61,7 +91,7 @@ const Dashboard = () => {
             </div>
           </div>
 
-          <div className="bg-slate-900 p-8 rounded-[32px] text-white relative overflow-hidden">
+          <div className="bg-slate-900 p-8 rounded-[32px] text-white relative overflow-hidden flex flex-col justify-center">
             <div className="relative z-10">
               <h3 className="text-xl font-bold mb-4">CMS Tip</h3>
               <p className="text-slate-400 leading-relaxed">

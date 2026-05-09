@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import AdminLayout from '@/components/admin/AdminLayout';
-import { contentService, HeroContent, JourneyStep, AssessmentStep, AboutContent, SectionHeader, FooterContent } from '@/services/contentService';
+import { contentService, HeroContent, JourneyStep, AssessmentStep, AboutContent, SectionHeader, FooterContent, ClinicSettings } from '@/services/contentService';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -23,6 +23,7 @@ const SectionManager = () => {
   const [testimonialsHeader, setTestimonialsHeader] = useState<SectionHeader>(contentService.getTestimonialsHeader());
   const [contactHeader, setContactHeader] = useState<SectionHeader>(contentService.getContactHeader());
   const [footer, setFooter] = useState<FooterContent>(contentService.getFooter());
+  const [settings, setSettings] = useState<ClinicSettings>(contentService.getSettings());
 
   const handleSaveHero = () => { contentService.saveHero(hero); showSuccess("Hero section updated."); };
   const handleSaveJourney = () => { contentService.saveJourney(journey); showSuccess("Journey steps updated."); };
@@ -31,7 +32,11 @@ const SectionManager = () => {
   const handleSaveAssessment = () => { contentService.saveAssessment(assessment); showSuccess("Assessment steps updated."); };
   const handleSaveTechHeader = () => { contentService.saveTechHeader(techHeader); showSuccess("Technology header updated."); };
   const handleSaveAbout = () => { contentService.saveAbout(about); showSuccess("About section updated."); };
-  const handleSaveTestimonialsHeader = () => { contentService.saveTestimonialsHeader(testimonialsHeader); showSuccess("Testimonials header updated."); };
+  const handleSaveTestimonialsHeader = () => { 
+    contentService.saveTestimonialsHeader(testimonialsHeader); 
+    contentService.saveSettings(settings);
+    showSuccess("Testimonials content updated."); 
+  };
   const handleSaveContactHeader = () => { contentService.saveContactHeader(contactHeader); showSuccess("Contact header updated."); };
   const handleSaveFooter = () => { contentService.saveFooter(footer); showSuccess("Footer content updated."); };
 
@@ -221,6 +226,10 @@ const SectionManager = () => {
               <div className="space-y-2">
                 <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Section Subtitle</label>
                 <Input value={testimonialsHeader.subtitle} onChange={(e) => setTestimonialsHeader({...testimonialsHeader, subtitle: e.target.value})} />
+              </div>
+              <div className="space-y-2">
+                <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Google Reviews URL</label>
+                <Input value={settings.googleReviewsUrl} onChange={(e) => setSettings({...settings, googleReviewsUrl: e.target.value})} placeholder="https://maps.google.com/..." />
               </div>
             </div>
             <Button onClick={handleSaveTestimonialsHeader} className="bg-slate-900 h-12 px-8 rounded-xl"><Save className="mr-2" size={18} /> Save Testimonials Header</Button>
