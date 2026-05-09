@@ -1,6 +1,7 @@
 import React from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
+import Index from "@/pages/Index";
 import Gallery from "@/pages/Gallery";
 import Login from "@/pages/admin/Login";
 import Dashboard from "@/pages/admin/Dashboard";
@@ -19,7 +20,7 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Gallery />} />
+        <Route path="/" element={<Index />} />
         <Route path="/gallery" element={<Gallery />} />
         <Route path="/admin/login" element={<Login />} />
         <Route
