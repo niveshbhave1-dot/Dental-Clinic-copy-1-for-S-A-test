@@ -60,14 +60,14 @@ const Testimonials = () => {
           ))}
         </div>
 
-        <div className="mt-16 flex flex-col items-center gap-8">
+        <div className="mt-20 flex flex-col items-center gap-10">
           {visibleCount < testimonials.length && (
             <Button 
               onClick={showMore}
               variant="outline"
-              className="rounded-full px-10 h-14 border-slate-200 text-slate-900 font-bold tracking-widest uppercase hover:bg-slate-900 hover:text-white transition-all"
+              className="rounded-full px-10 h-16 border-slate-200 text-slate-900 font-bold tracking-widest uppercase hover:bg-slate-900 hover:text-white transition-all shadow-sm hover:shadow-xl hover:-translate-y-1"
             >
-              <Plus className="mr-2 h-4 w-4" /> Load More Stories
+              <Plus className="mr-2 h-5 w-5" /> Load More Stories
             </Button>
           )}
           
@@ -75,11 +75,11 @@ const Testimonials = () => {
             href={settings?.googleReviewsUrl || "#"} 
             target="_blank" 
             rel="noopener noreferrer"
-            className="group flex items-center gap-4 text-sm font-bold text-slate-900 tracking-widest uppercase"
+            className="group flex items-center gap-5 text-sm font-bold text-slate-900 tracking-widest uppercase hover:text-slate-600 transition-all"
           >
             Read all reviews on Google
-            <div className="w-12 h-12 rounded-full bg-slate-900 text-white flex items-center justify-center transition-transform group-hover:translate-x-2">
-              <ArrowRight size={20} />
+            <div className="w-14 h-14 rounded-full border border-slate-200 flex items-center justify-center transition-all group-hover:bg-slate-900 group-hover:text-white group-hover:border-slate-900 group-hover:shadow-xl group-hover:-translate-y-1">
+              <ArrowRight size={22} className="transition-transform group-hover:translate-x-1" />
             </div>
           </a>
         </div>

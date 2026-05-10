@@ -5,6 +5,7 @@ import { ShieldCheck, Zap, Monitor, Sparkles, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { contentService, TechItem, SectionHeader } from '@/services/contentService';
 import { cn } from '@/lib/utils';
+import { Button } from '@/components/ui/button';
 
 const iconMap: Record<string, any> = { Monitor, ShieldCheck, Zap, Sparkles };
 
@@ -46,10 +47,12 @@ const TechSection = () => {
               })}
             </div>
 
-            <Link to="/gallery?tab=tech" className="group flex items-center gap-4 text-sm font-bold text-slate-900 tracking-widest uppercase">
-              Explore Our Technology
-              <div className="w-10 h-10 rounded-full border border-slate-200 flex items-center justify-center transition-all group-hover:bg-slate-900 group-hover:text-white group-hover:border-slate-900"><ArrowRight size={18} /></div>
-            </Link>
+            <Button asChild variant="outline" className="rounded-full px-10 h-16 border-slate-200 text-slate-900 font-bold tracking-widest uppercase hover:bg-slate-900 hover:text-white transition-all group shadow-sm hover:shadow-xl hover:-translate-y-1">
+              <Link to="/gallery?tab=tech" className="flex items-center gap-3">
+                Explore Our Technology
+                <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-2" />
+              </Link>
+            </Button>
           </div>
 
           <div className="relative">

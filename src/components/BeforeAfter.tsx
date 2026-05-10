@@ -4,6 +4,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { ChevronLeft, ChevronRight, Sparkles, ArrowRight } from 'lucide-react';
 import { contentService, CaseStudy, SectionHeader } from '@/services/contentService';
 import { Link } from 'react-router-dom';
+import { Button } from '@/components/ui/button';
 
 const ComparisonSlider = ({ before, after }: { before: string; after: string }) => {
   const [sliderPos, setSliderPos] = useState(50);
@@ -92,11 +93,13 @@ const BeforeAfter = () => {
           ))}
         </div>
 
-        <div className="mt-16 flex justify-center">
-          <Link to="/gallery?tab=cases" className="group flex items-center gap-4 text-sm font-bold text-slate-900 tracking-widest uppercase">
-            View All Case Studies
-            <div className="w-12 h-12 rounded-full bg-slate-900 text-white flex items-center justify-center transition-transform group-hover:translate-x-2"><ArrowRight size={20} /></div>
-          </Link>
+        <div className="mt-20 flex justify-center">
+          <Button asChild variant="outline" className="rounded-full px-10 h-16 border-slate-200 text-slate-900 font-bold tracking-widest uppercase hover:bg-slate-900 hover:text-white transition-all group shadow-sm hover:shadow-xl hover:-translate-y-1">
+            <Link to="/gallery?tab=cases" className="flex items-center gap-3">
+              View All Case Studies
+              <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-2" />
+            </Link>
+          </Button>
         </div>
       </div>
     </section>
