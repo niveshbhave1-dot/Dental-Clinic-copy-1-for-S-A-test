@@ -15,6 +15,7 @@ const Hero = () => {
 
   if (!hero) return null;
 
+  // Standardizing the split for the Hero to ensure "feels" or the accent starts the second line
   const titleParts = hero.title.split('.');
   const mainTitle = titleParts[0];
   const accentTitle = titleParts[1] || "";
@@ -36,8 +37,8 @@ const Hero = () => {
                 Now Accepting New Patients
               </div>
               
-              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-slate-900 leading-[1.1] tracking-tight max-w-xl">
-                {mainTitle} {mainTitle.endsWith('?') ? '' : '.'} <br />
+              <h1 className="text-5xl sm:text-6xl lg:text-8xl font-bold text-slate-900 leading-[1.05] tracking-tight max-w-2xl">
+                {mainTitle} <br />
                 <span className="text-slate-400 italic font-serif">{accentTitle}</span>
               </h1>
               

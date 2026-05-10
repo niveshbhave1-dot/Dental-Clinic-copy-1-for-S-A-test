@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { Phone, Mail, MapPin, Clock, ArrowRight } from 'lucide-react';
+import { Phone, Mail, MapPin, Clock, ArrowRight, Sparkles } from 'lucide-react';
 import { showSuccess } from '@/utils/toast';
 import { contentService, SectionHeader, ClinicSettings } from '@/services/contentService';
 
@@ -69,64 +69,75 @@ const Contact = () => {
           </div>
 
           <div className="relative mt-8 lg:mt-0">
-            <div className="bg-slate-50 rounded-[32px] lg:rounded-[40px] p-6 sm:p-8 lg:p-12 border border-slate-100 shadow-sm">
-              <div className="mb-10">
-                <h3 className="text-2xl lg:text-3xl font-bold text-slate-900 mb-2">Request an Appointment</h3>
-                <p className="text-slate-500 text-sm">We'll get back to you within 2 hours during business hours.</p>
+            <div className="bg-white rounded-[40px] p-8 sm:p-10 lg:p-14 border border-slate-100 shadow-[0_32px_64px_-12px_rgba(0,0,0,0.08)] relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-slate-50 rounded-full -translate-y-1/2 translate-x-1/2 -z-10" />
+              
+              <div className="mb-12 space-y-3">
+                <div className="flex items-center gap-2 text-emerald-500">
+                  <Sparkles size={16} />
+                  <span className="text-[10px] font-bold tracking-widest uppercase">Priority Booking</span>
+                </div>
+                <h3 className="text-3xl font-bold text-slate-900">Request an Appointment</h3>
+                <p className="text-slate-500 text-sm leading-relaxed">We'll get back to you within 2 hours during business hours to finalize your visit.</p>
               </div>
 
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid sm:grid-cols-2 gap-6">
-                  <div className="space-y-2">
+              <form onSubmit={handleSubmit} className="space-y-8">
+                <div className="grid sm:grid-cols-2 gap-8">
+                  <div className="space-y-3">
                     <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase ml-1">Full Name</label>
                     <Input 
                       placeholder="John Doe" 
                       value={formData.name}
                       onChange={(e) => setFormData({...formData, name: e.target.value})}
-                      className="bg-white border-slate-200 h-14 rounded-xl focus:ring-slate-900 text-base px-5" 
+                      className="bg-slate-50 border-transparent h-14 rounded-2xl focus:bg-white focus:border-slate-200 focus:ring-0 text-base px-6 transition-all" 
                       required 
                     />
                   </div>
-                  <div className="space-y-2">
+                  <div className="space-y-3">
                     <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase ml-1">Phone Number</label>
                     <Input 
                       placeholder="+91 ..." 
                       value={formData.phone}
                       onChange={(e) => setFormData({...formData, phone: e.target.value})}
-                      className="bg-white border-slate-200 h-14 rounded-xl focus:ring-slate-900 text-base px-5" 
+                      className="bg-slate-50 border-transparent h-14 rounded-2xl focus:bg-white focus:border-slate-200 focus:ring-0 text-base px-6 transition-all" 
                       required 
                     />
                   </div>
                 </div>
                 
-                <div className="space-y-2">
+                <div className="space-y-3">
                   <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase ml-1">Preferred Service</label>
-                  <select 
-                    value={formData.service}
-                    onChange={(e) => setFormData({...formData, service: e.target.value})}
-                    className="w-full h-14 rounded-xl border border-slate-200 bg-white px-5 text-base text-slate-600 focus:ring-2 focus:ring-slate-900 outline-none appearance-none cursor-pointer"
-                  >
-                    <option>General Checkup</option>
-                    <option>Smile Makeover</option>
-                    <option>Dental Implants</option>
-                    <option>Invisalign</option>
-                    <option>Other</option>
-                  </select>
+                  <div className="relative">
+                    <select 
+                      value={formData.service}
+                      onChange={(e) => setFormData({...formData, service: e.target.value})}
+                      className="w-full h-14 rounded-2xl border-transparent bg-slate-50 px-6 text-base text-slate-600 focus:bg-white focus:border-slate-200 focus:ring-0 outline-none appearance-none cursor-pointer transition-all"
+                    >
+                      <option>General Checkup</option>
+                      <option>Smile Makeover</option>
+                      <option>Dental Implants</option>
+                      <option>Invisalign</option>
+                      <option>Other</option>
+                    </select>
+                    <div className="absolute right-6 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400">
+                      <ArrowRight size={16} className="rotate-90" />
+                    </div>
+                  </div>
                 </div>
 
-                <div className="space-y-2">
+                <div className="space-y-3">
                   <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase ml-1">Message (Optional)</label>
                   <Textarea 
                     placeholder="Tell us about your dental concerns..." 
                     value={formData.message}
                     onChange={(e) => setFormData({...formData, message: e.target.value})}
-                    className="bg-white border-slate-200 min-h-[120px] rounded-xl focus:ring-slate-900 text-base p-5" 
+                    className="bg-slate-50 border-transparent min-h-[140px] rounded-2xl focus:bg-white focus:border-slate-200 focus:ring-0 text-base p-6 transition-all resize-none" 
                   />
                 </div>
 
-                <Button type="submit" className="w-full bg-slate-900 hover:bg-slate-800 text-white rounded-xl h-16 text-lg font-bold transition-all hover:scale-[1.01] active:scale-95 group">
+                <Button type="submit" className="w-full bg-slate-900 hover:bg-slate-800 text-white rounded-2xl h-16 text-sm font-bold tracking-widest uppercase transition-all hover:scale-[1.02] active:scale-95 group shadow-xl shadow-slate-200">
                   Confirm Request
-                  <ArrowRight className="ml-3 group-hover:translate-x-2 transition-transform" size={20} />
+                  <ArrowRight className="ml-3 group-hover:translate-x-2 transition-transform" size={18} />
                 </Button>
               </form>
             </div>
