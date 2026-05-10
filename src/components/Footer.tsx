@@ -18,10 +18,22 @@ const Footer = () => {
 
   return (
     <footer className="bg-slate-950 text-white pt-24 pb-24 md:pb-32 overflow-hidden relative">
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-500/5 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2 pointer-events-none" />
+      
       <div className="max-w-7xl mx-auto px-6 md:px-20 relative z-10">
         <div className="relative group mb-24">
+          <div className="absolute -inset-1 bg-gradient-to-r from-blue-500/20 to-cyan-500/20 rounded-[32px] blur-xl opacity-50 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
           <div className="relative bg-white/[0.03] backdrop-blur-xl border border-white/10 rounded-[32px] p-8 md:p-12 lg:p-14 flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-12 overflow-hidden">
+            <div className="absolute top-0 left-0 w-64 h-64 bg-blue-500/10 rounded-full -translate-x-1/2 -translate-y-1/2 blur-3xl pointer-events-none" />
+            
             <div className="max-w-xl text-center lg:text-left space-y-5 relative z-10">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[10px] font-bold text-blue-400 tracking-widest uppercase">
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+                </span>
+                Limited Slots Available
+              </div>
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-tight">
                 Ready to transform <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-cyan-300 italic font-serif">your smile?</span>
               </h2>
@@ -35,6 +47,7 @@ const Footer = () => {
                 Book Consultation
                 <ArrowRight className="group-hover:translate-x-1 transition-transform" size={18} />
               </a>
+              <p className="text-[10px] text-slate-500 font-bold tracking-widest uppercase">No credit card required</p>
             </div>
           </div>
         </div>
@@ -139,6 +152,11 @@ const Footer = () => {
         
         <div className="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6 text-slate-500 text-sm">
           <p>© {new Date().getFullYear()} {settings.name}. Crafted for excellence.</p>
+          <div className="flex gap-8">
+            <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
+            <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
+            <a href="#" className="hover:text-white transition-colors">Cookie Policy</a>
+          </div>
         </div>
       </div>
     </footer>
