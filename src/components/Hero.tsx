@@ -15,21 +15,19 @@ const Hero = () => {
 
   if (!hero) return null;
 
-  // Split title for the two-tone effect from V70
   const titleParts = hero.title.split('.');
   const mainTitle = titleParts[0];
   const accentTitle = titleParts[1] || "";
 
   return (
     <section className="relative min-h-[85vh] flex items-center pt-32 pb-24 md:pt-40 md:pb-32 overflow-hidden bg-white">
-      {/* Subtle background element */}
       <div className="absolute top-0 right-0 w-1/3 h-full bg-slate-50 -z-10 hidden lg:block" />
       
       <div className="max-w-7xl mx-auto px-6 md:px-20 w-full">
         <div className="grid lg:grid-cols-2 gap-16 lg:gap-20 items-center">
           
           <div className="space-y-8 lg:space-y-10 animate-in fade-in slide-in-from-left-8 duration-1000">
-            <div className="space-y-4">
+            <div className="space-y-6">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-500 text-[10px] font-bold tracking-[0.2em] uppercase">
                 <span className="relative flex h-2 w-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
@@ -38,7 +36,7 @@ const Hero = () => {
                 Now Accepting New Patients
               </div>
               
-              <h1 className="text-5xl lg:text-7xl font-bold text-slate-900 leading-[1.1] tracking-tight">
+              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-slate-900 leading-[1.1] tracking-tight max-w-xl">
                 {mainTitle} {mainTitle.endsWith('?') ? '' : '.'} <br />
                 <span className="text-slate-400 italic font-serif">{accentTitle}</span>
               </h1>
@@ -78,19 +76,12 @@ const Hero = () => {
 
           <div className="relative mt-12 lg:mt-0">
             <div className="relative aspect-[4/5] rounded-[40px] overflow-hidden shadow-2xl z-10">
-              <img 
-                src={hero.image} 
-                alt="Natural Smile Transformation" 
-                className="w-full h-full object-cover"
-              />
+              <img src={hero.image} alt="Natural Smile Transformation" className="w-full h-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-900/40 via-transparent to-transparent" />
-              
               <button className="absolute inset-0 m-auto w-20 h-20 bg-white/20 backdrop-blur-md border border-white/30 rounded-full flex items-center justify-center text-white hover:scale-110 transition-transform group">
                 <Play className="fill-white ml-1" />
               </button>
             </div>
-            
-            {/* Floating Card */}
             <div className="absolute -bottom-8 left-4 lg:-left-12 bg-white p-6 rounded-3xl shadow-xl border border-slate-50 z-20 max-w-[240px] animate-in slide-in-from-bottom-4 duration-1000 delay-500">
               <div className="flex items-center gap-3 mb-3">
                 <div className="w-10 h-10 rounded-full bg-emerald-50 flex items-center justify-center text-emerald-600">
@@ -98,11 +89,8 @@ const Hero = () => {
                 </div>
                 <span className="text-xs font-bold text-slate-900 uppercase tracking-wider">Natural Result</span>
               </div>
-              <p className="text-xs text-slate-500 leading-relaxed">
-                "It doesn't look like I had work done. It just looks like me."
-              </p>
+              <p className="text-xs text-slate-500 leading-relaxed">"It doesn't look like I had work done. It just looks like me."</p>
             </div>
-
             <div className="absolute -top-10 -right-10 w-40 h-40 bg-slate-100 rounded-full -z-10 blur-3xl opacity-50" />
           </div>
         </div>

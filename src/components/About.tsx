@@ -36,10 +36,16 @@ const About = () => {
             </div>
           </div>
 
-          <div className="space-y-8">
-            <div className="space-y-4">
-              <h2 className="text-4xl lg:text-6xl font-bold text-slate-900 tracking-tight">A Different Kind <br className="hidden sm:block" /> of Experience</h2>
-              <p className="text-lg text-slate-600 leading-relaxed">
+          <div className="space-y-10">
+            <div className="space-y-6">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white text-slate-400 text-[10px] font-bold tracking-[0.2em] uppercase border border-slate-100">
+                The Clinic
+              </div>
+              <h2 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-slate-900 tracking-tight leading-[1.1] max-w-xl">
+                A Different Kind <br />
+                <span className="text-slate-400 italic font-serif">of Experience.</span>
+              </h2>
+              <p className="text-lg text-slate-600 leading-relaxed max-w-lg">
                 We believe that great dentistry is built on trust. Our clinic is a space where you are heard, your concerns are validated, and your treatment is never rushed.
               </p>
             </div>
