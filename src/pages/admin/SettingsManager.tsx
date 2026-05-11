@@ -6,8 +6,10 @@ import { contentService, ClinicSettings } from '@/services/contentService';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
+import { Switch } from '@/components/ui/switch';
+import { Label } from '@/components/ui/label';
 import { showSuccess, showError } from '@/utils/toast';
-import { Save, Globe, Phone, Mail, MapPin, Layout } from 'lucide-react';
+import { Save, Globe, Phone, Mail, MapPin, Layout, MousePointer2 } from 'lucide-react';
 
 const SettingsManager = () => {
   const [settings, setSettings] = useState<ClinicSettings | null>(null);
@@ -19,7 +21,6 @@ const SettingsManager = () => {
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
     if (settings) {
-      // Basic validation
       if (!settings.name || !settings.email) {
         showError("Clinic name and email are required.");
         return;
@@ -36,7 +37,7 @@ const SettingsManager = () => {
       <div className="space-y-10">
         <div>
           <h1 className="text-3xl font-bold text-slate-900">Studio Settings</h1>
-          <p className="text-slate-500">Manage your clinic's public identity and section content.</p>
+          <p className="text-slate-500">Manage your clinic's public identity and global features.</p>
         </div>
 
         <form onSubmit={handleSave} className="space-y-8">
@@ -59,20 +60,24 @@ const SettingsManager = () => {
           </div>
 
           <div className="bg-white p-8 rounded-[32px] border border-slate-200 shadow-sm space-y-8">
-            <div className="flex items-center gap-3 pb-6 border-b border-slate-100">
-              <Layout className="text-slate-400" size={20} />
-              <h3 className="text-xl font-bold">Hero Section</h3>
-            </div>
-            <div className="space-y-4">
-              <div className="space-y-2">
-                <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Hero Title</label>
-                <Input value={settings.heroTitle || ''} onChange={(e) => setSettings({...settings, heroTitle: e.target.value})} />
+            <div className="flex items-center justify-between pb-6 border-b border-slate-100">
+              <div className="flex items-center gap-3">
+                <MousePointer2 className="text-slate-400" size={20} />
+                <h3 className="text-xl font-bold">Conversion Tools</h3>
               </div>
-              <div className="space-y-2">
-                <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Hero Subtitle</label>
-                <Textarea value={settings.heroSubtitle || ''} onChange={(e) => setSettings({...settings, heroSubtitle: e.target.value})} />
+              <div className="flex items-center space-x-3 bg-slate-50 px-4 py-2 rounded-xl">
+                <Label htmlFor="sticky-cta" className="text-xs font-bold uppercase tracking-widest text-slate-500">Sticky CTA</Label>
+                <Switch 
+                  id="sticky-cta" 
+                  checked={settings.showStickyCTA} 
+                  onCheckedChange={(checked) => setSettings({...settings, showStickyCTA: checked})} 
+                />
               </div>
             </div>
+            <p className="text-sm text-slate-500 leading-relaxed">
+              The Sticky CTA appears after scrolling and provides quick access to Phone and WhatsApp. 
+              It uses the contact information provided below.
+            </p>
           </div>
 
           <div className="bg-white p-8 rounded-[32px] border border-slate-200 shadow-sm space-y-8">
@@ -91,8 +96,8 @@ const SettingsManager = () => {
                 <Input value={settings.email} onChange={(e) => setSettings({...settings, email: e.target.value})} />
               </div>
               <div className="space-y-2">
-                <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">WhatsApp Number</label>
-                <Input value={settings.whatsapp} onChange={(e) => setSettings({...settings, whatsapp: e.target.value})} />
+                <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">WhatsApp Number (Digits only)</label>
+                <Input value={settings.whatsapp} onChange={(e) => setSettings({...settings, whatsapp: e.target.value})} placeholder="e.g. 919876543210" />
               </div>
               <div className="space-y-2">
                 <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Google Reviews URL</label>
