@@ -1,6 +1,11 @@
 "use client";
 
 // Types
+export interface NavLink {
+  name: string;
+  href: string;
+}
+
 export interface SectionHeader {
   title: string;
   subtitle: string;
@@ -17,6 +22,8 @@ export interface ClinicSettings {
   heroTitle?: string;
   heroSubtitle?: string;
   showStickyCTA?: boolean;
+  navLinks: NavLink[];
+  ctaText: string;
 }
 
 export interface HeroContent {
@@ -118,7 +125,7 @@ export interface GalleryImage {
 
 // Initial Data
 const DEFAULT_SETTINGS: ClinicSettings = {
-  name: "The Dental Studio",
+  name: "STUDIO",
   tagline: "Dental Excellence",
   phone: "+91 98765 43210",
   email: "care@thedentalstudio.com",
@@ -127,7 +134,14 @@ const DEFAULT_SETTINGS: ClinicSettings = {
   googleReviewsUrl: "https://maps.google.com",
   heroTitle: "A Smile That Feels Like You.",
   heroSubtitle: "Expert cosmetic dentistry designed to enhance your natural beauty. We focus on texture, light, and personality.",
-  showStickyCTA: true
+  showStickyCTA: true,
+  ctaText: "Book Your Visit",
+  navLinks: [
+    { name: 'Services', href: '#services' },
+    { name: 'The Clinic', href: '#the-clinic' },
+    { name: 'Results', href: '#results' },
+    { name: 'Contact', href: '#contact' }
+  ]
 };
 
 const DEFAULT_HERO: HeroContent = {
@@ -314,7 +328,7 @@ export const contentService = {
   // Cases
   getCasesHeader: () => contentService.getData<SectionHeader>(KEYS.CASES_HEADER, { title: "Real Results. Proven Transformations.", subtitle: "Clinical Artistry" }),
   saveCasesHeader: (header: SectionHeader) => contentService.setData(KEYS.CASES_HEADER, header),
-  getCases: () => contentService.getData<CaseStudy[]>(KEYS.CASES, INITIAL_CASES),
+  getCases: () => contentService.getCases(),
   saveCase: (caseStudy: CaseStudy) => {
     const cases = contentService.getCases();
     const index = cases.findIndex(c => c.id === caseStudy.id);
