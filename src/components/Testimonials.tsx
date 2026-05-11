@@ -1,25 +1,19 @@
 "use client";
 
 import React, { useEffect, useState } from 'react';
-import { Star, Quote, ArrowRight, Plus } from 'lucide-react';
+import { Star, Quote, ArrowRight } from 'lucide-react';
 import { contentService, Testimonial, SectionHeader, ClinicSettings } from '@/services/contentService';
-import { Button } from '@/components/ui/button';
 
 const Testimonials = () => {
   const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
   const [header, setHeader] = useState<SectionHeader>({ title: '', subtitle: '' });
   const [settings, setSettings] = useState<ClinicSettings | null>(null);
-  const [visibleCount, setVisibleCount] = useState(3);
 
   useEffect(() => {
     setTestimonials(contentService.getTestimonials());
     setHeader(contentService.getTestimonialsHeader());
     setSettings(contentService.getSettings());
   }, []);
-
-  const showMore = () => {
-    setVisibleCount(prev => Math.min(prev + 3, testimonials.length));
-  };
 
   return (
     <section className="py-24 md:py-32 bg-[#FAF9F6] relative overflow-hidden">
@@ -41,7 +35,7 @@ const Testimonials = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {testimonials.slice(0, visibleCount).map((item, i) => (
+          {testimonials.slice(0, 6).map((item, i) => (
             <div 
               key={item.id} 
               className="bg-white p-10 rounded-[40px] border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-500 group animate-in fade-in slide-in-from-bottom-4"
@@ -60,17 +54,7 @@ const Testimonials = () => {
           ))}
         </div>
 
-        <div className="mt-20 flex flex-col items-center gap-10">
-          {visibleCount < testimonials.length && (
-            <Button 
-              onClick={showMore}
-              variant="outline"
-              className="rounded-full px-10 h-16 border-slate-200 text-slate-900 font-bold tracking-widest uppercase hover:bg-slate-900 hover:text-white transition-all shadow-sm hover:shadow-xl hover:-translate-y-1"
-            >
-              <Plus className="mr-2 h-5 w-5" /> Load More Stories
-            </Button>
-          )}
-          
+        <div className="mt-20 flex flex-col items-center">
           <a 
             href={settings?.googleReviewsUrl || "#"} 
             target="_blank" 
