@@ -59,12 +59,10 @@ const Testimonials = () => {
             href={settings?.googleReviewsUrl || "#"} 
             target="_blank" 
             rel="noopener noreferrer"
-            className="group flex items-center gap-5 text-sm font-bold text-slate-900 tracking-widest uppercase hover:text-slate-600 transition-all"
+            className="inline-flex items-center justify-center px-10 py-5 bg-slate-900 text-white rounded-full font-bold text-sm tracking-widest uppercase hover:bg-slate-800 transition-all shadow-xl shadow-slate-200 group"
           >
             Read all reviews on Google
-            <div className="w-14 h-14 rounded-full border border-slate-200 flex items-center justify-center transition-all group-hover:bg-slate-900 group-hover:text-white group-hover:border-slate-900 group-hover:shadow-xl group-hover:-translate-y-1">
-              <ArrowRight size={22} className="transition-transform group-hover:translate-x-1" />
-            </div>
+            <ArrowRight size={18} className="ml-3 transition-transform group-hover:translate-x-1" />
           </a>
         </div>
       </div>
