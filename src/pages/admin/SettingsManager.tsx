@@ -66,11 +66,11 @@ const SettingsManager = () => {
             <div className="space-y-4">
               <div className="space-y-2">
                 <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Hero Title</label>
-                <Input value={settings.heroTitle} onChange={(e) => setSettings({...settings, heroTitle: e.target.value})} />
+                <Input value={settings.heroTitle || ''} onChange={(e) => setSettings({...settings, heroTitle: e.target.value})} />
               </div>
               <div className="space-y-2">
                 <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Hero Subtitle</label>
-                <Textarea value={settings.heroSubtitle} onChange={(e) => setSettings({...settings, heroSubtitle: e.target.value})} />
+                <Textarea value={settings.heroSubtitle || ''} onChange={(e) => setSettings({...settings, heroSubtitle: e.target.value})} />
               </div>
             </div>
           </div>
