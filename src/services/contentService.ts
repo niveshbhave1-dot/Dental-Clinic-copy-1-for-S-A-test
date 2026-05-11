@@ -14,6 +14,8 @@ export interface ClinicSettings {
   address: string;
   whatsapp: string;
   googleReviewsUrl: string;
+  heroTitle?: string;
+  heroSubtitle?: string;
 }
 
 export interface HeroContent {
@@ -121,7 +123,9 @@ const DEFAULT_SETTINGS: ClinicSettings = {
   email: "care@thedentalstudio.com",
   address: "Suite 402, Medical Plaza, Hyderabad",
   whatsapp: "919876543210",
-  googleReviewsUrl: "https://maps.google.com"
+  googleReviewsUrl: "https://maps.google.com",
+  heroTitle: "A Smile That Feels Like You.",
+  heroSubtitle: "Expert cosmetic dentistry designed to enhance your natural beauty. We focus on texture, light, and personality."
 };
 
 const DEFAULT_HERO: HeroContent = {

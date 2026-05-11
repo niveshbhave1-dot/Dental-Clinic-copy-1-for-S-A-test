@@ -7,13 +7,13 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { showSuccess } from '@/utils/toast';
-import { Plus, Trash2, Edit2, X, Image as ImageIcon } from 'lucide-react';
+import { Plus, Trash2, Edit2, X } from 'lucide-react';
 
 const CasesManager = () => {
   const [cases, setCases] = useState<CaseStudy[]>([]);
   const [isEditing, setIsEditing] = useState(false);
   const [currentCase, setCurrentCase] = useState<Partial<CaseStudy>>({
-    id: '', title: '', category: 'Cosmetic', desc: '', before: '', after: ''
+    id: '', title: '', category: 'Cosmetic', shortDesc: '', longDesc: '', before: '', after: '', duration: '2 Weeks', complexity: 'Moderate'
   });
 
   useEffect(() => {
@@ -24,7 +24,10 @@ const CasesManager = () => {
     e.preventDefault();
     const caseToSave = {
       ...currentCase,
-      id: currentCase.id || Math.random().toString(36).substr(2, 9)
+      id: currentCase.id || Math.random().toString(36).substr(2, 9),
+      longDesc: currentCase.longDesc || currentCase.shortDesc || '',
+      duration: currentCase.duration || '2 Weeks',
+      complexity: currentCase.complexity || 'Moderate'
     } as CaseStudy;
     
     contentService.saveCase(caseToSave);
@@ -49,7 +52,7 @@ const CasesManager = () => {
             <h1 className="text-3xl font-bold text-slate-900">Case Studies</h1>
             <p className="text-slate-500">Manage before/after transformations.</p>
           </div>
-          <Button onClick={() => { setCurrentCase({ id: '', title: '', category: 'Cosmetic', desc: '', before: '', after: '' }); setIsEditing(true); }} className="bg-slate-900 rounded-xl h-12 px-6">
+          <Button onClick={() => { setCurrentCase({ id: '', title: '', category: 'Cosmetic', shortDesc: '', longDesc: '', before: '', after: '', duration: '2 Weeks', complexity: 'Moderate' }); setIsEditing(true); }} className="bg-slate-900 rounded-xl h-12 px-6">
             <Plus size={18} className="mr-2" /> Add Case
           </Button>
         </div>
@@ -81,7 +84,7 @@ const CasesManager = () => {
               </div>
               <div className="space-y-2">
                 <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Description</label>
-                <Textarea value={currentCase.desc} onChange={(e) => setCurrentCase({...currentCase, desc: e.target.value})} placeholder="Describe the transformation..." required />
+                <Textarea value={currentCase.shortDesc} onChange={(e) => setCurrentCase({...currentCase, shortDesc: e.target.value})} placeholder="Describe the transformation..." required />
               </div>
               <div className="flex gap-4">
                 <Button type="submit" className="bg-slate-900 rounded-xl h-12 px-8">Save Case</Button>
@@ -99,7 +102,7 @@ const CasesManager = () => {
                 <img src={item.after} alt="After" className="w-full h-full object-cover" />
               </div>
               <h3 className="text-lg font-bold text-slate-900 mb-2">{item.title}</h3>
-              <p className="text-sm text-slate-500 line-clamp-2 mb-6">{item.desc}</p>
+              <p className="text-sm text-slate-500 line-clamp-2 mb-6">{item.shortDesc}</p>
               <div className="flex gap-2">
                 <button onClick={() => { setCurrentCase(item); setIsEditing(true); }} className="flex-1 h-10 rounded-xl border border-slate-100 text-slate-600 text-xs font-bold uppercase tracking-widest hover:bg-slate-50 transition-all flex items-center justify-center gap-2">
                   <Edit2 size={14} /> Edit
