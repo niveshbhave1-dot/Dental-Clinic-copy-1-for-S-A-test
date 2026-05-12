@@ -1,113 +1,67 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { Button } from '@/components/ui/button';
-import { CheckCircle2, ArrowRight, Sparkles, Wand2 } from 'lucide-react';
-import { showSuccess } from '@/utils/toast';
-import { contentService, AssessmentStep } from '@/services/contentService';
+import { ArrowRight, Camera, Sparkles, CheckCircle2 } from 'lucide-react';
 
 const SmileAssessment = () => {
-  const [steps, setSteps] = useState<AssessmentStep[]>([]);
-  const [currentStep, setCurrentStep] = useState(0);
-  const [isFinished, setIsFinished] = useState(false);
-  const [isAnimating, setIsAnimating] = useState(false);
-
-  useEffect(() => {
-    setSteps(contentService.getAssessment());
-  }, []);
-
-  const handleNext = () => {
-    setIsAnimating(true);
-    setTimeout(() => {
-      if (currentStep < steps.length - 1) {
-        setCurrentStep(currentStep + 1);
-      } else {
-        setIsFinished(true);
-        showSuccess("Thank you! We'll reach out to help you take the next step.");
-      }
-      setIsAnimating(false);
-    }, 300);
-  };
-
-  if (steps.length === 0) return null;
-
   return (
-    <section className="py-24 md:py-32 bg-slate-950 relative overflow-hidden">
-      <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-blue-500/10 rounded-full blur-[120px] -z-10" />
-      <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-emerald-500/10 rounded-full blur-[120px] -z-10" />
+    <section className="py-24 lg:py-32 bg-white">
+      <div className="max-w-7xl mx-auto px-6 lg:px-20">
+        <div className="relative bg-slate-900 rounded-[3rem] overflow-hidden p-8 lg:p-20">
+          <div className="grid lg:grid-cols-2 gap-16 items-center relative z-10">
+            <div className="space-y-8">
+              <div className="space-y-6">
+                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-[1.2] tracking-tight max-w-md">
+                  Your Future <span className="text-slate-500 italic font-serif">Smile, Visualized.</span>
+                </h2>
+                <p className="text-lg text-slate-400 leading-relaxed">
+                  Take the first step towards your dream smile with our complimentary virtual assessment. It's fast, easy, and completely free.
+                </p>
+              </div>
 
-      <div className="max-w-7xl mx-auto px-6 md:px-20">
-        <div className="grid lg:grid-cols-2 gap-24 items-center">
-          <div className="space-y-10">
-            <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-amber-400 text-xs font-bold tracking-[0.2em] uppercase backdrop-blur-sm">
-              <Wand2 size={14} />
-              <span>Interactive Discovery</span>
-            </div>
-            
-            <div className="space-y-6">
-              <h2 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-white leading-[1.1] tracking-tight">
-                Your Future <br />
-                <span className="text-slate-500 italic font-serif">Smile, Visualized.</span>
-              </h2>
-              <p className="text-xl text-slate-400 leading-relaxed max-w-lg">
-                Take a moment to define your goals. Our specialists use these insights to craft a treatment plan as unique as your signature.
-              </p>
-            </div>
-          </div>
-
-          <div className="relative">
-            <div className="bg-white/[0.03] backdrop-blur-2xl rounded-[60px] border border-white/10 p-8 lg:p-16 shadow-2xl relative z-10 min-h-[600px] flex flex-col">
-              {!isFinished ? (
-                <div className={`flex-1 flex flex-col transition-all duration-500 ${isAnimating ? 'opacity-0 scale-95' : 'opacity-100 scale-100'}`}>
-                  <div className="flex justify-between items-center mb-12">
-                    <div className="space-y-1">
-                      <p className="text-[10px] font-bold text-slate-500 tracking-[0.3em] uppercase">Step 0{currentStep + 1}</p>
-                      <div className="flex gap-1.5">
-                        {steps.map((_, i) => (
-                          <div key={i} className={`h-1 w-10 rounded-full transition-all duration-500 ${i <= currentStep ? 'bg-amber-400' : 'bg-white/10'}`} />
-                        ))}
-                      </div>
+              <div className="space-y-4">
+                {[
+                  { icon: Camera, text: "Upload 3 photos of your smile" },
+                  { icon: Sparkles, text: "Receive a personalized smile report" },
+                  { icon: CheckCircle2, text: "Get a custom treatment plan" }
+                ].map((item, i) => (
+                  <div key={i} className="flex items-center gap-4 text-slate-300">
+                    <div className="w-10 h-10 bg-slate-800 rounded-xl flex items-center justify-center">
+                      <item.icon className="w-5 h-5 text-slate-400" />
                     </div>
-                    <Sparkles className="text-amber-400/50" size={20} />
+                    <span className="font-medium">{item.text}</span>
                   </div>
-                  
-                  <h3 className="text-3xl lg:text-4xl font-bold text-white mb-10 leading-tight">
-                    {steps[currentStep].question}
-                  </h3>
-                  
-                  <div className="grid gap-4 mt-auto">
-                    {steps[currentStep].options.map((option, i) => (
-                      <button 
-                        key={i}
-                        onClick={handleNext}
-                        className="w-full text-left p-6 rounded-[24px] bg-white/5 border border-white/5 hover:border-amber-400/50 hover:bg-white/10 transition-all group flex justify-between items-center"
-                      >
-                        <span className="font-medium text-slate-300 group-hover:text-white transition-colors">{option}</span>
-                        <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-amber-400 group-hover:text-slate-950 transition-all">
-                          <ArrowRight size={16} />
-                        </div>
-                      </button>
-                    ))}
-                  </div>
+                ))}
+              </div>
+
+              <Button className="h-16 px-10 bg-white hover:bg-slate-100 text-slate-900 rounded-2xl text-sm font-bold tracking-[0.2em] uppercase group">
+                Start Free Assessment
+                <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </Button>
+            </div>
+
+            <div className="relative hidden lg:block">
+              <div className="aspect-[4/5] rounded-[2rem] overflow-hidden border-8 border-slate-800">
+                <img 
+                  src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&q=80&w=800" 
+                  alt="Smile Assessment" 
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="absolute -bottom-6 -right-6 bg-white p-6 rounded-3xl shadow-2xl max-w-[200px]">
+                <div className="text-slate-900 font-bold text-sm mb-1">AI Analysis</div>
+                <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                  <div className="w-[85%] h-full bg-slate-900"></div>
                 </div>
-              ) : (
-                <div className="flex-1 flex flex-col items-center justify-center text-center space-y-8 py-10 animate-in zoom-in-95 duration-700">
-                  <div className="w-24 h-24 bg-emerald-500 text-white rounded-full flex items-center justify-center relative z-10 shadow-2xl shadow-emerald-500/20">
-                    <CheckCircle2 size={48} />
-                  </div>
-                  <div className="space-y-4">
-                    <h3 className="text-4xl font-bold text-white">Discovery Complete</h3>
-                    <p className="text-slate-400 max-w-xs mx-auto leading-relaxed">
-                      We've analyzed your preferences. A patient coordinator will contact you within 24 hours.
-                    </p>
-                  </div>
-                  <Button onClick={() => setIsFinished(false)} className="bg-white text-slate-950 hover:bg-slate-200 rounded-full px-12 h-16 text-lg font-bold">
-                    Return to Studio
-                  </Button>
-                </div>
-              )}
+                <div className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-2">Symmetry Score: 85%</div>
+              </div>
             </div>
           </div>
+
+          {/* Decorative Elements */}
+          <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-slate-800/20 to-transparent"></div>
+          <div className="absolute -top-24 -right-24 w-96 h-96 bg-slate-800/30 blur-[100px] rounded-full"></div>
         </div>
       </div>
     </section>

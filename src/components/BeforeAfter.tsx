@@ -1,105 +1,74 @@
 "use client";
 
-import React, { useState, useRef, useEffect } from 'react';
-import { ChevronLeft, ChevronRight, Sparkles, ArrowRight } from 'lucide-react';
-import { contentService, CaseStudy, SectionHeader } from '@/services/contentService';
-import { Link } from 'react-router-dom';
+import React from 'react';
+import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
-const ComparisonSlider = ({ before, after }: { before: string; after: string }) => {
-  const [sliderPos, setSliderPos] = useState(50);
-  const [isResizing, setIsResizing] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  const handleMove = (e: React.MouseEvent | React.TouchEvent) => {
-    if (!isResizing || !containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    const x = 'touches' in e ? e.touches[0].clientX : e.clientX;
-    const position = ((x - rect.left) / rect.width) * 100;
-    if (position >= 0 && position <= 100) setSliderPos(position);
+const BeforeAfter = () => {
+  const header = {
+    badge: "Smile Gallery",
+    title: "Incredible.Transformations."
   };
 
-  useEffect(() => {
-    const handleUp = () => setIsResizing(false);
-    window.addEventListener('mouseup', handleUp);
-    window.addEventListener('touchend', handleUp);
-    return () => {
-      window.removeEventListener('mouseup', handleUp);
-      window.removeEventListener('touchend', handleUp);
-    };
-  }, [isResizing]);
+  const cases = [
+    {
+      title: "Full Smile Makeover",
+      description: "10 Porcelain Veneers",
+      image: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&q=80&w=800"
+    },
+    {
+      title: "Natural Alignment",
+      description: "Invisalign + Whitening",
+      image: "https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&q=80&w=800"
+    }
+  ];
 
   return (
-    <div 
-      ref={containerRef}
-      className="relative w-full aspect-[4/3] overflow-hidden cursor-ew-resize select-none group"
-      onMouseDown={() => setIsResizing(true)}
-      onTouchStart={() => setIsResizing(true)}
-      onMouseMove={handleMove}
-      onTouchMove={handleMove}
-    >
-      <img src={after} alt="After" className="absolute inset-0 w-full h-full object-cover" />
-      <div className="absolute inset-0 w-full h-full overflow-hidden" style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}>
-        <img src={before} alt="Before" className="absolute inset-0 w-full h-full object-cover grayscale-[0.2]" />
-      </div>
-      <div className="absolute inset-y-0 w-[2px] bg-white/50 backdrop-blur-sm z-10" style={{ left: `${sliderPos}%` }}>
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 bg-white rounded-full shadow-2xl flex items-center justify-center border border-slate-100">
-          <div className="flex gap-1">
-            <ChevronLeft size={16} className="text-slate-400" />
-            <ChevronRight size={16} className="text-slate-400" />
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-};
-
-const BeforeAfter = () => {
-  const [cases, setCases] = useState<CaseStudy[]>([]);
-  const [header, setHeader] = useState<SectionHeader>({ title: '', subtitle: '' });
-
-  useEffect(() => {
-    setCases(contentService.getCases());
-    setHeader(contentService.getCasesHeader());
-  }, []);
-
-  return (
-    <section id="results" className="py-24 md:py-32 bg-slate-50 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 md:px-20">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-16 gap-8">
-          <div className="max-w-2xl space-y-6">
-            <div className="inline-flex items-center gap-3 text-slate-400 text-[10px] font-bold tracking-[0.3em] uppercase">
-              <Sparkles size={14} className="text-amber-400" />
-              {header.subtitle}
+    <section className="py-24 lg:py-32 bg-slate-50">
+      <div className="max-w-7xl mx-auto px-6 lg:px-20">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16 lg:mb-24">
+          <div className="space-y-6">
+            <div className="flex items-center gap-3">
+              <div className="w-12 h-[1px] bg-slate-300"></div>
+              <span className="text-xs font-bold tracking-[0.3em] text-slate-400 uppercase">{header.badge}</span>
             </div>
-            <h2 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-slate-900 tracking-tight leading-[1.1]">
-              {header.title.split('.')[0]} <br />
-              <span className="text-slate-400 italic font-serif">{header.title.split('.')[1] || 'Transformations.'}</span>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight leading-[1.2] max-w-md">
+              {header.title.split('.')[0]} <span className="text-slate-400 italic font-serif">{header.title.split('.')[1] || 'Transformations.'}</span>
             </h2>
           </div>
+          <Button variant="outline" className="rounded-full border-slate-200 hover:bg-slate-900 hover:text-white h-14 px-8 text-xs font-bold tracking-widest uppercase">
+            View Full Gallery
+          </Button>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16">
-          {cases.slice(0, 2).map((item) => (
-            <div key={item.id} className="group space-y-8">
-              <div className="rounded-[40px] overflow-hidden shadow-2xl bg-white border border-slate-100 transition-transform duration-500 group-hover:scale-[1.01]">
-                <ComparisonSlider before={item.before} after={item.after} />
+        <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
+          {cases.map((item, index) => (
+            <div key={index} className="group cursor-pointer">
+              <div className="relative aspect-[16/10] rounded-[2.5rem] overflow-hidden mb-8">
+                <img 
+                  src={item.image} 
+                  alt={item.title} 
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-slate-900/20 group-hover:bg-slate-900/0 transition-colors duration-500"></div>
+                <div className="absolute bottom-8 left-8 right-8 flex justify-between items-end">
+                  <div className="bg-white/90 backdrop-blur-md p-6 rounded-2xl translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+                    <div className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Case Study</div>
+                    <div className="text-slate-900 font-bold">{item.title}</div>
+                  </div>
+                </div>
               </div>
-              <div className="px-4 space-y-4">
-                <h3 className="text-2xl font-bold text-slate-900">{item.title}</h3>
-                <p className="text-slate-500 leading-relaxed">{item.shortDesc}</p>
+              <div className="flex justify-between items-center px-4">
+                <div>
+                  <h3 className="text-xl font-bold text-slate-900 mb-1">{item.title}</h3>
+                  <p className="text-sm text-slate-500 font-medium">{item.description}</p>
+                </div>
+                <div className="w-12 h-12 rounded-full border border-slate-200 flex items-center justify-center group-hover:bg-slate-900 group-hover:border-slate-900 transition-all duration-300">
+                  <ArrowRight className="w-5 h-5 text-slate-400 group-hover:text-white transition-colors" />
+                </div>
               </div>
             </div>
           ))}
-        </div>
-
-        <div className="mt-20 flex justify-center">
-          <Button asChild variant="outline" className="rounded-full px-10 h-16 border-slate-200 text-slate-900 font-bold tracking-widest uppercase hover:bg-slate-900 hover:text-white transition-all group shadow-sm hover:shadow-xl hover:-translate-y-1">
-            <Link to="/gallery?tab=cases" className="flex items-center gap-3">
-              View All Case Studies
-              <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-2" />
-            </Link>
-          </Button>
         </div>
       </div>
     </section>

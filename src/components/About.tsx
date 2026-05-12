@@ -1,85 +1,62 @@
 "use client";
 
 import React from 'react';
-import { CheckCircle2, Heart, Shield, Star } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 
 const About = () => {
-  return (
-    <section id="the-clinic" className="py-24 md:py-32 bg-slate-50">
-      <div className="max-w-7xl mx-auto px-6 md:px-20">
-        <div className="grid lg:grid-cols-2 gap-20 items-center">
-          <div className="relative">
-            <div className="grid grid-cols-2 gap-4">
-              <div className="space-y-4">
-                <img 
-                  src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&q=80&w=400" 
-                  alt="Clinic Interior" 
-                  className="rounded-[32px] shadow-lg w-full h-64 object-cover"
-                />
-                <div className="bg-slate-900 p-8 rounded-[32px] text-white space-y-2">
-                  <p className="text-xl font-bold">Patient-First</p>
-                  <p className="text-slate-400 text-sm">Our core philosophy for over a decade.</p>
-                </div>
-              </div>
-              <div className="space-y-4 pt-12">
-                <div className="bg-white p-8 rounded-[32px] border border-slate-100 shadow-sm space-y-2">
-                  <Heart className="text-slate-900 h-8 w-8" />
-                  <p className="text-xl font-bold text-slate-900">Gentle Care</p>
-                  <p className="text-slate-500 text-sm">Designed for anxious patients.</p>
-                </div>
-                <img 
-                  src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=400" 
-                  alt="Doctor at work" 
-                  className="rounded-[32px] shadow-lg w-full h-64 object-cover"
-                />
-              </div>
-            </div>
-          </div>
+  const stats = [
+    { label: 'Smile Designs', value: '5,000+' },
+    { label: 'Years Experience', value: '15+' },
+    { label: 'Patient Rating', value: '4.9/5' }
+  ];
 
-          <div className="space-y-10">
-            <div className="space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white text-slate-400 text-[10px] font-bold tracking-[0.2em] uppercase border border-slate-100">
-                The Clinic
+  return (
+    <section id="the-clinic" className="py-24 lg:py-32 bg-white overflow-hidden">
+      <div className="max-w-7xl mx-auto px-6 lg:px-20">
+        <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+          <div className="space-y-8">
+            <div className="space-y-4">
+              <div className="flex items-center gap-3">
+                <div className="w-12 h-[1px] bg-slate-300"></div>
+                <span className="text-xs font-bold tracking-[0.3em] text-slate-400 uppercase">Our Philosophy</span>
               </div>
-              <h2 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-slate-900 tracking-tight leading-[1.1] max-w-xl">
-                A Different Kind <br />
-                <span className="text-slate-400 italic font-serif">of Experience.</span>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight leading-[1.2] max-w-md">
+                A Different Kind <span className="text-slate-400 italic font-serif">of Experience.</span>
               </h2>
               <p className="text-lg text-slate-600 leading-relaxed max-w-lg">
-                We believe that great dentistry is built on trust. Our clinic is a space where you are heard, your concerns are validated, and your treatment is never rushed.
+                We believe dentistry should be as comfortable as it is transformative. Our studio combines clinical excellence with a boutique, luxury environment designed to put you at ease.
               </p>
             </div>
-            
-            <div className="grid sm:grid-cols-2 gap-6">
-              {[
-                { icon: <Star className="h-5 w-5" />, text: "Personalized Attention" },
-                { icon: <CheckCircle2 className="h-5 w-5" />, text: "Transparent Pricing" },
-                { icon: <Shield className="h-5 w-5" />, text: "Strict Hygiene Protocols" },
-                { icon: <Heart className="h-5 w-5" />, text: "Comfort-Focused" }
-              ].map((item, i) => (
-                <div key={i} className="flex items-center gap-3 p-4 bg-white rounded-2xl border border-slate-100">
-                  <div className="text-slate-900">{item.icon}</div>
-                  <span className="text-slate-700 font-medium">{item.text}</span>
+
+            <div className="grid sm:grid-cols-3 gap-8 py-8 border-y border-slate-100">
+              {stats.map((stat) => (
+                <div key={stat.label} className="space-y-1">
+                  <div className="text-3xl font-bold text-slate-900">{stat.value}</div>
+                  <div className="text-xs font-bold text-slate-400 uppercase tracking-widest">{stat.label}</div>
                 </div>
               ))}
             </div>
 
-            <div className="p-8 bg-slate-900 rounded-[32px] text-white relative overflow-hidden">
-              <div className="relative z-10">
-                <p className="text-lg italic mb-4 opacity-90">
-                  "Our goal is to provide dentistry that is as beautiful as it is functional. We treat every patient with the same care we would give our own family."
-                </p>
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center font-bold">
-                    DR
-                  </div>
-                  <div>
-                    <p className="font-bold">The Clinical Team</p>
-                    <p className="text-sm text-slate-400">Lead Specialists</p>
-                  </div>
+            <div className="space-y-4">
+              {['Bespoke treatment plans', 'State-of-the-art technology', 'Pain-free sedation options'].map((item) => (
+                <div key={item} className="flex items-center gap-3">
+                  <CheckCircle2 className="w-5 h-5 text-slate-900" />
+                  <span className="text-slate-700 font-medium">{item}</span>
                 </div>
-              </div>
+              ))}
             </div>
+          </div>
+
+          <div className="relative">
+            <div className="aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl">
+              <img 
+                src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=1000" 
+                alt="Modern Dental Studio" 
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="absolute -bottom-10 -left-10 w-64 h-64 bg-slate-50 rounded-3xl -z-10"></div>
+            <div className="absolute -top-10 -right-10 w-64 h-64 bg-slate-50 rounded-full -z-10"></div>
           </div>
         </div>
       </div>
