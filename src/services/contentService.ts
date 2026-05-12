@@ -24,7 +24,6 @@ export interface ClinicSettings {
   showStickyCTA?: boolean;
   navLinks: NavLink[];
   ctaText: string;
-  // Navbar Customization
   logoType: 'text' | 'image';
   logoImage?: string;
   navbarStyle: 'glass' | 'solid' | 'transparent';
@@ -254,135 +253,145 @@ const INITIAL_GALLERY: GalleryImage[] = [
   { id: '1', url: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=800", caption: "Modern Consultation Room", category: "Clinic" }
 ];
 
-// Helper functions to avoid recursion
-const getData = <T>(key: string, initial: T): T => {
+// Standalone helper functions to avoid any recursion or object reference issues
+const _getData = <T>(key: string, initial: T): T => {
   if (typeof window === 'undefined') return initial;
-  const saved = localStorage.getItem(key);
-  return saved ? JSON.parse(saved) : initial;
+  try {
+    const saved = localStorage.getItem(key);
+    return saved ? JSON.parse(saved) : initial;
+  } catch (e) {
+    console.error(`Error loading ${key} from localStorage:`, e);
+    return initial;
+  }
 };
 
-const setData = <T>(key: string, data: T) => {
-  localStorage.setItem(key, JSON.stringify(data));
+const _setData = <T>(key: string, data: T) => {
+  if (typeof window === 'undefined') return;
+  try {
+    localStorage.setItem(key, JSON.stringify(data));
+  } catch (e) {
+    console.error(`Error saving ${key} to localStorage:`, e);
+  }
 };
 
 export const contentService = {
   // Settings
-  getSettings: () => getData<ClinicSettings>(KEYS.SETTINGS, DEFAULT_SETTINGS),
-  saveSettings: (settings: ClinicSettings) => setData(KEYS.SETTINGS, settings),
+  getSettings: () => _getData<ClinicSettings>(KEYS.SETTINGS, DEFAULT_SETTINGS),
+  saveSettings: (settings: ClinicSettings) => _setData(KEYS.SETTINGS, settings),
 
   // Hero
-  getHero: () => getData<HeroContent>(KEYS.HERO, DEFAULT_HERO),
-  saveHero: (hero: HeroContent) => setData(KEYS.HERO, hero),
+  getHero: () => _getData<HeroContent>(KEYS.HERO, DEFAULT_HERO),
+  saveHero: (hero: HeroContent) => _setData(KEYS.HERO, hero),
 
   // Journey
-  getJourney: () => getData<JourneyStep[]>(KEYS.JOURNEY, INITIAL_JOURNEY),
-  saveJourney: (steps: JourneyStep[]) => setData(KEYS.JOURNEY, steps),
+  getJourney: () => _getData<JourneyStep[]>(KEYS.JOURNEY, INITIAL_JOURNEY),
+  saveJourney: (steps: JourneyStep[]) => _setData(KEYS.JOURNEY, steps),
 
   // Assessment
-  getAssessment: () => getData<AssessmentStep[]>(KEYS.ASSESSMENT, INITIAL_ASSESSMENT),
-  saveAssessment: (steps: AssessmentStep[]) => setData(KEYS.ASSESSMENT, steps),
+  getAssessment: () => _getData<AssessmentStep[]>(KEYS.ASSESSMENT, INITIAL_ASSESSMENT),
+  saveAssessment: (steps: AssessmentStep[]) => _setData(KEYS.ASSESSMENT, steps),
 
   // About
-  getAbout: () => getData<AboutContent>(KEYS.ABOUT, DEFAULT_ABOUT),
-  saveAbout: (about: AboutContent) => setData(KEYS.ABOUT, about),
+  getAbout: () => _getData<AboutContent>(KEYS.ABOUT, DEFAULT_ABOUT),
+  saveAbout: (about: AboutContent) => _setData(KEYS.ABOUT, about),
 
   // Services
-  getServicesHeader: () => getData<SectionHeader>(KEYS.SERVICES_HEADER, { title: "Modern Care, Human Touch.", subtitle: "Our Expertise" }),
-  saveServicesHeader: (header: SectionHeader) => setData(KEYS.SERVICES_HEADER, header),
-  getServices: () => getData<Service[]>(KEYS.SERVICES, INITIAL_SERVICES),
+  getServicesHeader: () => _getData<SectionHeader>(KEYS.SERVICES_HEADER, { title: "Modern Care, Human Touch.", subtitle: "Our Expertise" }),
+  saveServicesHeader: (header: SectionHeader) => _setData(KEYS.SERVICES_HEADER, header),
+  getServices: () => _getData<Service[]>(KEYS.SERVICES, INITIAL_SERVICES),
   saveService: (service: Service) => {
-    const services = contentService.getServices();
+    const services = _getData<Service[]>(KEYS.SERVICES, INITIAL_SERVICES);
     const index = services.findIndex(s => s.id === service.id);
     if (index > -1) services[index] = service;
     else services.push(service);
-    setData(KEYS.SERVICES, services);
+    _setData(KEYS.SERVICES, services);
   },
   deleteService: (id: string) => {
-    const services = contentService.getServices().filter(s => s.id !== id);
-    setData(KEYS.SERVICES, services);
+    const services = _getData<Service[]>(KEYS.SERVICES, INITIAL_SERVICES).filter(s => s.id !== id);
+    _setData(KEYS.SERVICES, services);
   },
 
   // Tech
-  getTechHeader: () => getData<SectionHeader>(KEYS.TECH_HEADER, { title: "Modern Standards. Proven Results.", subtitle: "The Clinical Edge" }),
-  saveTechHeader: (header: SectionHeader) => setData(KEYS.TECH_HEADER, header),
-  getTech: () => getData<TechItem[]>(KEYS.TECH, INITIAL_TECH),
+  getTechHeader: () => _getData<SectionHeader>(KEYS.TECH_HEADER, { title: "Modern Standards. Proven Results.", subtitle: "The Clinical Edge" }),
+  saveTechHeader: (header: SectionHeader) => _setData(KEYS.TECH_HEADER, header),
+  getTech: () => _getData<TechItem[]>(KEYS.TECH, INITIAL_TECH),
   saveTech: (item: TechItem) => {
-    const tech = contentService.getTech();
+    const tech = _getData<TechItem[]>(KEYS.TECH, INITIAL_TECH);
     const index = tech.findIndex(t => t.id === item.id);
     if (index > -1) tech[index] = item;
     else tech.push(item);
-    setData(KEYS.TECH, tech);
+    _setData(KEYS.TECH, tech);
   },
   deleteTech: (id: string) => {
-    const tech = contentService.getTech().filter(t => t.id !== id);
-    setData(KEYS.TECH, tech);
+    const tech = _getData<TechItem[]>(KEYS.TECH, INITIAL_TECH).filter(t => t.id !== id);
+    _setData(KEYS.TECH, tech);
   },
 
   // Cases
-  getCasesHeader: () => getData<SectionHeader>(KEYS.CASES_HEADER, { title: "Real Results. Proven Transformations.", subtitle: "Clinical Artistry" }),
-  saveCasesHeader: (header: SectionHeader) => setData(KEYS.CASES_HEADER, header),
-  getCases: () => getData<CaseStudy[]>(KEYS.CASES, INITIAL_CASES),
+  getCasesHeader: () => _getData<SectionHeader>(KEYS.CASES_HEADER, { title: "Real Results. Proven Transformations.", subtitle: "Clinical Artistry" }),
+  saveCasesHeader: (header: SectionHeader) => _setData(KEYS.CASES_HEADER, header),
+  getCases: () => _getData<CaseStudy[]>(KEYS.CASES, INITIAL_CASES),
   saveCase: (caseStudy: CaseStudy) => {
-    const cases = contentService.getCases();
+    const cases = _getData<CaseStudy[]>(KEYS.CASES, INITIAL_CASES);
     const index = cases.findIndex(c => c.id === caseStudy.id);
     if (index > -1) cases[index] = caseStudy;
     else cases.push(caseStudy);
-    setData(KEYS.CASES, cases);
+    _setData(KEYS.CASES, cases);
   },
   deleteCase: (id: string) => {
-    const cases = contentService.getCases().filter(c => c.id !== id);
-    setData(KEYS.CASES, cases);
+    const cases = _getData<CaseStudy[]>(KEYS.CASES, INITIAL_CASES).filter(c => c.id !== id);
+    _setData(KEYS.CASES, cases);
   },
 
   // Testimonials
-  getTestimonialsHeader: () => getData<SectionHeader>(KEYS.TESTIMONIALS_HEADER, { title: "Voices of Transformation.", subtitle: "Patient Stories" }),
-  saveTestimonialsHeader: (header: SectionHeader) => setData(KEYS.TESTIMONIALS_HEADER, header),
-  getTestimonials: () => getData<Testimonial[]>(KEYS.TESTIMONIALS, INITIAL_TESTIMONIALS),
+  getTestimonialsHeader: () => _getData<SectionHeader>(KEYS.TESTIMONIALS_HEADER, { title: "Voices of Transformation.", subtitle: "Patient Stories" }),
+  saveTestimonialsHeader: (header: SectionHeader) => _setData(KEYS.TESTIMONIALS_HEADER, header),
+  getTestimonials: () => _getData<Testimonial[]>(KEYS.TESTIMONIALS, INITIAL_TESTIMONIALS),
   saveTestimonial: (testimonial: Testimonial) => {
-    const items = contentService.getTestimonials();
+    const items = _getData<Testimonial[]>(KEYS.TESTIMONIALS, INITIAL_TESTIMONIALS);
     const index = items.findIndex(t => t.id === testimonial.id);
     if (index > -1) items[index] = testimonial;
     else items.push(testimonial);
-    setData(KEYS.TESTIMONIALS, items);
+    _setData(KEYS.TESTIMONIALS, items);
   },
   deleteTestimonial: (id: string) => {
-    const items = contentService.getTestimonials().filter(t => t.id !== id);
-    setData(KEYS.TESTIMONIALS, items);
+    const items = _getData<Testimonial[]>(KEYS.TESTIMONIALS, INITIAL_TESTIMONIALS).filter(t => t.id !== id);
+    _setData(KEYS.TESTIMONIALS, items);
   },
 
   // Contact
-  getContactHeader: () => getData<SectionHeader>(KEYS.CONTACT_HEADER, { title: "Let's start your transformation.", subtitle: "Get in Touch" }),
-  saveContactHeader: (header: SectionHeader) => setData(KEYS.CONTACT_HEADER, header),
+  getContactHeader: () => _getData<SectionHeader>(KEYS.CONTACT_HEADER, { title: "Let's start your transformation.", subtitle: "Get in Touch" }),
+  saveContactHeader: (header: SectionHeader) => _setData(KEYS.CONTACT_HEADER, header),
 
   // Footer
-  getFooter: () => getData<FooterContent>(KEYS.FOOTER, DEFAULT_FOOTER),
-  saveFooter: (footer: FooterContent) => setData(KEYS.FOOTER, footer),
+  getFooter: () => _getData<FooterContent>(KEYS.FOOTER, DEFAULT_FOOTER),
+  saveFooter: (footer: FooterContent) => _setData(KEYS.FOOTER, footer),
 
   // Leads
-  getLeads: () => getData<Lead[]>(KEYS.LEADS, []),
+  getLeads: () => _getData<Lead[]>(KEYS.LEADS, []),
   addLead: (lead: Omit<Lead, 'id' | 'status' | 'createdAt'>) => {
-    const leads = contentService.getLeads();
+    const leads = _getData<Lead[]>(KEYS.LEADS, []);
     const newLead: Lead = { ...lead, id: Math.random().toString(36).substr(2, 9), status: 'new', createdAt: new Date().toISOString() };
     leads.unshift(newLead);
-    setData(KEYS.LEADS, leads);
+    _setData(KEYS.LEADS, leads);
   },
   updateLeadStatus: (id: string, status: Lead['status']) => {
-    const leads = contentService.getLeads();
+    const leads = _getData<Lead[]>(KEYS.LEADS, []);
     const index = leads.findIndex(l => l.id === id);
-    if (index > -1) { leads[index].status = status; setData(KEYS.LEADS, leads); }
+    if (index > -1) { leads[index].status = status; _setData(KEYS.LEADS, leads); }
   },
 
   // Gallery
-  getGallery: () => getData<GalleryImage[]>(KEYS.GALLERY, INITIAL_GALLERY),
+  getGallery: () => _getData<GalleryImage[]>(KEYS.GALLERY, INITIAL_GALLERY),
   saveGalleryImage: (image: GalleryImage) => {
-    const gallery = contentService.getGallery();
+    const gallery = _getData<GalleryImage[]>(KEYS.GALLERY, INITIAL_GALLERY);
     const index = gallery.findIndex(g => g.id === image.id);
     if (index > -1) gallery[index] = image;
     else gallery.push(image);
-    setData(KEYS.GALLERY, gallery);
+    _setData(KEYS.GALLERY, gallery);
   },
   deleteGalleryImage: (id: string) => {
-    const gallery = contentService.getGallery().filter(g => g.id !== id);
-    setData(KEYS.GALLERY, gallery);
+    const gallery = _getData<GalleryImage[]>(KEYS.GALLERY, INITIAL_GALLERY).filter(g => g.id !== id);
+    _setData(KEYS.GALLERY, gallery);
   }
 };
