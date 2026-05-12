@@ -328,7 +328,7 @@ export const contentService = {
   // Cases
   getCasesHeader: () => contentService.getData<SectionHeader>(KEYS.CASES_HEADER, { title: "Real Results. Proven Transformations.", subtitle: "Clinical Artistry" }),
   saveCasesHeader: (header: SectionHeader) => contentService.setData(KEYS.CASES_HEADER, header),
-  getCases: () => contentService.getCases(),
+  getCases: () => contentService.getData<CaseStudy[]>(KEYS.CASES, INITIAL_CASES),
   saveCase: (caseStudy: CaseStudy) => {
     const cases = contentService.getCases();
     const index = cases.findIndex(c => c.id === caseStudy.id);
