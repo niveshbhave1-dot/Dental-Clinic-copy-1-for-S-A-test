@@ -45,8 +45,8 @@ const SmileAssessment = () => {
             </div>
             
             <div className="space-y-6">
-              <h2 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-white leading-[1.1] tracking-tight">
-                Your Future <br />
+              <h2 className="text-3xl sm:text-4xl lg:text-6xl font-bold text-white leading-[1.15] tracking-tight max-w-xl">
+                Your Future <br className="hidden sm:block" />
                 <span className="text-slate-500 italic font-serif">Smile, Visualized.</span>
               </h2>
               <p className="text-xl text-slate-400 leading-relaxed max-w-lg">

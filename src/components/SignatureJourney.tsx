@@ -17,8 +17,8 @@ const SignatureJourney = () => {
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-50 text-slate-400 text-[10px] font-bold tracking-[0.2em] uppercase border border-slate-100">
             Your Experience
           </div>
-          <h2 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-slate-900 tracking-tight leading-[1.1]">
-            Simple. Seamless. <br />
+          <h2 className="text-3xl sm:text-4xl lg:text-6xl font-bold text-slate-900 tracking-tight leading-[1.15] max-w-4xl mx-auto">
+            Simple. Seamless. <br className="hidden sm:block" />
             <span className="text-slate-400 italic font-serif">Life-Changing.</span>
           </h2>
         </div>

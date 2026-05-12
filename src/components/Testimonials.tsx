@@ -28,8 +28,8 @@ const Testimonials = () => {
             <span className="text-[10px] font-bold text-slate-900 tracking-widest uppercase ml-2">4.9/5 Google Rating</span>
           </div>
           
-          <h2 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-slate-900 tracking-tight leading-[1.1]">
-            {header.title.split('.')[0]} <br />
+          <h2 className="text-3xl sm:text-4xl lg:text-6xl font-bold text-slate-900 tracking-tight leading-[1.15] max-w-3xl">
+            {header.title.split('.')[0]} <br className="hidden sm:block" />
             <span className="text-slate-400 italic font-serif">{header.title.split('.')[1] || 'Transformation.'}</span>
           </h2>
         </div>
