@@ -7,8 +7,9 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { showSuccess, showError } from '@/utils/toast';
-import { Save, Globe, Phone, Mail, MousePointer2, Menu as MenuIcon, Plus, Trash2 } from 'lucide-react';
+import { Save, Globe, Phone, Mail, MousePointer2, Menu as MenuIcon, Plus, Trash2, Layout } from 'lucide-react';
 
 const SettingsManager = () => {
   const [settings, setSettings] = useState<ClinicSettings | null>(null);
@@ -20,10 +21,6 @@ const SettingsManager = () => {
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
     if (settings) {
-      if (!settings.name || !settings.email) {
-        showError("Clinic name and email are required.");
-        return;
-      }
       contentService.saveSettings(settings);
       showSuccess("Clinic settings updated successfully.");
     }
@@ -74,12 +71,69 @@ const SettingsManager = () => {
             
             <div className="grid sm:grid-cols-2 gap-6">
               <div className="space-y-2">
-                <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Clinic Name (Logo Text)</label>
+                <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Clinic Name</label>
                 <Input value={settings.name} onChange={(e) => setSettings({...settings, name: e.target.value})} />
               </div>
               <div className="space-y-2">
-                <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Tagline (Logo Subtext)</label>
+                <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Tagline</label>
                 <Input value={settings.tagline} onChange={(e) => setSettings({...settings, tagline: e.target.value})} />
+              </div>
+            </div>
+
+            <div className="grid sm:grid-cols-2 gap-6 pt-4">
+              <div className="space-y-2">
+                <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Logo Type</label>
+                <Select value={settings.logoType} onValueChange={(v: any) => setSettings({...settings, logoType: v})}>
+                  <SelectTrigger className="h-12 rounded-xl">
+                    <SelectValue placeholder="Select logo type" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="text">Text Initial</SelectItem>
+                    <SelectItem value="image">Custom Image</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              {settings.logoType === 'image' && (
+                <div className="space-y-2">
+                  <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Logo Image URL</label>
+                  <Input value={settings.logoImage} onChange={(e) => setSettings({...settings, logoImage: e.target.value})} placeholder="https://..." />
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Navbar Styling */}
+          <div className="bg-white p-8 rounded-[32px] border border-slate-200 shadow-sm space-y-8">
+            <div className="flex items-center gap-3 pb-6 border-b border-slate-100">
+              <Layout className="text-slate-400" size={20} />
+              <h3 className="text-xl font-bold">Navbar Styling</h3>
+            </div>
+            
+            <div className="grid sm:grid-cols-2 gap-6">
+              <div className="space-y-2">
+                <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Style</label>
+                <Select value={settings.navbarStyle} onValueChange={(v: any) => setSettings({...settings, navbarStyle: v})}>
+                  <SelectTrigger className="h-12 rounded-xl">
+                    <SelectValue placeholder="Select style" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="glass">Glassmorphism</SelectItem>
+                    <SelectItem value="solid">Solid White</SelectItem>
+                    <SelectItem value="transparent">Transparent (Dark Mode)</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="space-y-2">
+                <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Width</label>
+                <Select value={settings.navbarWidth} onValueChange={(v: any) => setSettings({...settings, navbarWidth: v})}>
+                  <SelectTrigger className="h-12 rounded-xl">
+                    <SelectValue placeholder="Select width" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="contained">Contained (Max Width)</SelectItem>
+                    <SelectItem value="full">Full Width</SelectItem>
+                  </SelectContent>
+                </Select>
               </div>
             </div>
           </div>
@@ -150,9 +204,6 @@ const SettingsManager = () => {
                 />
               </div>
             </div>
-            <p className="text-sm text-slate-500 leading-relaxed">
-              The Sticky CTA appears after scrolling and provides quick access to Phone and WhatsApp. 
-            </p>
           </div>
 
           {/* Contact Info */}
@@ -172,8 +223,8 @@ const SettingsManager = () => {
                 <Input value={settings.email} onChange={(e) => setSettings({...settings, email: e.target.value})} />
               </div>
               <div className="space-y-2">
-                <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">WhatsApp Number (Digits only)</label>
-                <Input value={settings.whatsapp} onChange={(e) => setSettings({...settings, whatsapp: e.target.value})} placeholder="e.g. 919876543210" />
+                <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">WhatsApp Number</label>
+                <Input value={settings.whatsapp} onChange={(e) => setSettings({...settings, whatsapp: e.target.value})} />
               </div>
               <div className="space-y-2">
                 <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Google Reviews URL</label>

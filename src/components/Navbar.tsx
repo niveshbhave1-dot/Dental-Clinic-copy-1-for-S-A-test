@@ -22,18 +22,35 @@ const Navbar = () => {
 
   const logoInitial = settings.name.charAt(0).toUpperCase();
 
+  const navbarStyles = {
+    glass: scrolled ? "bg-white/80 backdrop-blur-xl border-b border-slate-100 py-3" : "bg-transparent",
+    solid: scrolled ? "bg-white border-b border-slate-100 py-3" : "bg-white py-4",
+    transparent: scrolled ? "bg-slate-900/90 backdrop-blur-xl text-white py-3" : "bg-transparent text-white"
+  };
+
+  const containerWidth = settings.navbarWidth === 'contained' ? "max-w-7xl mx-auto" : "w-full";
+
   return (
     <nav className={cn(
       "fixed top-0 left-0 right-0 z-50 transition-all duration-500 px-6 lg:px-20 md:px-10 py-4",
-      scrolled ? "bg-white/80 backdrop-blur-xl border-b border-slate-100 py-3" : "bg-transparent"
+      navbarStyles[settings.navbarStyle || 'glass']
     )}>
-      <div className="max-w-7xl mx-auto flex justify-between items-center">
+      <div className={cn("flex justify-between items-center", containerWidth)}>
         <a href="/" className="flex items-center gap-3 group cursor-pointer shrink-0">
-          <div className="w-10 h-10 bg-slate-900 flex items-center justify-center rounded-full transition-transform duration-500 group-hover:rotate-[360deg]">
-            <span className="text-white font-serif text-xl">{logoInitial}</span>
-          </div>
+          {settings.logoType === 'image' && settings.logoImage ? (
+            <img src={settings.logoImage} alt={settings.name} className="h-10 w-auto object-contain" />
+          ) : (
+            <div className="w-10 h-10 bg-slate-900 flex items-center justify-center rounded-full transition-transform duration-500 group-hover:rotate-[360deg]">
+              <span className="text-white font-serif text-xl">{logoInitial}</span>
+            </div>
+          )}
           <div className="flex flex-col">
-            <span className="text-lg font-bold tracking-[0.2em] text-slate-900 leading-none uppercase">{settings.name}</span>
+            <span className={cn(
+              "text-lg font-bold tracking-[0.2em] leading-none uppercase",
+              settings.navbarStyle === 'transparent' && !scrolled ? "text-white" : "text-slate-900"
+            )}>
+              {settings.name}
+            </span>
             <span className="text-[10px] font-medium text-slate-400 tracking-[0.4em] uppercase">{settings.tagline}</span>
           </div>
         </a>
@@ -43,21 +60,29 @@ const Navbar = () => {
             <a 
               key={item.name} 
               href={item.href} 
-              className="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors tracking-widest uppercase whitespace-nowrap"
+              className={cn(
+                "text-sm font-semibold transition-colors tracking-widest uppercase whitespace-nowrap",
+                settings.navbarStyle === 'transparent' && !scrolled ? "text-white/80 hover:text-white" : "text-slate-600 hover:text-slate-900"
+              )}
             >
               {item.name}
             </a>
           ))}
-          <Button asChild className="bg-slate-900 hover:bg-slate-800 text-white rounded-full px-6 xl:px-8 h-12 text-xs tracking-widest uppercase shadow-2xl shadow-slate-200">
+          <Button asChild className={cn(
+            "rounded-full px-6 xl:px-8 h-12 text-xs tracking-widest uppercase shadow-2xl",
+            settings.navbarStyle === 'transparent' && !scrolled ? "bg-white text-slate-900 hover:bg-slate-100" : "bg-slate-900 hover:bg-slate-800 text-white shadow-slate-200"
+          )}>
             <a href="#contact">{settings.ctaText}</a>
           </Button>
         </div>
 
         <button 
           onClick={() => setIsOpen(!isOpen)} 
-          className="lg:hidden text-slate-900 p-2"
+          className={cn(
+            "lg:hidden p-2",
+            settings.navbarStyle === 'transparent' && !scrolled ? "text-white" : "text-slate-900"
+          )}
           aria-label={isOpen ? "Close menu" : "Open menu"}
-          aria-expanded={isOpen}
         >
           {isOpen ? <X size={24} /> : <Menu size={24} />}
         </button>

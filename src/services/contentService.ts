@@ -24,6 +24,11 @@ export interface ClinicSettings {
   showStickyCTA?: boolean;
   navLinks: NavLink[];
   ctaText: string;
+  // Navbar Customization
+  logoType: 'text' | 'image';
+  logoImage?: string;
+  navbarStyle: 'glass' | 'solid' | 'transparent';
+  navbarWidth: 'full' | 'contained';
 }
 
 export interface HeroContent {
@@ -123,6 +128,27 @@ export interface GalleryImage {
   category: string;
 }
 
+// Storage Keys
+const KEYS = {
+  SETTINGS: 'ds_settings',
+  HERO: 'ds_hero',
+  JOURNEY: 'ds_journey',
+  ASSESSMENT: 'ds_assessment',
+  ABOUT: 'ds_about',
+  SERVICES: 'ds_services',
+  SERVICES_HEADER: 'ds_services_header',
+  TECH: 'ds_tech',
+  TECH_HEADER: 'ds_tech_header',
+  LEADS: 'ds_leads',
+  CASES: 'ds_cases',
+  CASES_HEADER: 'ds_cases_header',
+  GALLERY: 'ds_gallery',
+  TESTIMONIALS: 'ds_testimonials',
+  TESTIMONIALS_HEADER: 'ds_testimonials_header',
+  CONTACT_HEADER: 'ds_contact_header',
+  FOOTER: 'ds_footer'
+};
+
 // Initial Data
 const DEFAULT_SETTINGS: ClinicSettings = {
   name: "STUDIO",
@@ -133,7 +159,7 @@ const DEFAULT_SETTINGS: ClinicSettings = {
   whatsapp: "919876543210",
   googleReviewsUrl: "https://maps.google.com",
   heroTitle: "A Smile That Feels Like You.",
-  heroSubtitle: "Expert cosmetic dentistry designed to enhance your natural beauty. We focus on texture, light, and personality.",
+  heroSubtitle: "Expert cosmetic dentistry designed to enhance your natural beauty.",
   showStickyCTA: true,
   ctaText: "Book Your Visit",
   navLinks: [
@@ -141,7 +167,10 @@ const DEFAULT_SETTINGS: ClinicSettings = {
     { name: 'The Clinic', href: '#the-clinic' },
     { name: 'Results', href: '#results' },
     { name: 'Contact', href: '#contact' }
-  ]
+  ],
+  logoType: 'text',
+  navbarStyle: 'glass',
+  navbarWidth: 'contained'
 };
 
 const DEFAULT_HERO: HeroContent = {
@@ -175,10 +204,7 @@ const DEFAULT_ABOUT: AboutContent = {
 const INITIAL_TESTIMONIALS: Testimonial[] = [
   { id: '1', name: "Ananya Sharma", role: "Fashion Designer", text: "I was terrified of dentists until I found The Dental Studio. The technology they use is mind-blowing.", rating: 5, image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=150&h=150" },
   { id: '2', name: "Vikram Malhotra", role: "CEO, Tech Solutions", text: "The smile makeover changed how I present myself in boardrooms. It's not just dentistry; it's a confidence booster.", rating: 5, image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=150&h=150" },
-  { id: '3', name: "Priya Reddy", role: "Architect", text: "The attention to detail is unparalleled. My veneers look so natural, even my friends couldn't tell!", rating: 5, image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=150&h=150" },
-  { id: '4', name: "Rahul Verma", role: "Software Engineer", text: "Pain-free treatment and a very professional team. Highly recommended for anyone with dental anxiety.", rating: 5, image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=150&h=150" },
-  { id: '5', name: "Sanya Gupta", role: "Influencer", text: "The best dental experience I've ever had. The studio feels more like a spa than a clinic.", rating: 5, image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=150&h=150" },
-  { id: '6', name: "Arjun Kapoor", role: "Entrepreneur", text: "Efficient, high-tech, and results that speak for themselves. My smile has never looked better.", rating: 5, image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150&h=150" }
+  { id: '3', name: "Priya Reddy", role: "Architect", text: "The attention to detail is unparalleled. My veneers look so natural, even my friends couldn't tell!", rating: 5, image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=150&h=150" }
 ];
 
 const DEFAULT_FOOTER: FooterContent = {
@@ -216,180 +242,147 @@ const INITIAL_CASES: CaseStudy[] = [
     title: "Full Mouth Rehabilitation",
     category: "Restorative",
     shortDesc: "A comprehensive approach to restoring both function and natural aesthetics.",
-    longDesc: "This patient presented with multiple missing teeth and severe wear. We utilized digital smile design to plan a full mouth reconstruction using a combination of zirconia crowns and dental implants.",
+    longDesc: "This patient presented with multiple missing teeth and severe wear.",
     before: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&q=80&w=800",
     after: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&q=80&w=800",
     duration: "4 Months",
     complexity: "Complex"
-  },
-  {
-    id: '2',
-    title: "Signature Porcelain Veneers",
-    category: "Cosmetic",
-    shortDesc: "Hand-crafted ceramics designed to match natural tooth texture.",
-    longDesc: "A complete smile makeover using 10 porcelain veneers. The goal was to correct minor crowding and discoloration while maintaining a natural, non-artificial look.",
-    before: "https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&q=80&w=800",
-    after: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=800",
-    duration: "2 Weeks",
-    complexity: "Moderate"
   }
 ];
 
 const INITIAL_GALLERY: GalleryImage[] = [
-  { id: '1', url: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=800", caption: "Modern Consultation Room", category: "Clinic" },
-  { id: '2', url: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&q=80&w=800", caption: "Advanced Sterilization Lab", category: "Clinic" },
-  { id: '3', url: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=800", caption: "Patient Comfort Lounge", category: "Clinic" },
-  { id: '4', url: "https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&q=80&w=800", caption: "Digital Imaging Suite", category: "Clinic" }
+  { id: '1', url: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=800", caption: "Modern Consultation Room", category: "Clinic" }
 ];
 
-// Storage Keys
-const KEYS = {
-  SETTINGS: 'ds_settings',
-  HERO: 'ds_hero',
-  JOURNEY: 'ds_journey',
-  ASSESSMENT: 'ds_assessment',
-  ABOUT: 'ds_about',
-  SERVICES: 'ds_services',
-  SERVICES_HEADER: 'ds_services_header',
-  TECH: 'ds_tech',
-  TECH_HEADER: 'ds_tech_header',
-  LEADS: 'ds_leads',
-  CASES: 'ds_cases',
-  CASES_HEADER: 'ds_cases_header',
-  GALLERY: 'ds_gallery',
-  TESTIMONIALS: 'ds_testimonials',
-  TESTIMONIALS_HEADER: 'ds_testimonials_header',
-  CONTACT_HEADER: 'ds_contact_header',
-  FOOTER: 'ds_footer'
+// Helper functions to avoid recursion
+const getData = <T>(key: string, initial: T): T => {
+  if (typeof window === 'undefined') return initial;
+  const saved = localStorage.getItem(key);
+  return saved ? JSON.parse(saved) : initial;
+};
+
+const setData = <T>(key: string, data: T) => {
+  localStorage.setItem(key, JSON.stringify(data));
 };
 
 export const contentService = {
-  getData: <T>(key: string, initial: T): T => {
-    if (typeof window === 'undefined') return initial;
-    const saved = localStorage.getItem(key);
-    return saved ? JSON.parse(saved) : initial;
-  },
-  setData: <T>(key: string, data: T) => {
-    localStorage.setItem(key, JSON.stringify(data));
-  },
-
   // Settings
-  getSettings: () => contentService.getData<ClinicSettings>(KEYS.SETTINGS, DEFAULT_SETTINGS),
-  saveSettings: (settings: ClinicSettings) => contentService.setData(KEYS.SETTINGS, settings),
+  getSettings: () => getData<ClinicSettings>(KEYS.SETTINGS, DEFAULT_SETTINGS),
+  saveSettings: (settings: ClinicSettings) => setData(KEYS.SETTINGS, settings),
 
   // Hero
-  getHero: () => contentService.getData<HeroContent>(KEYS.HERO, DEFAULT_HERO),
-  saveHero: (hero: HeroContent) => contentService.setData(KEYS.HERO, hero),
+  getHero: () => getData<HeroContent>(KEYS.HERO, DEFAULT_HERO),
+  saveHero: (hero: HeroContent) => setData(KEYS.HERO, hero),
 
   // Journey
-  getJourney: () => contentService.getData<JourneyStep[]>(KEYS.JOURNEY, INITIAL_JOURNEY),
-  saveJourney: (steps: JourneyStep[]) => contentService.setData(KEYS.JOURNEY, steps),
+  getJourney: () => getData<JourneyStep[]>(KEYS.JOURNEY, INITIAL_JOURNEY),
+  saveJourney: (steps: JourneyStep[]) => setData(KEYS.JOURNEY, steps),
 
   // Assessment
-  getAssessment: () => contentService.getData<AssessmentStep[]>(KEYS.ASSESSMENT, INITIAL_ASSESSMENT),
-  saveAssessment: (steps: AssessmentStep[]) => contentService.setData(KEYS.ASSESSMENT, steps),
+  getAssessment: () => getData<AssessmentStep[]>(KEYS.ASSESSMENT, INITIAL_ASSESSMENT),
+  saveAssessment: (steps: AssessmentStep[]) => setData(KEYS.ASSESSMENT, steps),
 
   // About
-  getAbout: () => contentService.getData<AboutContent>(KEYS.ABOUT, DEFAULT_ABOUT),
-  saveAbout: (about: AboutContent) => contentService.setData(KEYS.ABOUT, about),
+  getAbout: () => getData<AboutContent>(KEYS.ABOUT, DEFAULT_ABOUT),
+  saveAbout: (about: AboutContent) => setData(KEYS.ABOUT, about),
 
   // Services
-  getServicesHeader: () => contentService.getData<SectionHeader>(KEYS.SERVICES_HEADER, { title: "Modern Care, Human Touch.", subtitle: "Our Expertise" }),
-  saveServicesHeader: (header: SectionHeader) => contentService.setData(KEYS.SERVICES_HEADER, header),
-  getServices: () => contentService.getData<Service[]>(KEYS.SERVICES, INITIAL_SERVICES),
+  getServicesHeader: () => getData<SectionHeader>(KEYS.SERVICES_HEADER, { title: "Modern Care, Human Touch.", subtitle: "Our Expertise" }),
+  saveServicesHeader: (header: SectionHeader) => setData(KEYS.SERVICES_HEADER, header),
+  getServices: () => getData<Service[]>(KEYS.SERVICES, INITIAL_SERVICES),
   saveService: (service: Service) => {
     const services = contentService.getServices();
     const index = services.findIndex(s => s.id === service.id);
     if (index > -1) services[index] = service;
     else services.push(service);
-    contentService.setData(KEYS.SERVICES, services);
+    setData(KEYS.SERVICES, services);
   },
   deleteService: (id: string) => {
     const services = contentService.getServices().filter(s => s.id !== id);
-    contentService.setData(KEYS.SERVICES, services);
+    setData(KEYS.SERVICES, services);
   },
 
   // Tech
-  getTechHeader: () => contentService.getData<SectionHeader>(KEYS.TECH_HEADER, { title: "Modern Standards. Proven Results.", subtitle: "The Clinical Edge" }),
-  saveTechHeader: (header: SectionHeader) => contentService.setData(KEYS.TECH_HEADER, header),
-  getTech: () => contentService.getData<TechItem[]>(KEYS.TECH, INITIAL_TECH),
+  getTechHeader: () => getData<SectionHeader>(KEYS.TECH_HEADER, { title: "Modern Standards. Proven Results.", subtitle: "The Clinical Edge" }),
+  saveTechHeader: (header: SectionHeader) => setData(KEYS.TECH_HEADER, header),
+  getTech: () => getData<TechItem[]>(KEYS.TECH, INITIAL_TECH),
   saveTech: (item: TechItem) => {
     const tech = contentService.getTech();
     const index = tech.findIndex(t => t.id === item.id);
     if (index > -1) tech[index] = item;
     else tech.push(item);
-    contentService.setData(KEYS.TECH, tech);
+    setData(KEYS.TECH, tech);
   },
   deleteTech: (id: string) => {
     const tech = contentService.getTech().filter(t => t.id !== id);
-    contentService.setData(KEYS.TECH, tech);
+    setData(KEYS.TECH, tech);
   },
 
   // Cases
-  getCasesHeader: () => contentService.getData<SectionHeader>(KEYS.CASES_HEADER, { title: "Real Results. Proven Transformations.", subtitle: "Clinical Artistry" }),
-  saveCasesHeader: (header: SectionHeader) => contentService.setData(KEYS.CASES_HEADER, header),
-  getCases: () => contentService.getData<CaseStudy[]>(KEYS.CASES, INITIAL_CASES),
+  getCasesHeader: () => getData<SectionHeader>(KEYS.CASES_HEADER, { title: "Real Results. Proven Transformations.", subtitle: "Clinical Artistry" }),
+  saveCasesHeader: (header: SectionHeader) => setData(KEYS.CASES_HEADER, header),
+  getCases: () => getData<CaseStudy[]>(KEYS.CASES, INITIAL_CASES),
   saveCase: (caseStudy: CaseStudy) => {
     const cases = contentService.getCases();
     const index = cases.findIndex(c => c.id === caseStudy.id);
     if (index > -1) cases[index] = caseStudy;
     else cases.push(caseStudy);
-    contentService.setData(KEYS.CASES, cases);
+    setData(KEYS.CASES, cases);
   },
   deleteCase: (id: string) => {
     const cases = contentService.getCases().filter(c => c.id !== id);
-    contentService.setData(KEYS.CASES, cases);
+    setData(KEYS.CASES, cases);
   },
 
   // Testimonials
-  getTestimonialsHeader: () => contentService.getData<SectionHeader>(KEYS.TESTIMONIALS_HEADER, { title: "Voices of Transformation.", subtitle: "Patient Stories" }),
-  saveTestimonialsHeader: (header: SectionHeader) => contentService.setData(KEYS.TESTIMONIALS_HEADER, header),
-  getTestimonials: () => contentService.getData<Testimonial[]>(KEYS.TESTIMONIALS, INITIAL_TESTIMONIALS),
+  getTestimonialsHeader: () => getData<SectionHeader>(KEYS.TESTIMONIALS_HEADER, { title: "Voices of Transformation.", subtitle: "Patient Stories" }),
+  saveTestimonialsHeader: (header: SectionHeader) => setData(KEYS.TESTIMONIALS_HEADER, header),
+  getTestimonials: () => getData<Testimonial[]>(KEYS.TESTIMONIALS, INITIAL_TESTIMONIALS),
   saveTestimonial: (testimonial: Testimonial) => {
     const items = contentService.getTestimonials();
     const index = items.findIndex(t => t.id === testimonial.id);
     if (index > -1) items[index] = testimonial;
     else items.push(testimonial);
-    contentService.setData(KEYS.TESTIMONIALS, items);
+    setData(KEYS.TESTIMONIALS, items);
   },
   deleteTestimonial: (id: string) => {
     const items = contentService.getTestimonials().filter(t => t.id !== id);
-    contentService.setData(KEYS.TESTIMONIALS, items);
+    setData(KEYS.TESTIMONIALS, items);
   },
 
   // Contact
-  getContactHeader: () => contentService.getData<SectionHeader>(KEYS.CONTACT_HEADER, { title: "Let's start your transformation.", subtitle: "Get in Touch" }),
-  saveContactHeader: (header: SectionHeader) => contentService.setData(KEYS.CONTACT_HEADER, header),
+  getContactHeader: () => getData<SectionHeader>(KEYS.CONTACT_HEADER, { title: "Let's start your transformation.", subtitle: "Get in Touch" }),
+  saveContactHeader: (header: SectionHeader) => setData(KEYS.CONTACT_HEADER, header),
 
   // Footer
-  getFooter: () => contentService.getData<FooterContent>(KEYS.FOOTER, DEFAULT_FOOTER),
-  saveFooter: (footer: FooterContent) => contentService.setData(KEYS.FOOTER, footer),
+  getFooter: () => getData<FooterContent>(KEYS.FOOTER, DEFAULT_FOOTER),
+  saveFooter: (footer: FooterContent) => setData(KEYS.FOOTER, footer),
 
   // Leads
-  getLeads: () => contentService.getData<Lead[]>(KEYS.LEADS, []),
+  getLeads: () => getData<Lead[]>(KEYS.LEADS, []),
   addLead: (lead: Omit<Lead, 'id' | 'status' | 'createdAt'>) => {
     const leads = contentService.getLeads();
     const newLead: Lead = { ...lead, id: Math.random().toString(36).substr(2, 9), status: 'new', createdAt: new Date().toISOString() };
     leads.unshift(newLead);
-    contentService.setData(KEYS.LEADS, leads);
+    setData(KEYS.LEADS, leads);
   },
   updateLeadStatus: (id: string, status: Lead['status']) => {
     const leads = contentService.getLeads();
     const index = leads.findIndex(l => l.id === id);
-    if (index > -1) { leads[index].status = status; contentService.setData(KEYS.LEADS, leads); }
+    if (index > -1) { leads[index].status = status; setData(KEYS.LEADS, leads); }
   },
 
   // Gallery
-  getGallery: () => contentService.getData<GalleryImage[]>(KEYS.GALLERY, INITIAL_GALLERY),
+  getGallery: () => getData<GalleryImage[]>(KEYS.GALLERY, INITIAL_GALLERY),
   saveGalleryImage: (image: GalleryImage) => {
     const gallery = contentService.getGallery();
     const index = gallery.findIndex(g => g.id === image.id);
     if (index > -1) gallery[index] = image;
     else gallery.push(image);
-    contentService.setData(KEYS.GALLERY, gallery);
+    setData(KEYS.GALLERY, gallery);
   },
   deleteGalleryImage: (id: string) => {
     const gallery = contentService.getGallery().filter(g => g.id !== id);
-    contentService.setData(KEYS.GALLERY, gallery);
+    setData(KEYS.GALLERY, gallery);
   }
 };
