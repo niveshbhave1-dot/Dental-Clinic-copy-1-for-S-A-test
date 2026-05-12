@@ -1,100 +1,148 @@
 "use client";
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { Phone, Mail, MapPin, Clock } from 'lucide-react';
+import { Phone, Mail, MapPin, Clock, ArrowRight, Sparkles } from 'lucide-react';
+import { showSuccess } from '@/utils/toast';
+import { contentService, SectionHeader, ClinicSettings } from '@/services/contentService';
 
 const Contact = () => {
-  const header = {
-    badge: "Get In Touch",
-    title: "Start Your.Transformation."
+  const [header, setHeader] = useState<SectionHeader>({ title: '', subtitle: '' });
+  const [settings, setSettings] = useState<ClinicSettings | null>(null);
+  const [formData, setFormData] = useState({
+    name: '',
+    phone: '',
+    service: 'General Checkup',
+    message: ''
+  });
+
+  useEffect(() => {
+    setHeader(contentService.getContactHeader());
+    setSettings(contentService.getSettings());
+  }, []);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    contentService.addLead(formData);
+    showSuccess("Appointment request sent! We will call you to confirm.");
+    setFormData({ name: '', phone: '', service: 'General Checkup', message: '' });
   };
 
+  if (!settings) return null;
+
   return (
-    <section id="contact" className="py-24 lg:py-32 bg-slate-50">
-      <div className="max-w-7xl mx-auto px-6 lg:px-20">
-        <div className="grid lg:grid-cols-2 gap-16 lg:gap-24">
-          <div className="space-y-12">
+    <section id="contact" className="py-24 md:py-32 bg-white overflow-hidden">
+      <div className="max-w-7xl mx-auto px-6 md:px-20">
+        <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-start">
+          
+          <div className="space-y-10 lg:space-y-12 lg:sticky lg:top-32">
             <div className="space-y-6">
-              <div className="flex items-center gap-3">
-                <div className="w-12 h-[1px] bg-slate-300"></div>
-                <span className="text-xs font-bold tracking-[0.3em] text-slate-400 uppercase">{header.badge}</span>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-50 text-slate-400 text-[10px] font-bold tracking-[0.2em] uppercase border border-slate-100">
+                {header.subtitle}
               </div>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight leading-[1.2] max-w-md">
-                {header.title.split('.')[0]} <span className="text-slate-400 italic font-serif">{header.title.split('.')[1] || 'transformation.'}</span>
+              <h2 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-slate-900 tracking-tight leading-[1.1]">
+                {header.title.split('.')[0]} <br />
+                <span className="text-slate-400 italic font-serif">{header.title.split('.')[1] || 'transformation.'}</span>
               </h2>
-              <p className="text-lg text-slate-600 leading-relaxed max-w-md">
-                Ready to achieve the smile you've always dreamed of? Contact us today to schedule your luxury consultation.
-              </p>
             </div>
 
-            <div className="grid sm:grid-cols-2 gap-8">
-              <div className="space-y-4">
-                <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center shadow-sm">
-                  <Phone className="w-5 h-5 text-slate-900" />
+            <div className="grid sm:grid-cols-2 lg:grid-cols-1 gap-8 pt-4">
+              {[
+                { icon: <Phone size={20} />, label: "Direct Line", value: settings.phone },
+                { icon: <Mail size={20} />, label: "Email Support", value: settings.email },
+                { icon: <MapPin size={20} />, label: "Our Studio", value: settings.address },
+                { icon: <Clock size={20} />, label: "Working Hours", value: "Mon - Sat: 10 AM - 8 PM" }
+              ].map((item, i) => (
+                <div key={i} className="flex items-start gap-5 group">
+                  <div className="w-12 h-12 rounded-2xl bg-slate-50 flex items-center justify-center text-slate-400 group-hover:bg-slate-900 group-hover:text-white transition-all duration-300 shrink-0">
+                    {item.icon}
+                  </div>
+                  <div className="space-y-1">
+                    <p className="text-[10px] font-bold tracking-widest uppercase text-slate-400">{item.label}</p>
+                    <p className="text-slate-900 font-medium text-base">{item.value}</p>
+                  </div>
                 </div>
-                <div>
-                  <div className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Call Us</div>
-                  <div className="text-slate-900 font-semibold">+91 98765 43210</div>
-                </div>
-              </div>
-              <div className="space-y-4">
-                <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center shadow-sm">
-                  <Mail className="w-5 h-5 text-slate-900" />
-                </div>
-                <div>
-                  <div className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Email Us</div>
-                  <div className="text-slate-900 font-semibold">hello@thedentalstudio.com</div>
-                </div>
-              </div>
-              <div className="space-y-4">
-                <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center shadow-sm">
-                  <MapPin className="w-5 h-5 text-slate-900" />
-                </div>
-                <div>
-                  <div className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Visit Us</div>
-                  <div className="text-slate-900 font-semibold">Jubilee Hills, Hyderabad</div>
-                </div>
-              </div>
-              <div className="space-y-4">
-                <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center shadow-sm">
-                  <Clock className="w-5 h-5 text-slate-900" />
-                </div>
-                <div>
-                  <div className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Hours</div>
-                  <div className="text-slate-900 font-semibold">Mon - Sat: 10am - 8pm</div>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
 
-          <div className="bg-white p-8 lg:p-12 rounded-[2.5rem] shadow-2xl shadow-slate-200/50">
-            <form className="space-y-6">
-              <div className="grid sm:grid-cols-2 gap-6">
-                <div className="space-y-2">
-                  <label className="text-xs font-bold text-slate-400 uppercase tracking-widest">Full Name</label>
-                  <Input placeholder="John Doe" className="h-14 rounded-2xl bg-slate-50 border-none focus-visible:ring-2 focus-visible:ring-slate-900" />
+          <div className="relative mt-8 lg:mt-0">
+            <div className="bg-white rounded-[40px] p-8 sm:p-10 lg:p-14 border border-slate-100 shadow-[0_32px_64px_-12px_rgba(0,0,0,0.08)] relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-slate-50 rounded-full -translate-y-1/2 translate-x-1/2 -z-10" />
+              
+              <div className="mb-12 space-y-3">
+                <div className="flex items-center gap-2 text-emerald-500">
+                  <Sparkles size={16} />
+                  <span className="text-[10px] font-bold tracking-widest uppercase">Priority Booking</span>
                 </div>
-                <div className="space-y-2">
-                  <label className="text-xs font-bold text-slate-400 uppercase tracking-widest">Phone Number</label>
-                  <Input placeholder="+91 00000 00000" className="h-14 rounded-2xl bg-slate-50 border-none focus-visible:ring-2 focus-visible:ring-slate-900" />
+                <h3 className="text-3xl font-bold text-slate-900">Request an Appointment</h3>
+                <p className="text-slate-500 text-sm leading-relaxed">We'll get back to you within 2 hours during business hours to finalize your visit.</p>
+              </div>
+
+              <form onSubmit={handleSubmit} className="space-y-8">
+                <div className="grid sm:grid-cols-2 gap-8">
+                  <div className="space-y-3">
+                    <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase ml-1">Full Name</label>
+                    <Input 
+                      placeholder="John Doe" 
+                      value={formData.name}
+                      onChange={(e) => setFormData({...formData, name: e.target.value})}
+                      className="bg-slate-50 border-transparent h-14 rounded-2xl focus:bg-white focus:border-slate-200 focus:ring-0 text-base px-6 transition-all" 
+                      required 
+                    />
+                  </div>
+                  <div className="space-y-3">
+                    <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase ml-1">Phone Number</label>
+                    <Input 
+                      placeholder="+91 ..." 
+                      value={formData.phone}
+                      onChange={(e) => setFormData({...formData, phone: e.target.value})}
+                      className="bg-slate-50 border-transparent h-14 rounded-2xl focus:bg-white focus:border-slate-200 focus:ring-0 text-base px-6 transition-all" 
+                      required 
+                    />
+                  </div>
                 </div>
-              </div>
-              <div className="space-y-2">
-                <label className="text-xs font-bold text-slate-400 uppercase tracking-widest">Email Address</label>
-                <Input placeholder="john@example.com" className="h-14 rounded-2xl bg-slate-50 border-none focus-visible:ring-2 focus-visible:ring-slate-900" />
-              </div>
-              <div className="space-y-2">
-                <label className="text-xs font-bold text-slate-400 uppercase tracking-widest">How can we help?</label>
-                <Textarea placeholder="Tell us about your smile goals..." className="min-h-[150px] rounded-2xl bg-slate-50 border-none focus-visible:ring-2 focus-visible:ring-slate-900 resize-none" />
-              </div>
-              <Button className="w-full h-16 bg-slate-900 hover:bg-slate-800 text-white rounded-2xl text-sm font-bold tracking-[0.2em] uppercase transition-all duration-300">
-                Send Message
-              </Button>
-            </form>
+                
+                <div className="space-y-3">
+                  <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase ml-1">Preferred Service</label>
+                  <div className="relative">
+                    <select 
+                      value={formData.service}
+                      onChange={(e) => setFormData({...formData, service: e.target.value})}
+                      className="w-full h-14 rounded-2xl border-transparent bg-slate-50 px-6 text-base text-slate-600 focus:bg-white focus:border-slate-200 focus:ring-0 outline-none appearance-none cursor-pointer transition-all"
+                    >
+                      <option>General Checkup</option>
+                      <option>Smile Makeover</option>
+                      <option>Dental Implants</option>
+                      <option>Invisalign</option>
+                      <option>Other</option>
+                    </select>
+                    <div className="absolute right-6 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400">
+                      <ArrowRight size={16} className="rotate-90" />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-3">
+                  <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase ml-1">Message (Optional)</label>
+                  <Textarea 
+                    placeholder="Tell us about your dental concerns..." 
+                    value={formData.message}
+                    onChange={(e) => setFormData({...formData, message: e.target.value})}
+                    className="bg-slate-50 border-transparent min-h-[140px] rounded-2xl focus:bg-white focus:border-slate-200 focus:ring-0 text-base p-6 transition-all resize-none" 
+                  />
+                </div>
+
+                <Button type="submit" className="w-full bg-slate-900 hover:bg-slate-800 text-white rounded-2xl h-16 text-sm font-bold tracking-widest uppercase transition-all hover:scale-[1.02] active:scale-95 group shadow-xl shadow-slate-200">
+                  Confirm Request
+                  <ArrowRight className="ml-3 group-hover:translate-x-2 transition-transform" size={18} />
+                </Button>
+              </form>
+            </div>
           </div>
+
         </div>
       </div>
     </section>

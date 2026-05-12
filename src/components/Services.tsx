@@ -1,94 +1,65 @@
 "use client";
 
-import React from 'react';
-import { Sparkles, Shield, Zap, Heart, ArrowRight } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { ArrowUpRight, Smile, Shield, Sparkles, Zap, HeartPulse, Microscope } from 'lucide-react';
+import { contentService, Service, SectionHeader } from '@/services/contentService';
+import { Link } from 'react-router-dom';
+import { Button } from '@/components/ui/button';
+
+const iconMap: Record<string, any> = { Smile, Shield, Sparkles, Zap, HeartPulse, Microscope };
 
 const Services = () => {
-  const header = {
-    badge: "Our Services",
-    title: "High Tech.Human Touch."
-  };
+  const [services, setServices] = useState<Service[]>([]);
+  const [header, setHeader] = useState<SectionHeader>({ title: '', subtitle: '' });
 
-  const services = [
-    {
-      icon: Sparkles,
-      title: "Cosmetic Dentistry",
-      description: "Transform your smile with porcelain veneers, bonding, and professional whitening.",
-      features: ["Porcelain Veneers", "Composite Bonding", "Teeth Whitening"]
-    },
-    {
-      icon: Shield,
-      title: "Restorative Care",
-      description: "Restore function and aesthetics with durable, natural-looking solutions.",
-      features: ["Dental Implants", "Crowns & Bridges", "Inlays & Onlays"]
-    },
-    {
-      icon: Zap,
-      title: "Orthodontics",
-      description: "Achieve perfect alignment discreetly with modern clear aligner technology.",
-      features: ["Invisalign®", "Clear Aligners", "Retainers"]
-    },
-    {
-      icon: Heart,
-      title: "General Wellness",
-      description: "Maintain optimal oral health with comprehensive exams and luxury hygiene.",
-      features: ["Luxury Cleaning", "Oral Cancer Screening", "Gum Health"]
-    }
-  ];
+  useEffect(() => {
+    setServices(contentService.getServices());
+    setHeader(contentService.getServicesHeader());
+  }, []);
 
   return (
-    <section id="services" className="py-24 lg:py-32 bg-white">
-      <div className="max-w-7xl mx-auto px-6 lg:px-20">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16 lg:mb-24">
-          <div className="space-y-6">
-            <div className="flex items-center gap-3">
-              <div className="w-12 h-[1px] bg-slate-300"></div>
-              <span className="text-xs font-bold tracking-[0.3em] text-slate-400 uppercase">{header.badge}</span>
+    <section id="services" className="py-24 md:py-32 bg-white">
+      <div className="max-w-7xl mx-auto px-6 md:px-20">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-16 gap-8">
+          <div className="max-w-2xl space-y-6">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-500 text-[10px] font-bold tracking-[0.2em] uppercase">
+              {header.subtitle}
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight leading-[1.2] max-w-md">
-              {header.title.split('.')[0]} <span className="text-slate-400 italic font-serif">{header.title.split('.')[1] || 'Human Touch.'}</span>
+            <h2 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-slate-900 tracking-tight leading-[1.1]">
+              {header.title.split('.')[0]} <br />
+              <span className="text-slate-400 italic font-serif">{header.title.split('.')[1] || 'Human Touch.'}</span>
             </h2>
           </div>
-          <p className="text-lg text-slate-600 max-w-md leading-relaxed">
-            We offer a comprehensive range of luxury dental services tailored to your unique needs and aesthetic goals.
-          </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
-          {services.map((service, index) => (
-            <div 
-              key={index} 
-              className="group p-8 lg:p-12 rounded-[3rem] bg-slate-50 hover:bg-slate-900 transition-all duration-500 cursor-pointer"
-            >
-              <div className="flex justify-between items-start mb-12">
-                <div className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center shadow-sm group-hover:bg-slate-800 transition-colors">
-                  <service.icon className="w-8 h-8 text-slate-900 group-hover:text-white transition-colors" />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:auto-rows-[320px]">
+          {services.map((service) => {
+            const Icon = iconMap[service.icon] || Smile;
+            return (
+              <div key={service.id} className={`group relative rounded-[40px] overflow-hidden bg-slate-50 transition-all duration-700 hover:shadow-2xl ${service.size === 'lg' ? 'lg:row-span-2' : ''}`}>
+                <div className="absolute inset-0 z-0">
+                  <img src={service.image} alt={service.title} className="w-full h-full object-cover opacity-40 group-hover:opacity-60 transition-all duration-1000 group-hover:scale-110" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-white via-white/80 to-transparent" />
                 </div>
-                <div className="w-12 h-12 rounded-full border border-slate-200 flex items-center justify-center group-hover:border-slate-700 transition-colors">
-                  <ArrowRight className="w-5 h-5 text-slate-400 group-hover:text-white transition-colors" />
-                </div>
-              </div>
-              
-              <div className="space-y-6">
-                <h3 className="text-2xl lg:text-3xl font-bold text-slate-900 group-hover:text-white transition-colors">
-                  {service.title}
-                </h3>
-                <p className="text-slate-600 group-hover:text-slate-400 leading-relaxed transition-colors">
-                  {service.description}
-                </p>
-                <div className="flex flex-wrap gap-3 pt-4">
-                  {service.features.map((feature) => (
-                    <span 
-                      key={feature} 
-                      className="text-[10px] font-bold tracking-widest uppercase px-4 py-2 rounded-full bg-white text-slate-400 group-hover:bg-slate-800 group-hover:text-slate-500 transition-colors"
-                    >
-                      {feature}
-                    </span>
-                  ))}
+                <div className="relative z-10 h-full p-10 flex flex-col justify-between">
+                  <div className={`w-12 h-12 rounded-2xl ${service.color} text-white flex items-center justify-center shadow-lg shadow-current/20`}><Icon className="h-6 w-6" /></div>
+                  <div className="space-y-3">
+                    <h3 className="text-2xl font-bold text-slate-900">{service.title}</h3>
+                    <p className="text-slate-600 leading-relaxed text-sm">{service.desc}</p>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
+        </div>
+
+        <div className="mt-20 flex justify-center">
+          <Button asChild variant="outline" className="rounded-full px-10 h-16 border-slate-200 text-slate-900 font-bold tracking-widest uppercase hover:bg-slate-900 hover:text-white transition-all group shadow-sm hover:shadow-xl hover:-translate-y-1">
+            <Link to="/gallery?tab=services" className="flex items-center gap-3">
+              View All Treatments
+              <ArrowUpRight className="h-5 w-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+            </Link>
+          </Button>
         </div>
       </div>
     </section>
