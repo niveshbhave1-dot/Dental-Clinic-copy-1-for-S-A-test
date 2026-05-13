@@ -36,7 +36,7 @@ const Contact = () => {
       return (
         <>
           {parts[0]} <br />
-          <span className="text-slate-400 italic font-serif">{parts[1]}</span>
+          <span className="text-slate-400 italic font-serif text-[0.85em] block mt-1">{parts[1].trim()}</span>
         </>
       );
     }
@@ -45,7 +45,7 @@ const Contact = () => {
       return (
         <>
           {title.substring(0, lastSpaceIndex)} <br />
-          <span className="text-slate-400 italic font-serif">{title.substring(lastSpaceIndex + 1)}</span>
+          <span className="text-slate-400 italic font-serif text-[0.85em] block mt-1">{title.substring(lastSpaceIndex + 1)}</span>
         </>
       );
     }
