@@ -15,28 +15,6 @@ const Testimonials = () => {
     setSettings(contentService.getSettings());
   }, []);
 
-  const renderTitle = (title: string) => {
-    const parts = title.split('.');
-    if (parts.length > 1 && parts[1].trim()) {
-      return (
-        <>
-          {parts[0]} <br />
-          <span className="text-slate-400 italic font-serif">{parts[1]}</span>
-        </>
-      );
-    }
-    const lastSpaceIndex = title.lastIndexOf(' ');
-    if (lastSpaceIndex !== -1) {
-      return (
-        <>
-          {title.substring(0, lastSpaceIndex)} <br />
-          <span className="text-slate-400 italic font-serif">{title.substring(lastSpaceIndex + 1)}</span>
-        </>
-      );
-    }
-    return title;
-  };
-
   return (
     <section className="py-24 md:py-32 bg-[#FAF9F6] relative overflow-hidden">
       <div className="w-full mx-auto px-6 md:px-20 relative z-10">
@@ -51,7 +29,8 @@ const Testimonials = () => {
           </div>
           
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight leading-[1.1]">
-            {renderTitle(header.title)}
+            Patient Stories. <br />
+            <span className="text-slate-400 italic font-serif">Real Voices.</span>
           </h2>
         </div>
 

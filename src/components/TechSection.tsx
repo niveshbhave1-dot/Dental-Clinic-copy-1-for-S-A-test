@@ -29,8 +29,8 @@ const TechSection = () => {
                 {header.subtitle}
               </div>
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 leading-[1.1] tracking-tight">
-                {header.title.split('.')[0]} <br />
-                <span className="text-slate-400 italic font-serif">{header.title.split('.')[1] || 'Proven Results.'}</span>
+                Advanced Tech. <br />
+                <span className="text-slate-400 italic font-serif">Better Care.</span>
               </h2>
             </div>
             

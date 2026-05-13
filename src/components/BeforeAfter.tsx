@@ -73,8 +73,8 @@ const BeforeAfter = () => {
               {header.subtitle}
             </div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight leading-[1.1]">
-              {header.title.split('.')[0]} <br />
-              <span className="text-slate-400 italic font-serif">{header.title.split('.')[1] || 'Transformations.'}</span>
+              Smile Gallery. <br />
+              <span className="text-slate-400 italic font-serif">Visible Change.</span>
             </h2>
           </div>
         </div>
