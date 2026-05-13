@@ -23,7 +23,7 @@ const Hero = () => {
     <section className="relative min-h-[85vh] flex items-center pt-32 pb-24 md:pt-40 md:pb-32 overflow-hidden bg-white">
       <div className="absolute top-0 right-0 w-1/3 h-full bg-slate-50 -z-10 hidden lg:block" />
       
-      <div className="max-w-7xl mx-auto px-6 md:px-20 w-full">
+      <div className="max-w-[1440px] mx-auto px-6 md:px-20 w-full">
         <div className="grid lg:grid-cols-2 gap-16 lg:gap-20 items-center">
           
           <div className="space-y-8 lg:space-y-10 animate-in fade-in slide-in-from-left-8 duration-1000">
@@ -36,7 +36,7 @@ const Hero = () => {
                 Now Accepting New Patients
               </div>
               
-              <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-slate-900 leading-[1.1] tracking-tight max-w-2xl">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-900 leading-[1.1] tracking-tight max-w-2xl">
                 {mainTitle} <br />
                 <span className="text-slate-400 italic font-serif">{accentTitle}</span>
               </h1>

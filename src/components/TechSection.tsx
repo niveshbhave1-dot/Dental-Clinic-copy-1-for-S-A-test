@@ -21,14 +21,14 @@ const TechSection = () => {
   return (
     <section className="py-24 md:py-32 bg-white relative overflow-hidden">
       <div className="absolute top-0 right-0 w-1/2 h-full bg-slate-50/50 -z-10 rounded-l-[100px]" />
-      <div className="max-w-7xl mx-auto px-6 md:px-20">
+      <div className="max-w-[1440px] mx-auto px-6 md:px-20">
         <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
           <div className="space-y-12">
             <div className="space-y-6">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-500 text-[10px] font-bold tracking-[0.2em] uppercase">
                 {header.subtitle}
               </div>
-              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-900 leading-[1.1] tracking-tight">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 leading-[1.1] tracking-tight">
                 {header.title.split('.')[0]} <br />
                 <span className="text-slate-400 italic font-serif">{header.title.split('.')[1] || 'Proven Results.'}</span>
               </h2>

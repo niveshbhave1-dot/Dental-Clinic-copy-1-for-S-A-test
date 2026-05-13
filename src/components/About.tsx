@@ -6,7 +6,7 @@ import { CheckCircle2, Heart, Shield, Star } from 'lucide-react';
 const About = () => {
   return (
     <section id="the-clinic" className="py-24 md:py-32 bg-slate-50">
-      <div className="max-w-7xl mx-auto px-6 md:px-20">
+      <div className="max-w-[1440px] mx-auto px-6 md:px-20">
         <div className="grid lg:grid-cols-2 gap-20 items-center">
           <div className="relative">
             <div className="grid grid-cols-2 gap-4">
@@ -41,7 +41,7 @@ const About = () => {
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white text-slate-400 text-[10px] font-bold tracking-[0.2em] uppercase border border-slate-100">
                 The Clinic
               </div>
-              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-900 tracking-tight leading-[1.1] max-w-xl">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight leading-[1.1] max-w-xl">
                 A Different Kind <br />
                 <span className="text-slate-400 italic font-serif">of Experience.</span>
               </h2>

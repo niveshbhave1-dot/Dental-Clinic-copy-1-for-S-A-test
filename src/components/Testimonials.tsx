@@ -17,7 +17,7 @@ const Testimonials = () => {
 
   return (
     <section className="py-24 md:py-32 bg-[#FAF9F6] relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 md:px-20 relative z-10">
+      <div className="max-w-[1440px] mx-auto px-6 md:px-20 relative z-10">
         <div className="flex flex-col items-center text-center mb-16 space-y-6">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white shadow-sm border border-slate-100">
             <div className="flex gap-0.5">
@@ -28,7 +28,7 @@ const Testimonials = () => {
             <span className="text-[10px] font-bold text-slate-900 tracking-widest uppercase ml-2">4.9/5 Google Rating</span>
           </div>
           
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-900 tracking-tight leading-[1.1]">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight leading-[1.1]">
             {header.title.split('.')[0]} <br />
             <span className="text-slate-400 italic font-serif">{header.title.split('.')[1] || 'Transformation.'}</span>
           </h2>

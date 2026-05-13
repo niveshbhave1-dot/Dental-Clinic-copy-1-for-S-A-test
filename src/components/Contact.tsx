@@ -34,7 +34,7 @@ const Contact = () => {
 
   return (
     <section id="contact" className="py-24 md:py-32 bg-white overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 md:px-20">
+      <div className="max-w-[1440px] mx-auto px-6 md:px-20">
         <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-start">
           
           <div className="space-y-10 lg:space-y-12 lg:sticky lg:top-32">
@@ -42,7 +42,7 @@ const Contact = () => {
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-50 text-slate-400 text-[10px] font-bold tracking-[0.2em] uppercase border border-slate-100">
                 {header.subtitle}
               </div>
-              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-900 tracking-tight leading-[1.1]">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight leading-[1.1]">
                 {header.title.split('.')[0]} <br />
                 <span className="text-slate-400 italic font-serif">{header.title.split('.')[1] || 'transformation.'}</span>
               </h2>
