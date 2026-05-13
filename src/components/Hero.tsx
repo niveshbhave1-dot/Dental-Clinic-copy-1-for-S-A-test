@@ -15,15 +15,33 @@ const Hero = () => {
 
   if (!hero) return null;
 
-  const titleParts = hero.title.split('.');
-  const mainTitle = titleParts[0];
-  const accentTitle = titleParts[1] || "";
+  const renderTitle = (title: string) => {
+    const parts = title.split('.');
+    if (parts.length > 1 && parts[1].trim()) {
+      return (
+        <>
+          {parts[0]} <br />
+          <span className="text-slate-400 italic font-serif">{parts[1]}</span>
+        </>
+      );
+    }
+    const lastSpaceIndex = title.lastIndexOf(' ');
+    if (lastSpaceIndex !== -1) {
+      return (
+        <>
+          {title.substring(0, lastSpaceIndex)} <br />
+          <span className="text-slate-400 italic font-serif">{title.substring(lastSpaceIndex + 1)}</span>
+        </>
+      );
+    }
+    return title;
+  };
 
   return (
     <section className="relative min-h-[85vh] flex items-center pt-32 pb-24 md:pt-40 md:pb-32 overflow-hidden bg-white">
       <div className="absolute top-0 right-0 w-1/3 h-full bg-slate-50 -z-10 hidden lg:block" />
       
-      <div className="max-w-[1440px] mx-auto px-6 md:px-20 w-full">
+      <div className="w-full mx-auto px-6 md:px-20">
         <div className="grid lg:grid-cols-2 gap-16 lg:gap-20 items-center">
           
           <div className="space-y-8 lg:space-y-10 animate-in fade-in slide-in-from-left-8 duration-1000">
@@ -37,8 +55,7 @@ const Hero = () => {
               </div>
               
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-900 leading-[1.1] tracking-tight max-w-2xl">
-                {mainTitle} <br />
-                <span className="text-slate-400 italic font-serif">{accentTitle}</span>
+                {renderTitle(hero.title)}
               </h1>
               
               <p className="text-lg lg:text-xl text-slate-600 max-w-lg leading-relaxed">

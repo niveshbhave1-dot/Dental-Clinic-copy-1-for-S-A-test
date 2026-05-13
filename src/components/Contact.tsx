@@ -30,11 +30,33 @@ const Contact = () => {
     setFormData({ name: '', phone: '', service: 'General Checkup', message: '' });
   };
 
+  const renderTitle = (title: string) => {
+    const parts = title.split('.');
+    if (parts.length > 1 && parts[1].trim()) {
+      return (
+        <>
+          {parts[0]} <br />
+          <span className="text-slate-400 italic font-serif">{parts[1]}</span>
+        </>
+      );
+    }
+    const lastSpaceIndex = title.lastIndexOf(' ');
+    if (lastSpaceIndex !== -1) {
+      return (
+        <>
+          {title.substring(0, lastSpaceIndex)} <br />
+          <span className="text-slate-400 italic font-serif">{title.substring(lastSpaceIndex + 1)}</span>
+        </>
+      );
+    }
+    return title;
+  };
+
   if (!settings) return null;
 
   return (
     <section id="contact" className="py-24 md:py-32 bg-white overflow-hidden">
-      <div className="max-w-[1440px] mx-auto px-6 md:px-20">
+      <div className="w-full mx-auto px-6 md:px-20">
         <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-start">
           
           <div className="space-y-10 lg:space-y-12 lg:sticky lg:top-32">
@@ -43,8 +65,7 @@ const Contact = () => {
                 {header.subtitle}
               </div>
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight leading-[1.1]">
-                {header.title.split('.')[0]} <br />
-                <span className="text-slate-400 italic font-serif">{header.title.split('.')[1] || 'transformation.'}</span>
+                {renderTitle(header.title)}
               </h2>
             </div>
 

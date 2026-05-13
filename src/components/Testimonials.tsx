@@ -15,9 +15,31 @@ const Testimonials = () => {
     setSettings(contentService.getSettings());
   }, []);
 
+  const renderTitle = (title: string) => {
+    const parts = title.split('.');
+    if (parts.length > 1 && parts[1].trim()) {
+      return (
+        <>
+          {parts[0]} <br />
+          <span className="text-slate-400 italic font-serif">{parts[1]}</span>
+        </>
+      );
+    }
+    const lastSpaceIndex = title.lastIndexOf(' ');
+    if (lastSpaceIndex !== -1) {
+      return (
+        <>
+          {title.substring(0, lastSpaceIndex)} <br />
+          <span className="text-slate-400 italic font-serif">{title.substring(lastSpaceIndex + 1)}</span>
+        </>
+      );
+    }
+    return title;
+  };
+
   return (
     <section className="py-24 md:py-32 bg-[#FAF9F6] relative overflow-hidden">
-      <div className="max-w-[1440px] mx-auto px-6 md:px-20 relative z-10">
+      <div className="w-full mx-auto px-6 md:px-20 relative z-10">
         <div className="flex flex-col items-center text-center mb-16 space-y-6">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white shadow-sm border border-slate-100">
             <div className="flex gap-0.5">
@@ -29,8 +51,7 @@ const Testimonials = () => {
           </div>
           
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight leading-[1.1]">
-            {header.title.split('.')[0]} <br />
-            <span className="text-slate-400 italic font-serif">{header.title.split('.')[1] || 'Transformation.'}</span>
+            {renderTitle(header.title)}
           </h2>
         </div>
 
