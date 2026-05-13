@@ -17,6 +17,40 @@ const Services = () => {
     setHeader(contentService.getServicesHeader());
   }, []);
 
+  const renderTitle = (title: string) => {
+    // Handle specific split for "High Tech. Human Touch."
+    if (title.toLowerCase().includes('human touch')) {
+      const main = title.split(/human touch/i)[0].replace(/[.]$/, '').trim();
+      return (
+        <>
+          {main} <br />
+          <span className="text-slate-400 italic font-serif">Human Touch.</span>
+        </>
+      );
+    }
+
+    const parts = title.split('.');
+    if (parts.length > 1 && parts[1].trim()) {
+      return (
+        <>
+          {parts[0]} <br />
+          <span className="text-slate-400 italic font-serif">{parts[1].trim()}</span>
+        </>
+      );
+    }
+
+    const lastSpaceIndex = title.lastIndexOf(' ');
+    if (lastSpaceIndex !== -1) {
+      return (
+        <>
+          {title.substring(0, lastSpaceIndex)} <br />
+          <span className="text-slate-400 italic font-serif">{title.substring(lastSpaceIndex + 1)}</span>
+        </>
+      );
+    }
+    return title;
+  };
+
   return (
     <section id="services" className="py-24 md:py-32 bg-white">
       <div className="w-full mx-auto px-6 md:px-20">
@@ -26,8 +60,7 @@ const Services = () => {
               {header.subtitle}
             </div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight leading-[1.1]">
-              Premium Care. <br />
-              <span className="text-slate-400 italic font-serif">Total Health.</span>
+              {renderTitle(header.title)}
             </h2>
           </div>
         </div>

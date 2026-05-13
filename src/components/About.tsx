@@ -42,8 +42,8 @@ const About = () => {
                 The Clinic
               </div>
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight leading-[1.1] max-w-xl">
-                Expert Care. <br />
-                <span className="text-slate-400 italic font-serif">Personal Touch.</span>
+                A Different Kind <br />
+                <span className="text-slate-400 italic font-serif">of Experience.</span>
               </h2>
               <p className="text-lg text-slate-600 leading-relaxed max-w-lg">
                 We believe that great dentistry is built on trust. Our clinic is a space where you are heard, your concerns are validated, and your treatment is never rushed.
