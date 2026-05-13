@@ -344,7 +344,7 @@ export const contentService = {
   },
 
   // Contact
-  getContactHeader: () => contentService.getData<SectionHeader>(KEYS.CONTACT_HEADER, { title: "Let's Start. Your Transformation.", subtitle: "Get in Touch" }),
+  getContactHeader: () => contentService.getData<SectionHeader>(KEYS.CONTACT_HEADER, { title: "Your Best Smile. Starts Today.", subtitle: "Get in Touch" }),
   saveContactHeader: (header: SectionHeader) => contentService.setData(KEYS.CONTACT_HEADER, header),
 
   // Footer

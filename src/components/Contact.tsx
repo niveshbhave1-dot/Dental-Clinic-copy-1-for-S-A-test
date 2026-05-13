@@ -34,19 +34,25 @@ const Contact = () => {
     const parts = title.split('.');
     if (parts.length > 1 && parts[1].trim()) {
       return (
-        <>
-          {parts[0]} <br />
-          <span className="text-slate-400 italic font-serif">{parts[1]}</span>
-        </>
+        <div className="space-y-2">
+          <span className="block">{parts[0]}</span>
+          <span className="text-slate-400 italic font-serif block relative">
+            {parts[1]}
+            <span className="absolute -bottom-2 left-0 w-12 h-1 bg-slate-100 rounded-full" />
+          </span>
+        </div>
       );
     }
     const lastSpaceIndex = title.lastIndexOf(' ');
     if (lastSpaceIndex !== -1) {
       return (
-        <>
-          {title.substring(0, lastSpaceIndex)} <br />
-          <span className="text-slate-400 italic font-serif">{title.substring(lastSpaceIndex + 1)}</span>
-        </>
+        <div className="space-y-2">
+          <span className="block">{title.substring(0, lastSpaceIndex)}</span>
+          <span className="text-slate-400 italic font-serif block relative">
+            {title.substring(lastSpaceIndex + 1)}
+            <span className="absolute -bottom-2 left-0 w-12 h-1 bg-slate-100 rounded-full" />
+          </span>
+        </div>
       );
     }
     return title;
@@ -64,7 +70,7 @@ const Contact = () => {
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-50 text-slate-400 text-[10px] font-bold tracking-[0.2em] uppercase border border-slate-100">
                 {header.subtitle}
               </div>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight leading-[1.1]">
+              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-900 tracking-tight leading-[1.1]">
                 {renderTitle(header.title)}
               </h2>
             </div>
