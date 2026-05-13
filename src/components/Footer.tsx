@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Stethoscope, Instagram, Facebook, Linkedin, Mail, Phone, MapPin, ArrowRight, Lock } from 'lucide-react';
+import { Stethoscope, Instagram, Facebook, Linkedin, Mail, Phone, MapPin, ArrowRight, Lock, ChevronUp } from 'lucide-react';
 import { contentService, ClinicSettings, FooterContent } from '@/services/contentService';
 
 const Footer = () => {
@@ -14,13 +14,28 @@ const Footer = () => {
     setFooter(contentService.getFooter());
   }, []);
 
+  const scrollToContact = (e: React.MouseEvent) => {
+    e.preventDefault();
+    const contactSection = document.getElementById('contact');
+    if (contactSection) {
+      contactSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   if (!settings || !footer) return null;
 
   return (
-    <footer className="bg-slate-950 text-white pt-24 pb-24 md:pb-32 overflow-hidden relative">
+    <footer className="bg-slate-950 text-white pt-24 pb-12 overflow-hidden relative">
+      {/* Decorative Background Elements */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-500/5 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2 pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-cyan-500/5 rounded-full blur-[100px] translate-y-1/2 -translate-x-1/2 pointer-events-none" />
       
       <div className="max-w-7xl mx-auto px-6 md:px-20 relative z-10">
+        {/* CTA Section */}
         <div className="relative group mb-24">
           <div className="absolute -inset-1 bg-gradient-to-r from-blue-500/20 to-cyan-500/20 rounded-[32px] blur-xl opacity-50 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
           <div className="relative bg-white/[0.03] backdrop-blur-xl border border-white/10 rounded-[32px] p-8 md:p-12 lg:p-14 flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-12 overflow-hidden">
@@ -32,27 +47,33 @@ const Footer = () => {
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
                 </span>
-                Limited Slots Available
+                {footer.ctaSubtitle}
               </div>
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-tight">
-                Ready to transform <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-cyan-300 italic font-serif">your smile?</span>
+                {footer.ctaTitle.split(' ').map((word, i) => 
+                  word.toLowerCase() === 'smile?' ? <span key={i} className="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-cyan-300 italic font-serif">{word} </span> : word + ' '
+                )}
               </h2>
               <p className="text-slate-400 text-base lg:text-lg leading-relaxed max-w-md mx-auto lg:mx-0">
-                Join over 5,000+ happy patients who trust us with their dental health and aesthetics.
+                {footer.ctaDesc}
               </p>
             </div>
             
             <div className="relative z-10 flex flex-col items-center lg:items-end gap-4 w-full lg:w-auto">
-              <a href="#contact" className="group relative bg-white text-slate-950 w-full sm:w-auto px-8 py-4 rounded-xl font-bold text-base flex items-center justify-center gap-3 hover:bg-blue-50 transition-all shadow-lg active:scale-95">
-                Book Consultation
+              <button 
+                onClick={scrollToContact}
+                className="group relative bg-white text-slate-950 w-full sm:w-auto px-10 py-5 rounded-2xl font-bold text-base flex items-center justify-center gap-3 hover:bg-blue-50 transition-all shadow-xl active:scale-95"
+              >
+                {footer.ctaButtonText}
                 <ArrowRight className="group-hover:translate-x-1 transition-transform" size={18} />
-              </a>
+              </button>
               <p className="text-[10px] text-slate-500 font-bold tracking-widest uppercase">No credit card required</p>
             </div>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-24">
+        {/* Main Footer Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-16 mb-24">
           <div className="space-y-8">
             <div className="flex items-center gap-3">
               <div className="bg-white p-2.5 rounded-2xl">
@@ -63,30 +84,30 @@ const Footer = () => {
                 <span className="text-[10px] font-bold text-slate-500 tracking-[0.2em] uppercase">{settings.tagline}</span>
               </div>
             </div>
-            <p className="text-slate-400 leading-relaxed text-lg">
+            <p className="text-slate-400 leading-relaxed text-base">
               {footer.description}
             </p>
             <div className="flex gap-4">
-              <a href={footer.instagram} className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white hover:text-slate-950 transition-all duration-300">
-                <Instagram size={20} />
-              </a>
-              <a href={footer.facebook} className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white hover:text-slate-950 transition-all duration-300">
-                <Facebook size={20} />
-              </a>
-              <a href={footer.linkedin} className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white hover:text-slate-950 transition-all duration-300">
-                <Linkedin size={20} />
-              </a>
+              {[
+                { icon: <Instagram size={20} />, href: footer.instagram },
+                { icon: <Facebook size={20} />, href: footer.facebook },
+                { icon: <Linkedin size={20} />, href: footer.linkedin }
+              ].map((social, i) => (
+                <a key={i} href={social.href} target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white hover:text-slate-950 transition-all duration-300">
+                  {social.icon}
+                </a>
+              ))}
             </div>
           </div>
 
           <div>
             <h4 className="text-lg font-bold mb-8 text-white">Our Services</h4>
             <ul className="space-y-4">
-              {['Cosmetic Dentistry', 'Dental Implants', 'Orthodontics', 'Pediatric Care', 'Teeth Whitening'].map((item) => (
-                <li key={item}>
-                  <a href="#" className="text-slate-400 hover:text-white transition-colors flex items-center group">
+              {footer.links.map((link, i) => (
+                <li key={i}>
+                  <a href={link.href} className="text-slate-400 hover:text-white transition-colors flex items-center group text-sm">
                     <span className="w-0 group-hover:w-4 h-[1px] bg-white mr-0 group-hover:mr-2 transition-all duration-300"></span>
-                    {item}
+                    {link.label}
                   </a>
                 </li>
               ))}
@@ -101,8 +122,8 @@ const Footer = () => {
                   <Phone size={18} className="text-slate-400" />
                 </div>
                 <div>
-                  <p className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">Call Us</p>
-                  <p className="text-slate-200 font-medium">{settings.phone}</p>
+                  <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">Call Us</p>
+                  <p className="text-slate-200 font-medium text-sm">{settings.phone}</p>
                 </div>
               </li>
               <li className="flex gap-4">
@@ -110,8 +131,8 @@ const Footer = () => {
                   <Mail size={18} className="text-slate-400" />
                 </div>
                 <div>
-                  <p className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">Email Us</p>
-                  <p className="text-slate-200 font-medium">{settings.email}</p>
+                  <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">Email Us</p>
+                  <p className="text-slate-200 font-medium text-sm">{settings.email}</p>
                 </div>
               </li>
               <li className="flex gap-4">
@@ -119,8 +140,8 @@ const Footer = () => {
                   <MapPin size={18} className="text-slate-400" />
                 </div>
                 <div>
-                  <p className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">Visit Us</p>
-                  <p className="text-slate-200 font-medium">{settings.address}</p>
+                  <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">Visit Us</p>
+                  <p className="text-slate-200 font-medium text-sm leading-relaxed">{settings.address}</p>
                 </div>
               </li>
             </ul>
@@ -135,9 +156,9 @@ const Footer = () => {
               <input 
                 type="email" 
                 placeholder="Your email address" 
-                className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-white/20 outline-none transition-all text-white placeholder:text-slate-600"
+                className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-white/20 outline-none transition-all text-white placeholder:text-slate-600 text-sm"
               />
-              <button className="absolute right-2 top-2 bottom-2 bg-white text-slate-950 px-4 rounded-xl font-bold hover:bg-slate-200 transition-colors">
+              <button className="absolute right-2 top-2 bottom-2 bg-white text-slate-950 px-4 rounded-xl font-bold hover:bg-slate-200 transition-colors text-xs">
                 Join
               </button>
             </div>
@@ -150,12 +171,25 @@ const Footer = () => {
           </div>
         </div>
         
-        <div className="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6 text-slate-500 text-sm">
-          <p>© {new Date().getFullYear()} {settings.name}. Crafted for excellence.</p>
-          <div className="flex gap-8">
-            <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
-            <a href="#" className="hover:text-white transition-colors">Cookie Policy</a>
+        {/* Bottom Bar */}
+        <div className="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-8">
+          <div className="flex flex-col items-center md:items-start gap-2">
+            <p className="text-slate-500 text-xs">© {new Date().getFullYear()} {settings.name}. {footer.copyright}</p>
+          </div>
+          
+          <div className="flex items-center gap-8">
+            <div className="flex gap-6 text-slate-500 text-xs">
+              <a href="#" className="hover:text-white transition-colors">Privacy</a>
+              <a href="#" className="hover:text-white transition-colors">Terms</a>
+              <a href="#" className="hover:text-white transition-colors">Cookies</a>
+            </div>
+            <button 
+              onClick={scrollToTop}
+              className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white hover:text-slate-950 transition-all duration-300 group"
+              aria-label="Back to top"
+            >
+              <ChevronUp size={18} className="group-hover:-translate-y-0.5 transition-transform" />
+            </button>
           </div>
         </div>
       </div>
