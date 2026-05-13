@@ -125,13 +125,13 @@ const DEFAULT_SETTINGS: ClinicSettings = {
   address: "Suite 402, Medical Plaza, Hyderabad",
   whatsapp: "919876543210",
   googleReviewsUrl: "https://maps.google.com",
-  heroTitle: "A Smile That Feels Like You.",
+  heroTitle: "A Smile That. Feels Like You.",
   heroSubtitle: "Expert cosmetic dentistry designed to enhance your natural beauty. We focus on texture, light, and personality.",
   showStickyCTA: true
 };
 
 const DEFAULT_HERO: HeroContent = {
-  title: "A Smile That Feels Like You.",
+  title: "A Smile That. Feels Like You.",
   subtitle: "Expert cosmetic dentistry designed to enhance your natural beauty. We focus on texture, light, and personality.",
   image: "https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&q=80&w=800",
   ctaText: "Book Consultation",
@@ -141,7 +141,7 @@ const DEFAULT_HERO: HeroContent = {
 const INITIAL_JOURNEY: JourneyStep[] = [
   { id: '1', title: "The Discovery", desc: "We listen to your goals and use 3D scans to show you what's possible.", image: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=400" },
   { id: '2', title: "The Preview", desc: "Try on your new smile. We create a temporary version so you can see and feel the result.", image: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&q=80&w=400" },
-  { id: '3', title: "The Reveal", desc: "Your custom-crafted smile is placed with precision. You leave with a look that is uniquely yours.", image: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=400" }
+  { id: '3', title: "The Reveal", desc: "Your custom-crafted smile is placed with precision. You leave with a look that is uniquely yours.", image: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd2-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=400" }
 ];
 
 const INITIAL_ASSESSMENT: AssessmentStep[] = [
@@ -151,7 +151,7 @@ const INITIAL_ASSESSMENT: AssessmentStep[] = [
 ];
 
 const DEFAULT_ABOUT: AboutContent = {
-  title: "A Different Kind of Experience",
+  title: "Expert Care. Personal Touch.",
   subtitle: "The Clinic",
   description: "We believe that great dentistry is built on trust. Our clinic is a space where you are heard, your concerns are validated, and your treatment is never rushed.",
   quote: "Our goal is to provide dentistry that is as beautiful as it is functional. We treat every patient with the same care we would give our own family.",
@@ -280,7 +280,7 @@ export const contentService = {
   saveAbout: (about: AboutContent) => contentService.setData(KEYS.ABOUT, about),
 
   // Services
-  getServicesHeader: () => contentService.getData<SectionHeader>(KEYS.SERVICES_HEADER, { title: "Modern Care, Human Touch.", subtitle: "Our Expertise" }),
+  getServicesHeader: () => contentService.getData<SectionHeader>(KEYS.SERVICES_HEADER, { title: "Elite Care. Modern Art.", subtitle: "Our Expertise" }),
   saveServicesHeader: (header: SectionHeader) => contentService.setData(KEYS.SERVICES_HEADER, header),
   getServices: () => contentService.getData<Service[]>(KEYS.SERVICES, INITIAL_SERVICES),
   saveService: (service: Service) => {
@@ -328,7 +328,7 @@ export const contentService = {
   },
 
   // Testimonials
-  getTestimonialsHeader: () => contentService.getData<SectionHeader>(KEYS.TESTIMONIALS_HEADER, { title: "Voices of Transformation.", subtitle: "Patient Stories" }),
+  getTestimonialsHeader: () => contentService.getData<SectionHeader>(KEYS.TESTIMONIALS_HEADER, { title: "Patient Stories. Real Voices.", subtitle: "Patient Stories" }),
   saveTestimonialsHeader: (header: SectionHeader) => contentService.setData(KEYS.TESTIMONIALS_HEADER, header),
   getTestimonials: () => contentService.getData<Testimonial[]>(KEYS.TESTIMONIALS, INITIAL_TESTIMONIALS),
   saveTestimonial: (testimonial: Testimonial) => {
@@ -344,7 +344,7 @@ export const contentService = {
   },
 
   // Contact
-  getContactHeader: () => contentService.getData<SectionHeader>(KEYS.CONTACT_HEADER, { title: "Let's start your transformation.", subtitle: "Get in Touch" }),
+  getContactHeader: () => contentService.getData<SectionHeader>(KEYS.CONTACT_HEADER, { title: "Let's Start. Your Transformation.", subtitle: "Get in Touch" }),
   saveContactHeader: (header: SectionHeader) => contentService.setData(KEYS.CONTACT_HEADER, header),
 
   // Footer

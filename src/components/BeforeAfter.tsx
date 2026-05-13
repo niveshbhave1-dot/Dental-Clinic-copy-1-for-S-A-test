@@ -63,6 +63,28 @@ const BeforeAfter = () => {
     setHeader(contentService.getCasesHeader());
   }, []);
 
+  const renderTitle = (title: string) => {
+    const parts = title.split('.');
+    if (parts.length > 1 && parts[1].trim()) {
+      return (
+        <>
+          {parts[0]} <br />
+          <span className="text-slate-400 italic font-serif">{parts[1]}</span>
+        </>
+      );
+    }
+    const lastSpaceIndex = title.lastIndexOf(' ');
+    if (lastSpaceIndex !== -1) {
+      return (
+        <>
+          {title.substring(0, lastSpaceIndex)} <br />
+          <span className="text-slate-400 italic font-serif">{title.substring(lastSpaceIndex + 1)}</span>
+        </>
+      );
+    }
+    return title;
+  };
+
   return (
     <section id="results" className="py-24 md:py-32 bg-slate-50 overflow-hidden">
       <div className="max-w-[1440px] mx-auto px-6 md:px-20">
@@ -73,8 +95,7 @@ const BeforeAfter = () => {
               {header.subtitle}
             </div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight leading-[1.1]">
-              {header.title.split('.')[0]} <br />
-              <span className="text-slate-400 italic font-serif">{header.title.split('.')[1] || 'Transformations.'}</span>
+              {renderTitle(header.title)}
             </h2>
           </div>
         </div>

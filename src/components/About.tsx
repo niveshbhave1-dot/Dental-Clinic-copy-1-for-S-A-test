@@ -1,9 +1,40 @@
 "use client";
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { CheckCircle2, Heart, Shield, Star } from 'lucide-react';
+import { contentService, AboutContent } from '@/services/contentService';
 
 const About = () => {
+  const [about, setAbout] = useState<AboutContent | null>(null);
+
+  useEffect(() => {
+    setAbout(contentService.getAbout());
+  }, []);
+
+  if (!about) return null;
+
+  const renderTitle = (title: string) => {
+    const parts = title.split('.');
+    if (parts.length > 1 && parts[1].trim()) {
+      return (
+        <>
+          {parts[0]} <br />
+          <span className="text-slate-400 italic font-serif">{parts[1]}</span>
+        </>
+      );
+    }
+    const lastSpaceIndex = title.lastIndexOf(' ');
+    if (lastSpaceIndex !== -1) {
+      return (
+        <>
+          {title.substring(0, lastSpaceIndex)} <br />
+          <span className="text-slate-400 italic font-serif">{title.substring(lastSpaceIndex + 1)}</span>
+        </>
+      );
+    }
+    return title;
+  };
+
   return (
     <section id="the-clinic" className="py-24 md:py-32 bg-slate-50">
       <div className="max-w-[1440px] mx-auto px-6 md:px-20">
@@ -39,14 +70,13 @@ const About = () => {
           <div className="space-y-10">
             <div className="space-y-6">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white text-slate-400 text-[10px] font-bold tracking-[0.2em] uppercase border border-slate-100">
-                The Clinic
+                {about.subtitle}
               </div>
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight leading-[1.1] max-w-xl">
-                A Different Kind <br />
-                <span className="text-slate-400 italic font-serif">of Experience.</span>
+                {renderTitle(about.title)}
               </h2>
               <p className="text-lg text-slate-600 leading-relaxed max-w-lg">
-                We believe that great dentistry is built on trust. Our clinic is a space where you are heard, your concerns are validated, and your treatment is never rushed.
+                {about.description}
               </p>
             </div>
             
@@ -67,14 +97,14 @@ const About = () => {
             <div className="p-8 bg-slate-900 rounded-[32px] text-white relative overflow-hidden">
               <div className="relative z-10">
                 <p className="text-lg italic mb-4 opacity-90">
-                  "Our goal is to provide dentistry that is as beautiful as it is functional. We treat every patient with the same care we would give our own family."
+                  "{about.quote}"
                 </p>
                 <div className="flex items-center gap-4">
                   <div className="w-12 h-12 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center font-bold">
                     DR
                   </div>
                   <div>
-                    <p className="font-bold">The Clinical Team</p>
+                    <p className="font-bold">{about.quoteAuthor}</p>
                     <p className="text-sm text-slate-400">Lead Specialists</p>
                   </div>
                 </div>
