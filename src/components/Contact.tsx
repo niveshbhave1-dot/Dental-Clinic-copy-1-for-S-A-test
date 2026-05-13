@@ -42,7 +42,7 @@ const Contact = () => {
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-50 text-slate-400 text-[10px] font-bold tracking-[0.2em] uppercase border border-slate-100">
                 {header.subtitle}
               </div>
-              <h2 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-slate-900 tracking-tight leading-[1.1]">
+              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-900 tracking-tight leading-[1.1]">
                 {header.title.split('.')[0]} <br />
                 <span className="text-slate-400 italic font-serif">{header.title.split('.')[1] || 'transformation.'}</span>
               </h2>

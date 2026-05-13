@@ -28,7 +28,7 @@ const TechSection = () => {
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-500 text-[10px] font-bold tracking-[0.2em] uppercase">
                 {header.subtitle}
               </div>
-              <h2 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-slate-900 leading-[1.1] tracking-tight">
+              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-900 leading-[1.1] tracking-tight">
                 {header.title.split('.')[0]} <br />
                 <span className="text-slate-400 italic font-serif">{header.title.split('.')[1] || 'Proven Results.'}</span>
               </h2>

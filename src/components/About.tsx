@@ -41,7 +41,7 @@ const About = () => {
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white text-slate-400 text-[10px] font-bold tracking-[0.2em] uppercase border border-slate-100">
                 The Clinic
               </div>
-              <h2 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-slate-900 tracking-tight leading-[1.1] max-w-xl">
+              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-900 tracking-tight leading-[1.1] max-w-xl">
                 A Different Kind <br />
                 <span className="text-slate-400 italic font-serif">of Experience.</span>
               </h2>
