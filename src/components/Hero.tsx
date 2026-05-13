@@ -16,6 +16,8 @@ const Hero = () => {
   if (!hero) return null;
 
   const renderTitle = (title: string) => {
+    // For Hero, we want a specific split for "A smile that feels like you"
+    // or similar high-impact phrases.
     const parts = title.split('.');
     if (parts.length > 1 && parts[1].trim()) {
       return (
@@ -25,6 +27,18 @@ const Hero = () => {
         </>
       );
     }
+    
+    // Fallback: Split at a logical point for "A smile that feels like you"
+    if (title.toLowerCase().includes('feels like you')) {
+      const main = title.split(/feels like you/i)[0];
+      return (
+        <>
+          {main} <br />
+          <span className="text-slate-400 italic font-serif">feels like you.</span>
+        </>
+      );
+    }
+
     const lastSpaceIndex = title.lastIndexOf(' ');
     if (lastSpaceIndex !== -1) {
       return (
