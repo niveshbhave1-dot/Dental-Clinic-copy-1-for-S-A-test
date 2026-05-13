@@ -280,7 +280,7 @@ export const contentService = {
   saveAbout: (about: AboutContent) => contentService.setData(KEYS.ABOUT, about),
 
   // Services
-  getServicesHeader: () => contentService.getData<SectionHeader>(KEYS.SERVICES_HEADER, { title: "Elite Care. Modern Art.", subtitle: "Our Expertise" }),
+  getServicesHeader: () => contentService.getData<SectionHeader>(KEYS.SERVICES_HEADER, { title: "Elite Care. Artful Results.", subtitle: "Our Expertise" }),
   saveServicesHeader: (header: SectionHeader) => contentService.setData(KEYS.SERVICES_HEADER, header),
   getServices: () => contentService.getData<Service[]>(KEYS.SERVICES, INITIAL_SERVICES),
   saveService: (service: Service) => {
@@ -312,7 +312,7 @@ export const contentService = {
   },
 
   // Cases
-  getCasesHeader: () => contentService.getData<SectionHeader>(KEYS.CASES_HEADER, { title: "Real Results. Proven Transformations.", subtitle: "Clinical Artistry" }),
+  getCasesHeader: () => contentService.getData<SectionHeader>(KEYS.CASES_HEADER, { title: "Proven Results. Real Change.", subtitle: "Clinical Artistry" }),
   saveCasesHeader: (header: SectionHeader) => contentService.setData(KEYS.CASES_HEADER, header),
   getCases: () => contentService.getData<CaseStudy[]>(KEYS.CASES, INITIAL_CASES),
   saveCase: (caseStudy: CaseStudy) => {
