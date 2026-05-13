@@ -18,15 +18,27 @@ const Services = () => {
   }, []);
 
   const renderTitle = (title: string) => {
+    // Handle specific split for "High Tech. Human Touch."
+    if (title.toLowerCase().includes('human touch')) {
+      const main = title.split(/human touch/i)[0].replace(/[.]$/, '').trim();
+      return (
+        <>
+          {main} <br />
+          <span className="text-slate-400 italic font-serif">Human Touch.</span>
+        </>
+      );
+    }
+
     const parts = title.split('.');
     if (parts.length > 1 && parts[1].trim()) {
       return (
         <>
           {parts[0]} <br />
-          <span className="text-slate-400 italic font-serif">{parts[1]}</span>
+          <span className="text-slate-400 italic font-serif">{parts[1].trim()}</span>
         </>
       );
     }
+
     const lastSpaceIndex = title.lastIndexOf(' ');
     if (lastSpaceIndex !== -1) {
       return (
