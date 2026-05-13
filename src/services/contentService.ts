@@ -141,7 +141,7 @@ const DEFAULT_HERO: HeroContent = {
 const INITIAL_JOURNEY: JourneyStep[] = [
   { id: '1', title: "The Discovery", desc: "We listen to your goals and use 3D scans to show you what's possible.", image: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=400" },
   { id: '2', title: "The Preview", desc: "Try on your new smile. We create a temporary version so you can see and feel the result.", image: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&q=80&w=400" },
-  { id: '3', title: "The Reveal", desc: "Your custom-crafted smile is placed with precision. You leave with a look that is uniquely yours.", image: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd2-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=400" }
+  { id: '3', title: "The Reveal", desc: "Your custom-crafted smile is placed with precision. You leave with a look that is uniquely yours.", image: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=400" }
 ];
 
 const INITIAL_ASSESSMENT: AssessmentStep[] = [
@@ -280,7 +280,7 @@ export const contentService = {
   saveAbout: (about: AboutContent) => contentService.setData(KEYS.ABOUT, about),
 
   // Services
-  getServicesHeader: () => contentService.getData<SectionHeader>(KEYS.SERVICES_HEADER, { title: "Elite Care. Artful Results.", subtitle: "Our Expertise" }),
+  getServicesHeader: () => contentService.getData<SectionHeader>(KEYS.SERVICES_HEADER, { title: "High Tech. Human Touch.", subtitle: "Our Expertise" }),
   saveServicesHeader: (header: SectionHeader) => contentService.setData(KEYS.SERVICES_HEADER, header),
   getServices: () => contentService.getData<Service[]>(KEYS.SERVICES, INITIAL_SERVICES),
   saveService: (service: Service) => {
@@ -312,7 +312,7 @@ export const contentService = {
   },
 
   // Cases
-  getCasesHeader: () => contentService.getData<SectionHeader>(KEYS.CASES_HEADER, { title: "Proven Results. Real Change.", subtitle: "Clinical Artistry" }),
+  getCasesHeader: () => contentService.getData<SectionHeader>(KEYS.CASES_HEADER, { title: "Artful Smiles. Proven Results.", subtitle: "Clinical Artistry" }),
   saveCasesHeader: (header: SectionHeader) => contentService.setData(KEYS.CASES_HEADER, header),
   getCases: () => contentService.getData<CaseStudy[]>(KEYS.CASES, INITIAL_CASES),
   saveCase: (caseStudy: CaseStudy) => {
