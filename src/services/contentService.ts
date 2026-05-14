@@ -99,6 +99,7 @@ export interface Lead {
   message?: string;
   status: 'new' | 'contacted' | 'completed';
   createdAt: string;
+  type?: 'appointment' | 'newsletter';
 }
 
 export interface CaseStudy {
@@ -364,6 +365,21 @@ export const contentService = {
   addLead: (lead: Omit<Lead, 'id' | 'status' | 'createdAt'>) => {
     const leads = contentService.getLeads();
     const newLead: Lead = { ...lead, id: Math.random().toString(36).substr(2, 9), status: 'new', createdAt: new Date().toISOString() };
+    leads.unshift(newLead);
+    contentService.setData(KEYS.LEADS, leads);
+  },
+  addNewsletterLead: (email: string) => {
+    const leads = contentService.getLeads();
+    const newLead: Lead = { 
+      id: Math.random().toString(36).substr(2, 9), 
+      name: 'Newsletter Subscriber',
+      phone: 'N/A',
+      service: 'Newsletter',
+      message: `Email: ${email}`,
+      status: 'new', 
+      createdAt: new Date().toISOString(),
+      type: 'newsletter'
+    };
     leads.unshift(newLead);
     contentService.setData(KEYS.LEADS, leads);
   },

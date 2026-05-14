@@ -4,10 +4,12 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Stethoscope, Instagram, Facebook, Linkedin, Mail, Phone, MapPin, ArrowRight, Lock, ChevronUp } from 'lucide-react';
 import { contentService, ClinicSettings, FooterContent } from '@/services/contentService';
+import { showSuccess, showError } from '@/utils/toast';
 
 const Footer = () => {
   const [settings, setSettings] = useState<ClinicSettings | null>(null);
   const [footer, setFooter] = useState<FooterContent | null>(null);
+  const [email, setEmail] = useState('');
 
   useEffect(() => {
     setSettings(contentService.getSettings());
@@ -24,6 +26,17 @@ const Footer = () => {
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleNewsletter = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email || !email.includes('@')) {
+      showError("Please enter a valid email address.");
+      return;
+    }
+    contentService.addNewsletterLead(email);
+    showSuccess("Thank you for subscribing! You're on the list.");
+    setEmail('');
   };
 
   if (!settings || !footer) return null;
@@ -152,16 +165,22 @@ const Footer = () => {
               <h4 className="text-lg font-bold mb-4 text-white">{footer.newsletterTitle}</h4>
               <p className="text-slate-400 text-sm leading-relaxed">{footer.newsletterDesc}</p>
             </div>
-            <div className="relative">
+            <form onSubmit={handleNewsletter} className="relative flex flex-col sm:flex-row gap-2">
               <input 
                 type="email" 
                 placeholder="Your email address" 
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
                 className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-white/20 outline-none transition-all text-white placeholder:text-slate-600 text-sm"
+                required
               />
-              <button className="absolute right-2 top-2 bottom-2 bg-white text-slate-950 px-4 rounded-xl font-bold hover:bg-slate-200 transition-colors text-xs">
+              <button 
+                type="submit"
+                className="sm:absolute sm:right-2 sm:top-2 sm:bottom-2 bg-white text-slate-950 px-6 py-4 sm:py-0 rounded-xl font-bold hover:bg-slate-200 transition-colors text-xs whitespace-nowrap"
+              >
                 Join
               </button>
-            </div>
+            </form>
             <div className="pt-4">
               <Link to="/admin/login" className="inline-flex items-center gap-2 text-[10px] font-bold text-slate-600 hover:text-white transition-colors uppercase tracking-[0.2em]">
                 <Lock size={10} />
