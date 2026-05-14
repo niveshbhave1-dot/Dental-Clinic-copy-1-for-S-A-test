@@ -5,11 +5,12 @@ import { useSearchParams, Link } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import SEO from '@/components/SEO';
+import ServiceDetailModal from '@/components/ServiceDetailModal';
 import { contentService, CaseStudy, GalleryImage, Service, TechItem } from '@/services/contentService';
-import { ChevronLeft, ChevronRight, Sparkles, ArrowLeft, Clock, BarChart3, X, Monitor, ShieldCheck, Zap } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ArrowLeft, Clock, BarChart3, X, Monitor, ShieldCheck, Zap, Smile, Sparkles, HeartPulse, Microscope, ArrowUpRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-const iconMap: Record<string, any> = { Monitor, ShieldCheck, Zap };
+const iconMap: Record<string, any> = { Monitor, ShieldCheck, Zap, Smile, Sparkles, HeartPulse, Microscope };
 
 const ComparisonSlider = ({ before, after }: { before: string; after: string }) => {
   const [sliderPos, setSliderPos] = useState(50);
@@ -120,6 +121,7 @@ const Gallery = () => {
   const [tech, setTech] = useState<TechItem[]>([]);
   const [activeTab, setActiveTab] = useState<'clinic' | 'cases' | 'services' | 'tech'>('clinic');
   const [selectedCase, setSelectedCase] = useState<CaseStudy | null>(null);
+  const [selectedService, setSelectedService] = useState<Service | null>(null);
 
   useEffect(() => {
     setCases(contentService.getCases());
@@ -211,15 +213,50 @@ const Gallery = () => {
 
           {activeTab === 'services' && (
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-              {services.map((service) => (
-                <div key={service.id} className="bg-white p-8 rounded-[40px] border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-500">
-                  <div className="aspect-video rounded-3xl overflow-hidden mb-8">
-                    <img src={service.image} alt={service.title} className="w-full h-full object-cover" />
+              {services.map((service) => {
+                const Icon = iconMap[service.icon] || Smile;
+                return (
+                  <div 
+                    key={service.id} 
+                    onClick={() => setSelectedService(service)}
+                    className="group relative rounded-[48px] overflow-hidden border border-slate-100 aspect-[4/5] transition-all duration-700 hover:shadow-2xl hover:-translate-y-2 cursor-pointer isolate"
+                  >
+                    <div className="absolute inset-0 z-0 overflow-hidden rounded-[48px]">
+                      <img 
+                        src={service.image} 
+                        alt={service.title} 
+                        className="w-full h-full object-cover transition-all duration-1000 group-hover:scale-110" 
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent" />
+                    </div>
+
+                    <div className="relative z-10 h-full p-10 flex flex-col justify-between">
+                      <div className="flex justify-between items-start">
+                        <div className="w-14 h-14 rounded-2xl flex items-center justify-center shadow-xl backdrop-blur-md border border-white/20 bg-white/10 text-white">
+                          <Icon className="h-7 w-7" />
+                        </div>
+                        <div className="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-all duration-500 translate-x-4 group-hover:translate-x-0">
+                          <ArrowUpRight size={20} />
+                        </div>
+                      </div>
+
+                      <div className="space-y-4">
+                        <h3 className="text-2xl font-bold text-white tracking-tight">
+                          {service.title}
+                        </h3>
+                        <p className="text-slate-300 leading-relaxed text-sm line-clamp-3">
+                          {service.desc}
+                        </p>
+                        <div className="pt-4">
+                          <span className="text-[10px] font-bold text-white uppercase tracking-[0.3em] border-b border-white/30 pb-1 group-hover:border-white transition-colors">
+                            Explore Treatment
+                          </span>
+                        </div>
+                      </div>
+                    </div>
                   </div>
-                  <h3 className="text-2xl font-bold text-slate-900 mb-4">{service.title}</h3>
-                  <p className="text-slate-600 leading-relaxed">{service.desc}</p>
-                </div>
-              ))}
+                );
+              })}
             </div>
           )}
 
@@ -245,6 +282,7 @@ const Gallery = () => {
       </main>
 
       {selectedCase && <CaseDetailModal caseStudy={selectedCase} onClose={() => setSelectedCase(null)} />}
+      {selectedService && <ServiceDetailModal service={selectedService} onClose={() => setSelectedService(null)} />}
       <Footer />
     </div>
   );
