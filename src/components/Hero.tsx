@@ -16,14 +16,13 @@ const Hero = () => {
   if (!hero) return null;
 
   const renderTitle = (title: string) => {
-    // For Hero, we want a specific split for "A smile that feels like you"
-    // or similar high-impact phrases.
+    // Split by dot for the "A Smile That. Feels Like You." pattern
     const parts = title.split('.');
     if (parts.length > 1 && parts[1].trim()) {
       return (
         <>
-          {parts[0]} <br />
-          <span className="text-slate-400 italic font-serif">{parts[1]}</span>
+          <span className="block">{parts[0]}.</span>
+          <span className="block text-slate-400 italic font-serif">{parts[1].trim()}</span>
         </>
       );
     }
@@ -33,8 +32,8 @@ const Hero = () => {
       const main = title.split(/feels like you/i)[0];
       return (
         <>
-          {main} <br />
-          <span className="text-slate-400 italic font-serif">feels like you.</span>
+          <span className="block">{main}</span>
+          <span className="block text-slate-400 italic font-serif">feels like you.</span>
         </>
       );
     }
@@ -43,8 +42,8 @@ const Hero = () => {
     if (lastSpaceIndex !== -1) {
       return (
         <>
-          {title.substring(0, lastSpaceIndex)} <br />
-          <span className="text-slate-400 italic font-serif">{title.substring(lastSpaceIndex + 1)}</span>
+          <span className="block">{title.substring(0, lastSpaceIndex)}</span>
+          <span className="block text-slate-400 italic font-serif">{title.substring(lastSpaceIndex + 1)}</span>
         </>
       );
     }
@@ -108,7 +107,7 @@ const Hero = () => {
           <div className="relative mt-12 lg:mt-0">
             <div className="relative aspect-[4/5] rounded-[40px] overflow-hidden shadow-2xl z-10">
               <img src={hero.image} alt="Natural Smile Transformation" className="w-full h-full object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-900/40 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent" />
               <button className="absolute inset-0 m-auto w-20 h-20 bg-white/20 backdrop-blur-md border border-white/30 rounded-full flex items-center justify-center text-white hover:scale-110 transition-transform group">
                 <Play className="fill-white ml-1" />
               </button>

@@ -69,8 +69,8 @@ const SmileAssessment = () => {
             
             <div className="space-y-6">
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-[1.1] tracking-tight">
-                Your Future. <br />
-                <span className="text-slate-500 italic font-serif">Smile Visualized.</span>
+                <span className="block">Your Future.</span>
+                <span className="block text-slate-500 italic font-serif">Smile Visualized.</span>
               </h2>
               <p className="text-xl text-slate-400 leading-relaxed max-w-lg">
                 Take a moment to define your goals. Our specialists use these insights to craft a treatment plan as unique as your signature.
