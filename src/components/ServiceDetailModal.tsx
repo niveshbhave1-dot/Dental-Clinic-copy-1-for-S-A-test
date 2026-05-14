@@ -38,17 +38,19 @@ const ServiceDetailModal = ({ service, onClose }: ServiceDetailModalProps) => {
               <p className="text-lg text-slate-600 leading-relaxed">{service.desc}</p>
             </div>
             
-            <div className="space-y-4">
-              <h4 className="font-bold text-slate-900 uppercase tracking-widest text-xs">What to expect</h4>
-              <ul className="space-y-3">
-                {['Personalized consultation', 'Advanced digital mapping', 'Pain-free procedure', 'Long-lasting results'].map((item, i) => (
-                  <li key={i} className="flex items-center gap-3 text-slate-500">
-                    <CheckCircle2 size={18} className="text-emerald-500" />
-                    <span className="text-sm font-medium">{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            {service.expectations && service.expectations.length > 0 && (
+              <div className="space-y-4">
+                <h4 className="font-bold text-slate-900 uppercase tracking-widest text-xs">What to expect</h4>
+                <ul className="space-y-3">
+                  {service.expectations.map((item, i) => (
+                    <li key={i} className="flex items-center gap-3 text-slate-500">
+                      <CheckCircle2 size={18} className="text-emerald-500" />
+                      <span className="text-sm font-medium">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             <div className="pt-4">
               <Button asChild className="w-full bg-slate-900 hover:bg-slate-800 text-white h-16 rounded-2xl font-bold text-lg shadow-xl shadow-slate-200">

@@ -92,6 +92,7 @@ export interface Service {
   image: string;
   size: 'sm' | 'lg';
   color: string;
+  expectations: string[];
 }
 
 export interface TechItem {
@@ -219,9 +220,9 @@ const DEFAULT_FOOTER: FooterContent = {
 };
 
 const INITIAL_SERVICES: Service[] = [
-  { id: '1', title: "Smile Design", desc: "See your new smile in 3D before we even touch a tooth. We use advanced digital mapping to ensure perfect symmetry and natural aesthetics.", icon: "Smile", image: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=600", size: "lg", color: "bg-blue-500/20 text-blue-200" },
-  { id: '2', title: "Natural Veneers", desc: "Ultra-thin ceramics that mimic real enamel texture. Our veneers are hand-crafted to match your unique facial features and personality.", icon: "Shield", image: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=600", size: "sm", color: "bg-slate-500/20 text-slate-200" },
-  { id: '3', title: "Gentle Implants", desc: "Computer-guided precision for faster healing. We offer minimally invasive implant solutions that restore both function and confidence.", icon: "Sparkles", image: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&q=80&w=600", size: "sm", color: "bg-emerald-500/20 text-emerald-200" }
+  { id: '1', title: "Smile Design", desc: "See your new smile in 3D before we even touch a tooth. We use advanced digital mapping to ensure perfect symmetry and natural aesthetics.", icon: "Smile", image: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=600", size: "lg", color: "bg-blue-500/20 text-blue-200", expectations: ['Personalized consultation', 'Advanced digital mapping', 'Pain-free procedure', 'Long-lasting results'] },
+  { id: '2', title: "Natural Veneers", desc: "Ultra-thin ceramics that mimic real enamel texture. Our veneers are hand-crafted to match your unique facial features and personality.", icon: "Shield", image: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=600", size: "sm", color: "bg-slate-500/20 text-slate-200", expectations: ['Hand-crafted ceramics', 'Natural enamel texture', 'Minimal tooth preparation', 'Stain-resistant finish'] },
+  { id: '3', title: "Gentle Implants", desc: "Computer-guided precision for faster healing. We offer minimally invasive implant solutions that restore both function and confidence.", icon: "Sparkles", image: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&q=80&w=600", size: "sm", color: "bg-emerald-500/20 text-emerald-200", expectations: ['Computer-guided placement', 'Minimally invasive', 'Natural-looking crowns', 'Lifetime durability'] }
 ];
 
 const INITIAL_TECH: TechItem[] = [
