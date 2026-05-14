@@ -2,16 +2,16 @@
 
 import React, { useState, useEffect } from 'react';
 import AdminLayout from '@/components/admin/AdminLayout';
-import { contentService, HeroContent, JourneyStep, AssessmentStep, AssessmentSuccessContent, AboutContent, SectionHeader, FooterContent } from '@/services/contentService';
+import { contentService, HeroContent, JourneyStep, AssessmentStep, AssessmentSuccessContent, AboutContent, SectionHeader, FooterContent, FAQItem } from '@/services/contentService';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { showSuccess } from '@/utils/toast';
-import { Layout, Map, Wand2, Info, Plus, Trash2, Save, Stethoscope, Sparkles, Monitor, MessageSquare, Phone, LayoutPanelTop, CheckCircle2 } from 'lucide-react';
+import { Layout, Map, Wand2, Info, Plus, Trash2, Save, Stethoscope, Sparkles, Monitor, MessageSquare, Phone, LayoutPanelTop, CheckCircle2, HelpCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const SectionManager = () => {
-  const [activeTab, setActiveTab] = useState<'hero' | 'journey' | 'services' | 'results' | 'assessment' | 'tech' | 'about' | 'testimonials' | 'contact' | 'footer'>('hero');
+  const [activeTab, setActiveTab] = useState<'hero' | 'journey' | 'services' | 'results' | 'assessment' | 'tech' | 'about' | 'testimonials' | 'faq' | 'contact' | 'footer'>('hero');
   
   const [hero, setHero] = useState<HeroContent>(contentService.getHero());
   const [journey, setJourney] = useState<JourneyStep[]>(contentService.getJourney());
@@ -22,6 +22,8 @@ const SectionManager = () => {
   const [techHeader, setTechHeader] = useState<SectionHeader>(contentService.getTechHeader());
   const [about, setAbout] = useState<AboutContent>(contentService.getAbout());
   const [testimonialsHeader, setTestimonialsHeader] = useState<SectionHeader>(contentService.getTestimonialsHeader());
+  const [faqsHeader, setFaqsHeader] = useState<SectionHeader>(contentService.getFAQsHeader());
+  const [faqs, setFaqs] = useState<FAQItem[]>(contentService.getFAQs());
   const [contactHeader, setContactHeader] = useState<SectionHeader>(contentService.getContactHeader());
   const [footer, setFooter] = useState<FooterContent>(contentService.getFooter());
 
@@ -37,6 +39,11 @@ const SectionManager = () => {
   const handleSaveTechHeader = () => { contentService.saveTechHeader(techHeader); showSuccess("Technology header updated."); };
   const handleSaveAbout = () => { contentService.saveAbout(about); showSuccess("About section updated."); };
   const handleSaveTestimonialsHeader = () => { contentService.saveTestimonialsHeader(testimonialsHeader); showSuccess("Testimonials header updated."); };
+  const handleSaveFAQs = () => { 
+    contentService.saveFAQsHeader(faqsHeader);
+    contentService.saveFAQs(faqs);
+    showSuccess("FAQ section updated."); 
+  };
   const handleSaveContactHeader = () => { contentService.saveContactHeader(contactHeader); showSuccess("Contact header updated."); };
   const handleSaveFooter = () => { contentService.saveFooter(footer); showSuccess("Footer content updated."); };
 
@@ -58,6 +65,7 @@ const SectionManager = () => {
             { id: 'tech', label: 'Technology', icon: Monitor },
             { id: 'about', label: 'About', icon: Info },
             { id: 'testimonials', label: 'Voices', icon: MessageSquare },
+            { id: 'faq', label: 'FAQ', icon: HelpCircle },
             { id: 'contact', label: 'Contact', icon: Phone },
             { id: 'footer', label: 'Footer', icon: LayoutPanelTop }
           ].map((tab) => (
@@ -173,6 +181,44 @@ const SectionManager = () => {
             </div>
             
             <Button onClick={handleSaveAssessment} className="bg-slate-900 h-12 px-8 rounded-xl"><Save className="mr-2" size={18} /> Save Discovery Settings</Button>
+          </div>
+        )}
+
+        {activeTab === 'faq' && (
+          <div className="space-y-10 animate-in fade-in duration-500">
+            <div className="bg-white p-8 rounded-[32px] border border-slate-200 shadow-sm space-y-8">
+              <div className="grid gap-6">
+                <div className="space-y-2">
+                  <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Section Title</label>
+                  <Input value={faqsHeader.title} onChange={(e) => setFaqsHeader({...faqsHeader, title: e.target.value})} />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Section Subtitle</label>
+                  <Input value={faqsHeader.subtitle} onChange={(e) => setFaqsHeader({...faqsHeader, subtitle: e.target.value})} />
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-6">
+              <div className="flex justify-between items-center">
+                <h3 className="text-xl font-bold text-slate-900">Questions & Answers</h3>
+                <Button onClick={() => setFaqs([...faqs, { id: Math.random().toString(), question: '', answer: '' }])} variant="outline" className="h-10 rounded-xl"><Plus className="mr-2" size={16} /> Add FAQ</Button>
+              </div>
+              {faqs.map((faq, index) => (
+                <div key={faq.id} className="bg-white p-8 rounded-[32px] border border-slate-200 shadow-sm space-y-6">
+                  <div className="flex justify-between items-center">
+                    <h3 className="font-bold text-slate-900">FAQ 0{index + 1}</h3>
+                    <Button variant="ghost" size="sm" className="text-rose-500" onClick={() => setFaqs(faqs.filter(f => f.id !== faq.id))}><Trash2 size={16} /></Button>
+                  </div>
+                  <div className="space-y-4">
+                    <Input value={faq.question} onChange={(e) => { const n = [...faqs]; n[index].question = e.target.value; setFaqs(n); }} placeholder="Question" />
+                    <Textarea value={faq.answer} onChange={(e) => { const n = [...faqs]; n[index].answer = e.target.value; setFaqs(n); }} placeholder="Answer" />
+                  </div>
+                </div>
+              ))}
+            </div>
+            
+            <Button onClick={handleSaveFAQs} className="bg-slate-900 h-12 px-8 rounded-xl"><Save className="mr-2" size={18} /> Save FAQ Section</Button>
           </div>
         )}
 

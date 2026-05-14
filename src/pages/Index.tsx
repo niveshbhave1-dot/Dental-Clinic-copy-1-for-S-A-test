@@ -11,6 +11,7 @@ import SignatureJourney from '@/components/SignatureJourney';
 import TechSection from '@/components/TechSection';
 import About from '@/components/About';
 import Testimonials from '@/components/Testimonials';
+import FAQ from '@/components/FAQ';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import StickyCTA from '@/components/StickyCTA';
@@ -29,6 +30,7 @@ const Index = () => {
         <TechSection />
         <About />
         <Testimonials />
+        <FAQ />
         <Contact />
       </main>
       <Footer />

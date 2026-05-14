@@ -63,6 +63,12 @@ export interface Testimonial {
   image: string;
 }
 
+export interface FAQItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
 export interface FooterContent {
   ctaTitle: string;
   ctaSubtitle: string;
@@ -185,6 +191,12 @@ const INITIAL_TESTIMONIALS: Testimonial[] = [
   { id: '6', name: "Arjun Kapoor", role: "Entrepreneur", text: "Efficient, high-tech, and results that speak for themselves. My smile has never looked better.", rating: 5, image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150&h=150" }
 ];
 
+const INITIAL_FAQS: FAQItem[] = [
+  { id: '1', question: "How long do porcelain veneers last?", answer: "With proper care and regular checkups, porcelain veneers typically last between 10 to 15 years. They are highly durable and resistant to staining." },
+  { id: '2', question: "Is the treatment painful?", answer: "We prioritize patient comfort. Most procedures are performed under local anesthesia, and we offer sedation options for anxious patients. Our goal is a completely pain-free experience." },
+  { id: '3', question: "Do you offer flexible payment plans?", answer: "Yes, we partner with several healthcare financing providers to offer interest-free EMI options, making luxury dentistry accessible." }
+];
+
 const DEFAULT_FOOTER: FooterContent = {
   ctaTitle: "Ready to transform your smile?",
   ctaSubtitle: "Limited Slots Available",
@@ -268,6 +280,8 @@ const KEYS = {
   GALLERY: 'ds_gallery',
   TESTIMONIALS: 'ds_testimonials',
   TESTIMONIALS_HEADER: 'ds_testimonials_header',
+  FAQS: 'ds_faqs',
+  FAQS_HEADER: 'ds_faqs_header',
   CONTACT_HEADER: 'ds_contact_header',
   FOOTER: 'ds_footer'
 };
@@ -367,6 +381,12 @@ export const contentService = {
     const items = contentService.getTestimonials().filter(t => t.id !== id);
     contentService.setData(KEYS.TESTIMONIALS, items);
   },
+
+  // FAQs
+  getFAQsHeader: () => contentService.getData<SectionHeader>(KEYS.FAQS_HEADER, { title: "Common Questions. Clear Answers.", subtitle: "FAQ" }),
+  saveFAQsHeader: (header: SectionHeader) => contentService.setData(KEYS.FAQS_HEADER, header),
+  getFAQs: () => contentService.getData<FAQItem[]>(KEYS.FAQS, INITIAL_FAQS),
+  saveFAQs: (faqs: FAQItem[]) => contentService.setData(KEYS.FAQS, faqs),
 
   // Contact
   getContactHeader: () => contentService.getData<SectionHeader>(KEYS.CONTACT_HEADER, { title: "Your Best Smile. Starts Now.", subtitle: "Secure Your Slot" }),

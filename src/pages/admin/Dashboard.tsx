@@ -4,14 +4,31 @@ import React from 'react';
 import AdminLayout from '@/components/admin/AdminLayout';
 import { contentService } from '@/services/contentService';
 import { Users, Stethoscope, TrendingUp, MessageSquare, Sparkles, Camera, Monitor } from 'lucide-react';
+import { 
+  AreaChart, 
+  Area, 
+  XAxis, 
+  YAxis, 
+  CartesianGrid, 
+  Tooltip, 
+  ResponsiveContainer 
+} from 'recharts';
 
 const Dashboard = () => {
   const leads = contentService.getLeads();
-  const services = contentService.getServices();
   const cases = contentService.getCases();
   const gallery = contentService.getGallery();
   const tech = contentService.getTech();
   const newLeads = leads.filter(l => l.status === 'new').length;
+
+  // Prepare chart data (last 7 days)
+  const chartData = Array.from({ length: 7 }).map((_, i) => {
+    const date = new Date();
+    date.setDate(date.getDate() - (6 - i));
+    const dateStr = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    const count = leads.filter(l => new Date(l.createdAt).toDateString() === date.toDateString()).length;
+    return { name: dateStr, leads: count };
+  });
 
   const stats = [
     { label: 'New Leads', value: newLeads, icon: MessageSquare, color: 'text-amber-600', bg: 'bg-amber-50' },
@@ -23,9 +40,15 @@ const Dashboard = () => {
   return (
     <AdminLayout>
       <div className="space-y-10">
-        <div>
-          <h1 className="text-3xl font-bold text-slate-900">Studio Overview</h1>
-          <p className="text-slate-500">Welcome back. Your studio's digital presence at a glance.</p>
+        <div className="flex justify-between items-end">
+          <div>
+            <h1 className="text-3xl font-bold text-slate-900">Studio Overview</h1>
+            <p className="text-slate-500">Welcome back. Your studio's digital presence at a glance.</p>
+          </div>
+          <div className="flex items-center gap-2 px-4 py-2 bg-emerald-50 text-emerald-600 rounded-xl text-xs font-bold uppercase tracking-widest">
+            <TrendingUp size={14} />
+            Live Updates
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -38,6 +61,56 @@ const Dashboard = () => {
               <p className="text-3xl font-bold text-slate-900">{stat.value}</p>
             </div>
           ))}
+        </div>
+
+        <div className="bg-white p-8 rounded-[40px] border border-slate-100 shadow-sm">
+          <div className="flex items-center justify-between mb-8">
+            <div>
+              <h3 className="text-xl font-bold text-slate-900">Lead Trends</h3>
+              <p className="text-sm text-slate-500">Inquiries received over the last 7 days.</p>
+            </div>
+          </div>
+          <div className="h-[300px] w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <AreaChart data={chartData}>
+                <defs>
+                  <linearGradient id="colorLeads" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#0f172a" stopOpacity={0.1}/>
+                    <stop offset="95%" stopColor="#0f172a" stopOpacity={0}/>
+                  </linearGradient>
+                </defs>
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
+                <XAxis 
+                  dataKey="name" 
+                  axisLine={false} 
+                  tickLine={false} 
+                  tick={{ fill: '#94a3b8', fontSize: 12 }}
+                  dy={10}
+                />
+                <YAxis 
+                  axisLine={false} 
+                  tickLine={false} 
+                  tick={{ fill: '#94a3b8', fontSize: 12 }}
+                />
+                <Tooltip 
+                  contentStyle={{ 
+                    backgroundColor: '#fff', 
+                    borderRadius: '16px', 
+                    border: '1px solid #f1f5f9',
+                    boxShadow: '0 10px 15px -3px rgba(0,0,0,0.1)'
+                  }}
+                />
+                <Area 
+                  type="monotone" 
+                  dataKey="leads" 
+                  stroke="#0f172a" 
+                  strokeWidth={3}
+                  fillOpacity={1} 
+                  fill="url(#colorLeads)" 
+                />
+              </AreaChart>
+            </ResponsiveContainer>
+          </div>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-8">
