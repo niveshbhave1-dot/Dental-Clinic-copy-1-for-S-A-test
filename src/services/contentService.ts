@@ -399,12 +399,12 @@ export const contentService = {
     leads.unshift(newLead);
     contentService.setData(KEYS.LEADS, leads);
   },
-  addDiscoveryLead: (answers: { question: string; answer: string }[]) => {
+  addDiscoveryLead: (contact: { name: string; phone: string }, answers: { question: string; answer: string }[]) => {
     const leads = contentService.getLeads();
     const newLead: Lead = { 
       id: Math.random().toString(36).substr(2, 9), 
-      name: 'Discovery Participant',
-      phone: 'N/A',
+      name: contact.name,
+      phone: contact.phone,
       service: 'Smile Discovery',
       status: 'new', 
       createdAt: new Date().toISOString(),

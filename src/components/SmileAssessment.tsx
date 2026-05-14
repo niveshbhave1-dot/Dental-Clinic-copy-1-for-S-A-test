@@ -2,7 +2,8 @@
 
 import React, { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { CheckCircle2, ArrowRight, Sparkles, Wand2 } from 'lucide-react';
+import { Input } from '@/components/ui/input';
+import { CheckCircle2, ArrowRight, Sparkles, Wand2, User, Phone } from 'lucide-react';
 import { showSuccess } from '@/utils/toast';
 import { contentService, AssessmentStep, AssessmentSuccessContent } from '@/services/contentService';
 
@@ -11,8 +12,10 @@ const SmileAssessment = () => {
   const [successContent, setSuccessContent] = useState<AssessmentSuccessContent | null>(null);
   const [currentStep, setCurrentStep] = useState(0);
   const [isFinished, setIsFinished] = useState(false);
+  const [showContactForm, setShowContactForm] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
   const [answers, setAnswers] = useState<{ question: string; answer: string }[]>([]);
+  const [contact, setContact] = useState({ name: '', phone: '' });
 
   useEffect(() => {
     setSteps(contentService.getAssessment());
@@ -28,18 +31,25 @@ const SmileAssessment = () => {
       if (currentStep < steps.length - 1) {
         setCurrentStep(currentStep + 1);
       } else {
-        contentService.addDiscoveryLead(newAnswers);
-        setIsFinished(true);
-        showSuccess("Discovery complete! We've saved your preferences.");
+        setShowContactForm(true);
       }
       setIsAnimating(false);
     }, 300);
   };
 
+  const handleContactSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    contentService.addDiscoveryLead(contact, answers);
+    setIsFinished(true);
+    showSuccess("Discovery complete! We'll be in touch.");
+  };
+
   const handleReset = () => {
     setIsFinished(false);
+    setShowContactForm(false);
     setCurrentStep(0);
     setAnswers([]);
+    setContact({ name: '', phone: '' });
   };
 
   if (steps.length === 0 || !successContent) return null;
@@ -72,36 +82,79 @@ const SmileAssessment = () => {
             <div className="bg-white/[0.03] backdrop-blur-2xl rounded-[60px] border border-white/10 p-8 lg:p-16 shadow-2xl relative z-10 min-h-[600px] flex flex-col">
               {!isFinished ? (
                 <div className={`flex-1 flex flex-col transition-all duration-500 ${isAnimating ? 'opacity-0 scale-95' : 'opacity-100 scale-100'}`}>
-                  <div className="flex justify-between items-center mb-12">
-                    <div className="space-y-1">
-                      <p className="text-[10px] font-bold text-slate-500 tracking-[0.3em] uppercase">Step 0{currentStep + 1}</p>
-                      <div className="flex gap-1.5">
-                        {steps.map((_, i) => (
-                          <div key={i} className={`h-1 w-10 rounded-full transition-all duration-500 ${i <= currentStep ? 'bg-amber-400' : 'bg-white/10'}`} />
+                  {!showContactForm ? (
+                    <>
+                      <div className="flex justify-between items-center mb-12">
+                        <div className="space-y-1">
+                          <p className="text-[10px] font-bold text-slate-500 tracking-[0.3em] uppercase">Step 0{currentStep + 1}</p>
+                          <div className="flex gap-1.5">
+                            {steps.map((_, i) => (
+                              <div key={i} className={`h-1 w-10 rounded-full transition-all duration-500 ${i <= currentStep ? 'bg-amber-400' : 'bg-white/10'}`} />
+                            ))}
+                            <div className="h-1 w-10 rounded-full bg-white/10" />
+                          </div>
+                        </div>
+                        <Sparkles className="text-amber-400/50" size={20} />
+                      </div>
+                      
+                      <h3 className="text-3xl lg:text-4xl font-bold text-white mb-10 leading-tight">
+                        {steps[currentStep].question}
+                      </h3>
+                      
+                      <div className="grid gap-4 mt-auto">
+                        {steps[currentStep].options.map((option, i) => (
+                          <button 
+                            key={i}
+                            onClick={() => handleNext(option)}
+                            className="w-full text-left p-6 rounded-[24px] bg-white/5 border border-white/5 hover:border-amber-400/50 hover:bg-white/10 transition-all group flex justify-between items-center"
+                          >
+                            <span className="font-medium text-slate-300 group-hover:text-white transition-colors">{option}</span>
+                            <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-amber-400 group-hover:text-slate-950 transition-all">
+                              <ArrowRight size={16} />
+                            </div>
+                          </button>
                         ))}
                       </div>
-                    </div>
-                    <Sparkles className="text-amber-400/50" size={20} />
-                  </div>
-                  
-                  <h3 className="text-3xl lg:text-4xl font-bold text-white mb-10 leading-tight">
-                    {steps[currentStep].question}
-                  </h3>
-                  
-                  <div className="grid gap-4 mt-auto">
-                    {steps[currentStep].options.map((option, i) => (
-                      <button 
-                        key={i}
-                        onClick={() => handleNext(option)}
-                        className="w-full text-left p-6 rounded-[24px] bg-white/5 border border-white/5 hover:border-amber-400/50 hover:bg-white/10 transition-all group flex justify-between items-center"
-                      >
-                        <span className="font-medium text-slate-300 group-hover:text-white transition-colors">{option}</span>
-                        <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-amber-400 group-hover:text-slate-950 transition-all">
-                          <ArrowRight size={16} />
+                    </>
+                  ) : (
+                    <div className="flex-1 flex flex-col">
+                      <div className="mb-12">
+                        <p className="text-[10px] font-bold text-slate-500 tracking-[0.3em] uppercase mb-1">Final Step</p>
+                        <h3 className="text-3xl lg:text-4xl font-bold text-white leading-tight">
+                          Where should we send your results?
+                        </h3>
+                      </div>
+                      
+                      <form onSubmit={handleContactSubmit} className="space-y-6 mt-auto">
+                        <div className="space-y-4">
+                          <div className="relative">
+                            <User className="absolute left-6 top-1/2 -translate-y-1/2 text-slate-500" size={18} />
+                            <Input 
+                              placeholder="Your Name" 
+                              value={contact.name}
+                              onChange={(e) => setContact({...contact, name: e.target.value})}
+                              className="bg-white/5 border-white/10 h-16 rounded-2xl pl-14 text-white focus:bg-white/10 focus:border-amber-400/50 transition-all"
+                              required
+                            />
+                          </div>
+                          <div className="relative">
+                            <Phone className="absolute left-6 top-1/2 -translate-y-1/2 text-slate-500" size={18} />
+                            <Input 
+                              placeholder="Phone Number" 
+                              value={contact.phone}
+                              onChange={(e) => setContact({...contact, phone: e.target.value})}
+                              className="bg-white/5 border-white/10 h-16 rounded-2xl pl-14 text-white focus:bg-white/10 focus:border-amber-400/50 transition-all"
+                              required
+                            />
+                          </div>
                         </div>
-                      </button>
-                    ))}
-                  </div>
+                        <Button type="submit" className="w-full bg-amber-400 text-slate-950 hover:bg-amber-300 h-16 rounded-2xl font-bold text-lg shadow-xl shadow-amber-400/10">
+                          Get My Smile Plan
+                          <ArrowRight className="ml-2" size={20} />
+                        </Button>
+                      </form>
+                    </div>
+                  )}
                 </div>
               ) : (
                 <div className="flex-1 flex flex-col items-center justify-center text-center space-y-8 py-10 animate-in zoom-in-95 duration-700">
