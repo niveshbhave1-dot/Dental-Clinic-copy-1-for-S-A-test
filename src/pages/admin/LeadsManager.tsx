@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import AdminLayout from '@/components/admin/AdminLayout';
 import { contentService, Lead } from '@/services/contentService';
 import { showSuccess } from '@/utils/toast';
-import { Phone, Mail, Calendar, CheckCircle2, Clock } from 'lucide-react';
+import { Phone, Mail, Calendar, CheckCircle2, Clock, Wand2, MessageSquare } from 'lucide-react';
 
 const LeadsManager = () => {
   const [leads, setLeads] = useState<Lead[]>([]);
@@ -25,7 +25,7 @@ const LeadsManager = () => {
         <div className="flex justify-between items-end">
           <div>
             <h1 className="text-3xl font-bold text-slate-900">Leads Inbox</h1>
-            <p className="text-slate-500">Manage patient inquiries and appointment requests.</p>
+            <p className="text-slate-500">Manage patient inquiries, newsletter signups, and discovery results.</p>
           </div>
           <div className="bg-white px-4 py-2 rounded-xl border border-slate-100 text-xs font-bold text-slate-400 uppercase tracking-widest">
             {leads.length} Total Leads
@@ -38,7 +38,12 @@ const LeadsManager = () => {
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
                 <div className="space-y-4 flex-1">
                   <div className="flex items-center gap-4">
-                    <h3 className="text-xl font-bold text-slate-900">{lead.name}</h3>
+                    <div className="flex items-center gap-2">
+                      {lead.type === 'discovery' ? <Wand2 size={18} className="text-amber-500" /> : 
+                       lead.type === 'newsletter' ? <Mail size={18} className="text-blue-500" /> : 
+                       <MessageSquare size={18} className="text-slate-400" />}
+                      <h3 className="text-xl font-bold text-slate-900">{lead.name}</h3>
+                    </div>
                     <span className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest ${
                       lead.status === 'new' ? 'bg-amber-100 text-amber-600' : 
                       lead.status === 'contacted' ? 'bg-blue-100 text-blue-600' : 
@@ -60,13 +65,26 @@ const LeadsManager = () => {
                   </div>
 
                   <div className="p-4 bg-slate-50 rounded-2xl">
-                    <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Requested Service</p>
+                    <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Source / Service</p>
                     <p className="text-slate-900 font-medium">{lead.service}</p>
+                    
                     {lead.message && (
                       <>
                         <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mt-3 mb-1">Message</p>
                         <p className="text-slate-600 text-sm italic">"{lead.message}"</p>
                       </>
+                    )}
+
+                    {lead.answers && lead.answers.length > 0 && (
+                      <div className="mt-4 space-y-3 border-t border-slate-200 pt-4">
+                        <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">Questionnaire Results</p>
+                        {lead.answers.map((ans, i) => (
+                          <div key={i} className="space-y-1">
+                            <p className="text-xs text-slate-500 font-medium">Q: {ans.question}</p>
+                            <p className="text-sm text-slate-900 font-bold">A: {ans.answer}</p>
+                          </div>
+                        ))}
+                      </div>
                     )}
                   </div>
                 </div>

@@ -40,6 +40,12 @@ export interface AssessmentStep {
   options: string[];
 }
 
+export interface AssessmentSuccessContent {
+  title: string;
+  description: string;
+  buttonText: string;
+}
+
 export interface AboutContent {
   title: string;
   subtitle: string;
@@ -99,7 +105,8 @@ export interface Lead {
   message?: string;
   status: 'new' | 'contacted' | 'completed';
   createdAt: string;
-  type?: 'appointment' | 'newsletter';
+  type?: 'appointment' | 'newsletter' | 'discovery';
+  answers?: { question: string; answer: string }[];
 }
 
 export interface CaseStudy {
@@ -154,6 +161,12 @@ const INITIAL_ASSESSMENT: AssessmentStep[] = [
   { id: '2', question: "What is most important to you?", options: ["A natural look", "A bright 'Hollywood' look", "Fixing pain or function", "Speed of treatment"] },
   { id: '3', question: "How can we best help you today?", options: ["I'm ready to book a visit", "I want a price estimate", "I have a few questions first"] }
 ];
+
+const DEFAULT_ASSESSMENT_SUCCESS: AssessmentSuccessContent = {
+  title: "Discovery Complete",
+  description: "We've analyzed your preferences. A patient coordinator will contact you within 24 hours.",
+  buttonText: "Return to Studio"
+};
 
 const DEFAULT_ABOUT: AboutContent = {
   title: "Expert Care. Personal Touch.",
@@ -243,6 +256,7 @@ const KEYS = {
   HERO: 'ds_hero',
   JOURNEY: 'ds_journey',
   ASSESSMENT: 'ds_assessment',
+  ASSESSMENT_SUCCESS: 'ds_assessment_success',
   ABOUT: 'ds_about',
   SERVICES: 'ds_services',
   SERVICES_HEADER: 'ds_services_header',
@@ -283,6 +297,8 @@ export const contentService = {
   // Assessment
   getAssessment: () => contentService.getData<AssessmentStep[]>(KEYS.ASSESSMENT, INITIAL_ASSESSMENT),
   saveAssessment: (steps: AssessmentStep[]) => contentService.setData(KEYS.ASSESSMENT, steps),
+  getAssessmentSuccess: () => contentService.getData<AssessmentSuccessContent>(KEYS.ASSESSMENT_SUCCESS, DEFAULT_ASSESSMENT_SUCCESS),
+  saveAssessmentSuccess: (content: AssessmentSuccessContent) => contentService.setData(KEYS.ASSESSMENT_SUCCESS, content),
 
   // About
   getAbout: () => contentService.getData<AboutContent>(KEYS.ABOUT, DEFAULT_ABOUT),
@@ -379,6 +395,21 @@ export const contentService = {
       status: 'new', 
       createdAt: new Date().toISOString(),
       type: 'newsletter'
+    };
+    leads.unshift(newLead);
+    contentService.setData(KEYS.LEADS, leads);
+  },
+  addDiscoveryLead: (answers: { question: string; answer: string }[]) => {
+    const leads = contentService.getLeads();
+    const newLead: Lead = { 
+      id: Math.random().toString(36).substr(2, 9), 
+      name: 'Discovery Participant',
+      phone: 'N/A',
+      service: 'Smile Discovery',
+      status: 'new', 
+      createdAt: new Date().toISOString(),
+      type: 'discovery',
+      answers
     };
     leads.unshift(newLead);
     contentService.setData(KEYS.LEADS, leads);

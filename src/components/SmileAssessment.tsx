@@ -4,32 +4,45 @@ import React, { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { CheckCircle2, ArrowRight, Sparkles, Wand2 } from 'lucide-react';
 import { showSuccess } from '@/utils/toast';
-import { contentService, AssessmentStep } from '@/services/contentService';
+import { contentService, AssessmentStep, AssessmentSuccessContent } from '@/services/contentService';
 
 const SmileAssessment = () => {
   const [steps, setSteps] = useState<AssessmentStep[]>([]);
+  const [successContent, setSuccessContent] = useState<AssessmentSuccessContent | null>(null);
   const [currentStep, setCurrentStep] = useState(0);
   const [isFinished, setIsFinished] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
+  const [answers, setAnswers] = useState<{ question: string; answer: string }[]>([]);
 
   useEffect(() => {
     setSteps(contentService.getAssessment());
+    setSuccessContent(contentService.getAssessmentSuccess());
   }, []);
 
-  const handleNext = () => {
+  const handleNext = (option: string) => {
+    const newAnswers = [...answers, { question: steps[currentStep].question, answer: option }];
+    setAnswers(newAnswers);
+    
     setIsAnimating(true);
     setTimeout(() => {
       if (currentStep < steps.length - 1) {
         setCurrentStep(currentStep + 1);
       } else {
+        contentService.addDiscoveryLead(newAnswers);
         setIsFinished(true);
-        showSuccess("Thank you! We'll reach out to help you take the next step.");
+        showSuccess("Discovery complete! We've saved your preferences.");
       }
       setIsAnimating(false);
     }, 300);
   };
 
-  if (steps.length === 0) return null;
+  const handleReset = () => {
+    setIsFinished(false);
+    setCurrentStep(0);
+    setAnswers([]);
+  };
+
+  if (steps.length === 0 || !successContent) return null;
 
   return (
     <section className="py-24 md:py-32 bg-slate-950 relative overflow-hidden">
@@ -79,7 +92,7 @@ const SmileAssessment = () => {
                     {steps[currentStep].options.map((option, i) => (
                       <button 
                         key={i}
-                        onClick={handleNext}
+                        onClick={() => handleNext(option)}
                         className="w-full text-left p-6 rounded-[24px] bg-white/5 border border-white/5 hover:border-amber-400/50 hover:bg-white/10 transition-all group flex justify-between items-center"
                       >
                         <span className="font-medium text-slate-300 group-hover:text-white transition-colors">{option}</span>
@@ -96,13 +109,13 @@ const SmileAssessment = () => {
                     <CheckCircle2 size={48} />
                   </div>
                   <div className="space-y-4">
-                    <h3 className="text-4xl font-bold text-white">Discovery Complete</h3>
+                    <h3 className="text-4xl font-bold text-white">{successContent.title}</h3>
                     <p className="text-slate-400 max-w-xs mx-auto leading-relaxed">
-                      We've analyzed your preferences. A patient coordinator will contact you within 24 hours.
+                      {successContent.description}
                     </p>
                   </div>
-                  <Button onClick={() => setIsFinished(false)} className="bg-white text-slate-950 hover:bg-slate-200 rounded-full px-12 h-16 text-lg font-bold">
-                    Return to Studio
+                  <Button onClick={handleReset} className="bg-white text-slate-950 hover:bg-slate-200 rounded-full px-12 h-16 text-lg font-bold">
+                    {successContent.buttonText}
                   </Button>
                 </div>
               )}

@@ -2,12 +2,12 @@
 
 import React, { useState, useEffect } from 'react';
 import AdminLayout from '@/components/admin/AdminLayout';
-import { contentService, HeroContent, JourneyStep, AssessmentStep, AboutContent, SectionHeader, FooterContent } from '@/services/contentService';
+import { contentService, HeroContent, JourneyStep, AssessmentStep, AssessmentSuccessContent, AboutContent, SectionHeader, FooterContent } from '@/services/contentService';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { showSuccess } from '@/utils/toast';
-import { Layout, Map, Wand2, Info, Plus, Trash2, Save, Stethoscope, Sparkles, Monitor, MessageSquare, Phone, LayoutPanelTop, Link as LinkIcon } from 'lucide-react';
+import { Layout, Map, Wand2, Info, Plus, Trash2, Save, Stethoscope, Sparkles, Monitor, MessageSquare, Phone, LayoutPanelTop, CheckCircle2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const SectionManager = () => {
@@ -18,6 +18,7 @@ const SectionManager = () => {
   const [servicesHeader, setServicesHeader] = useState<SectionHeader>(contentService.getServicesHeader());
   const [casesHeader, setCasesHeader] = useState<SectionHeader>(contentService.getCasesHeader());
   const [assessment, setAssessment] = useState<AssessmentStep[]>(contentService.getAssessment());
+  const [assessmentSuccess, setAssessmentSuccess] = useState<AssessmentSuccessContent>(contentService.getAssessmentSuccess());
   const [techHeader, setTechHeader] = useState<SectionHeader>(contentService.getTechHeader());
   const [about, setAbout] = useState<AboutContent>(contentService.getAbout());
   const [testimonialsHeader, setTestimonialsHeader] = useState<SectionHeader>(contentService.getTestimonialsHeader());
@@ -28,7 +29,11 @@ const SectionManager = () => {
   const handleSaveJourney = () => { contentService.saveJourney(journey); showSuccess("Journey steps updated."); };
   const handleSaveServicesHeader = () => { contentService.saveServicesHeader(servicesHeader); showSuccess("Services header updated."); };
   const handleSaveCasesHeader = () => { contentService.saveCasesHeader(casesHeader); showSuccess("Results header updated."); };
-  const handleSaveAssessment = () => { contentService.saveAssessment(assessment); showSuccess("Assessment steps updated."); };
+  const handleSaveAssessment = () => { 
+    contentService.saveAssessment(assessment); 
+    contentService.saveAssessmentSuccess(assessmentSuccess);
+    showSuccess("Assessment updated."); 
+  };
   const handleSaveTechHeader = () => { contentService.saveTechHeader(techHeader); showSuccess("Technology header updated."); };
   const handleSaveAbout = () => { contentService.saveAbout(about); showSuccess("About section updated."); };
   const handleSaveTestimonialsHeader = () => { contentService.saveTestimonialsHeader(testimonialsHeader); showSuccess("Testimonials header updated."); };
@@ -125,6 +130,53 @@ const SectionManager = () => {
           </div>
         )}
 
+        {activeTab === 'assessment' && (
+          <div className="space-y-10 animate-in fade-in duration-500">
+            <div className="bg-white p-8 rounded-[32px] border border-slate-200 shadow-sm space-y-8">
+              <div className="flex items-center gap-3 pb-6 border-b border-slate-100">
+                <CheckCircle2 className="text-emerald-500" size={20} />
+                <h3 className="text-xl font-bold">Success Screen Content</h3>
+              </div>
+              <div className="grid gap-6">
+                <div className="space-y-2">
+                  <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Success Title</label>
+                  <Input value={assessmentSuccess.title} onChange={(e) => setAssessmentSuccess({...assessmentSuccess, title: e.target.value})} />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Success Description</label>
+                  <Textarea value={assessmentSuccess.description} onChange={(e) => setAssessmentSuccess({...assessmentSuccess, description: e.target.value})} />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Button Text</label>
+                  <Input value={assessmentSuccess.buttonText} onChange={(e) => setAssessmentSuccess({...assessmentSuccess, buttonText: e.target.value})} />
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-6">
+              <div className="flex justify-between items-center">
+                <h3 className="text-xl font-bold text-slate-900">Questionnaire Steps</h3>
+                <Button onClick={() => setAssessment([...assessment, { id: Math.random().toString(), question: '', options: [] }])} variant="outline" className="h-10 rounded-xl"><Plus className="mr-2" size={16} /> Add Question</Button>
+              </div>
+              {assessment.map((step, index) => (
+                <div key={step.id} className="bg-white p-8 rounded-[32px] border border-slate-200 shadow-sm space-y-6">
+                  <div className="flex justify-between items-center">
+                    <h3 className="font-bold text-slate-900">Question 0{index + 1}</h3>
+                    <Button variant="ghost" size="sm" className="text-rose-500" onClick={() => setAssessment(assessment.filter(s => s.id !== step.id))}><Trash2 size={16} /></Button>
+                  </div>
+                  <div className="space-y-4">
+                    <Input value={step.question} onChange={(e) => { const n = [...assessment]; n[index].question = e.target.value; setAssessment(n); }} placeholder="Question" />
+                    <Input value={step.options.join(', ')} onChange={(e) => { const n = [...assessment]; n[index].options = e.target.value.split(',').map(o => o.trim()); setAssessment(n); }} placeholder="Options (comma separated)" />
+                  </div>
+                </div>
+              ))}
+            </div>
+            
+            <Button onClick={handleSaveAssessment} className="bg-slate-900 h-12 px-8 rounded-xl"><Save className="mr-2" size={18} /> Save Discovery Settings</Button>
+          </div>
+        )}
+
+        {/* ... rest of the tabs (services, results, tech, about, testimonials, contact, footer) */}
         {activeTab === 'services' && (
           <div className="bg-white p-8 rounded-[32px] border border-slate-200 shadow-sm space-y-8 animate-in fade-in duration-500">
             <div className="grid gap-6">
@@ -154,27 +206,6 @@ const SectionManager = () => {
               </div>
             </div>
             <Button onClick={handleSaveCasesHeader} className="bg-slate-900 h-12 px-8 rounded-xl"><Save className="mr-2" size={18} /> Save Results Header</Button>
-          </div>
-        )}
-
-        {activeTab === 'assessment' && (
-          <div className="space-y-6 animate-in fade-in duration-500">
-            {assessment.map((step, index) => (
-              <div key={step.id} className="bg-white p-8 rounded-[32px] border border-slate-200 shadow-sm space-y-6">
-                <div className="flex justify-between items-center">
-                  <h3 className="font-bold text-slate-900">Question 0{index + 1}</h3>
-                  <Button variant="ghost" size="sm" className="text-rose-500" onClick={() => setAssessment(assessment.filter(s => s.id !== step.id))}><Trash2 size={16} /></Button>
-                </div>
-                <div className="space-y-4">
-                  <Input value={step.question} onChange={(e) => { const n = [...assessment]; n[index].question = e.target.value; setAssessment(n); }} placeholder="Question" />
-                  <Input value={step.options.join(', ')} onChange={(e) => { const n = [...assessment]; n[index].options = e.target.value.split(',').map(o => o.trim()); setAssessment(n); }} placeholder="Options (comma separated)" />
-                </div>
-              </div>
-            ))}
-            <div className="flex gap-4">
-              <Button onClick={() => setAssessment([...assessment, { id: Math.random().toString(), question: '', options: [] }])} variant="outline" className="h-12 rounded-xl"><Plus className="mr-2" size={18} /> Add Question</Button>
-              <Button onClick={handleSaveAssessment} className="bg-slate-900 h-12 px-8 rounded-xl"><Save className="mr-2" size={18} /> Save Assessment</Button>
-            </div>
           </div>
         )}
 
