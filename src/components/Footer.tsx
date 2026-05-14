@@ -41,6 +41,19 @@ const Footer = () => {
 
   if (!settings || !footer) return null;
 
+  const renderCtaTitle = (title: string) => {
+    if (title.toLowerCase().includes('your smile?')) {
+      const main = title.split(/your smile?/i)[0].trim();
+      return (
+        <>
+          <span className="block">{main}</span>
+          <span className="block bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-cyan-300 italic font-serif">your smile?</span>
+        </>
+      );
+    }
+    return title;
+  };
+
   return (
     <footer className="bg-slate-950 text-white pt-24 pb-12 overflow-hidden relative">
       {/* Decorative Background Elements */}
@@ -63,9 +76,7 @@ const Footer = () => {
                 {footer.ctaSubtitle}
               </div>
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-tight">
-                {footer.ctaTitle.split(' ').map((word, i) => 
-                  word.toLowerCase() === 'smile?' ? <span key={i} className="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-cyan-300 italic font-serif">{word} </span> : word + ' '
-                )}
+                {renderCtaTitle(footer.ctaTitle)}
               </h2>
               <p className="text-slate-400 text-base lg:text-lg leading-relaxed max-w-md mx-auto lg:mx-0">
                 {footer.ctaDesc}
@@ -75,7 +86,7 @@ const Footer = () => {
             <div className="relative z-10 flex flex-col items-center lg:items-end gap-4 w-full lg:w-auto">
               <button 
                 onClick={scrollToContact}
-                className="group relative bg-white text-slate-950 w-full sm:w-auto px-10 py-5 rounded-2xl font-bold text-base flex items-center justify-center gap-3 hover:bg-blue-50 transition-all shadow-xl active:scale-95"
+                className="group relative bg-white text-slate-950 w-full sm:w-auto px-10 py-5 rounded-2xl font-bold text-base flex items-center justify-center gap-3 hover:bg-blue-50 transition-all shadow-[0_20px_50px_rgba(255,255,255,0.1)] hover:shadow-[0_20px_60px_rgba(59,130,246,0.2)] active:scale-95 border border-transparent hover:border-blue-200/50"
               >
                 {footer.ctaButtonText}
                 <ArrowRight className="group-hover:translate-x-1 transition-transform" size={18} />
