@@ -6,7 +6,7 @@ import { authService, User } from '@/services/authService';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { showSuccess, showError } from '@/utils/toast';
-import { Plus, Trash2, Shield, UserPlus, Key, ShieldAlert, Mail, User as UserIcon, X, CheckCircle2 } from 'lucide-react';
+import { Plus, Trash2, Shield, UserPlus, Key, ShieldAlert, Mail, User as UserIcon, X, CheckCircle2, Clock } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const UsersManager = () => {
