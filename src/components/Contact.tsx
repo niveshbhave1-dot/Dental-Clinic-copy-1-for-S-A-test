@@ -6,11 +6,12 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Phone, Mail, MapPin, Clock, ArrowRight, Sparkles } from 'lucide-react';
 import { showSuccess } from '@/utils/toast';
-import { contentService, SectionHeader, ClinicSettings } from '@/services/contentService';
+import { contentService, SectionHeader, ClinicSettings, BookingFormContent } from '@/services/contentService';
 
 const Contact = () => {
   const [header, setHeader] = useState<SectionHeader>({ title: '', subtitle: '' });
   const [settings, setSettings] = useState<ClinicSettings | null>(null);
+  const [bookingForm, setBookingForm] = useState<BookingFormContent | null>(null);
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -21,6 +22,7 @@ const Contact = () => {
   useEffect(() => {
     setHeader(contentService.getContactHeader());
     setSettings(contentService.getSettings());
+    setBookingForm(contentService.getBookingForm());
   }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -52,7 +54,7 @@ const Contact = () => {
     return title;
   };
 
-  if (!settings) return null;
+  if (!settings || !bookingForm) return null;
 
   return (
     <section id="contact" className="py-24 md:py-32 bg-white overflow-hidden">
@@ -96,10 +98,10 @@ const Contact = () => {
               <div className="mb-12 space-y-3">
                 <div className="flex items-center gap-2 text-emerald-500">
                   <Sparkles size={16} />
-                  <span className="text-[10px] font-bold tracking-widest uppercase">Priority Booking</span>
+                  <span className="text-[10px] font-bold tracking-widest uppercase">{bookingForm.badge}</span>
                 </div>
-                <h3 className="text-3xl font-bold text-slate-900">Request an Appointment</h3>
-                <p className="text-slate-500 text-sm leading-relaxed">We'll get back to you within 2 hours during business hours to finalize your visit.</p>
+                <h3 className="text-3xl font-bold text-slate-900">{bookingForm.title}</h3>
+                <p className="text-slate-500 text-sm leading-relaxed">{bookingForm.description}</p>
               </div>
 
               <form onSubmit={handleSubmit} className="space-y-8">
@@ -157,7 +159,7 @@ const Contact = () => {
                 </div>
 
                 <Button type="submit" className="w-full bg-slate-900 hover:bg-slate-800 text-white rounded-2xl h-16 text-sm font-bold tracking-widest uppercase transition-all hover:scale-[1.02] active:scale-95 group shadow-xl shadow-slate-200">
-                  Confirm Request
+                  {bookingForm.buttonText}
                   <ArrowRight className="ml-3 group-hover:translate-x-2 transition-transform" size={18} />
                 </Button>
               </form>

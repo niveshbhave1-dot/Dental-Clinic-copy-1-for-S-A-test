@@ -135,6 +135,13 @@ export interface GalleryImage {
   category: string;
 }
 
+export interface BookingFormContent {
+  badge: string;
+  title: string;
+  description: string;
+  buttonText: string;
+}
+
 // Initial Data
 const DEFAULT_SETTINGS: ClinicSettings = {
   name: "The Dental Studio",
@@ -263,6 +270,13 @@ const INITIAL_GALLERY: GalleryImage[] = [
   { id: '4', url: "https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&q=80&w=800", caption: "Digital Imaging Suite", category: "Clinic" }
 ];
 
+const DEFAULT_BOOKING_FORM: BookingFormContent = {
+  badge: "Priority Booking",
+  title: "Request an Appointment",
+  description: "We'll get back to you within 2 hours during business hours to finalize your visit.",
+  buttonText: "Confirm Request"
+};
+
 // Storage Keys
 const KEYS = {
   SETTINGS: 'ds_settings',
@@ -284,6 +298,7 @@ const KEYS = {
   FAQS: 'ds_faqs',
   FAQS_HEADER: 'ds_faqs_header',
   CONTACT_HEADER: 'ds_contact_header',
+  BOOKING_FORM: 'ds_booking_form',
   FOOTER: 'ds_footer'
 };
 
@@ -392,6 +407,8 @@ export const contentService = {
   // Contact
   getContactHeader: () => contentService.getData<SectionHeader>(KEYS.CONTACT_HEADER, { title: "Your Best Smile. Starts Now.", subtitle: "Secure Your Slot" }),
   saveContactHeader: (header: SectionHeader) => contentService.setData(KEYS.CONTACT_HEADER, header),
+  getBookingForm: () => contentService.getData<BookingFormContent>(KEYS.BOOKING_FORM, DEFAULT_BOOKING_FORM),
+  saveBookingForm: (form: BookingFormContent) => contentService.setData(KEYS.BOOKING_FORM, form),
 
   // Footer
   getFooter: () => contentService.getData<FooterContent>(KEYS.FOOTER, DEFAULT_FOOTER),

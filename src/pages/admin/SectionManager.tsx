@@ -2,12 +2,12 @@
 
 import React, { useState, useEffect } from 'react';
 import AdminLayout from '@/components/admin/AdminLayout';
-import { contentService, HeroContent, JourneyStep, AssessmentStep, AssessmentSuccessContent, AboutContent, SectionHeader, FooterContent, FAQItem } from '@/services/contentService';
+import { contentService, HeroContent, JourneyStep, AssessmentStep, AssessmentSuccessContent, AboutContent, SectionHeader, FooterContent, FAQItem, BookingFormContent } from '@/services/contentService';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { showSuccess } from '@/utils/toast';
-import { Layout, Map, Wand2, Info, Plus, Trash2, Save, Stethoscope, Sparkles, Monitor, MessageSquare, Phone, LayoutPanelTop, CheckCircle2, HelpCircle } from 'lucide-react';
+import { Layout, Map, Wand2, Info, Plus, Trash2, Save, Stethoscope, Sparkles, Monitor, MessageSquare, Phone, LayoutPanelTop, CheckCircle2, HelpCircle, FormInput } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const SectionManager = () => {
@@ -25,6 +25,7 @@ const SectionManager = () => {
   const [faqsHeader, setFaqsHeader] = useState<SectionHeader>(contentService.getFAQsHeader());
   const [faqs, setFaqs] = useState<FAQItem[]>(contentService.getFAQs());
   const [contactHeader, setContactHeader] = useState<SectionHeader>(contentService.getContactHeader());
+  const [bookingForm, setBookingForm] = useState<BookingFormContent>(contentService.getBookingForm());
   const [footer, setFooter] = useState<FooterContent>(contentService.getFooter());
 
   const handleSaveHero = () => { contentService.saveHero(hero); showSuccess("Hero section updated."); };
@@ -44,7 +45,11 @@ const SectionManager = () => {
     contentService.saveFAQs(faqs);
     showSuccess("FAQ section updated."); 
   };
-  const handleSaveContactHeader = () => { contentService.saveContactHeader(contactHeader); showSuccess("Contact header updated."); };
+  const handleSaveContact = () => { 
+    contentService.saveContactHeader(contactHeader); 
+    contentService.saveBookingForm(bookingForm);
+    showSuccess("Contact section updated."); 
+  };
   const handleSaveFooter = () => { contentService.saveFooter(footer); showSuccess("Footer content updated."); };
 
   return (
@@ -222,101 +227,51 @@ const SectionManager = () => {
           </div>
         )}
 
-        {/* ... rest of the tabs (services, results, tech, about, testimonials, contact, footer) */}
-        {activeTab === 'services' && (
-          <div className="bg-white p-8 rounded-[32px] border border-slate-200 shadow-sm space-y-8 animate-in fade-in duration-500">
-            <div className="grid gap-6">
-              <div className="space-y-2">
-                <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Section Title</label>
-                <Input value={servicesHeader.title} onChange={(e) => setServicesHeader({...servicesHeader, title: e.target.value})} />
-              </div>
-              <div className="space-y-2">
-                <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Section Subtitle</label>
-                <Input value={servicesHeader.subtitle} onChange={(e) => setServicesHeader({...servicesHeader, subtitle: e.target.value})} />
-              </div>
-            </div>
-            <Button onClick={handleSaveServicesHeader} className="bg-slate-900 h-12 px-8 rounded-xl"><Save className="mr-2" size={18} /> Save Services Header</Button>
-          </div>
-        )}
-
-        {activeTab === 'results' && (
-          <div className="bg-white p-8 rounded-[32px] border border-slate-200 shadow-sm space-y-8 animate-in fade-in duration-500">
-            <div className="grid gap-6">
-              <div className="space-y-2">
-                <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Section Title</label>
-                <Input value={casesHeader.title} onChange={(e) => setCasesHeader({...casesHeader, title: e.target.value})} />
-              </div>
-              <div className="space-y-2">
-                <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Section Subtitle</label>
-                <Input value={casesHeader.subtitle} onChange={(e) => setCasesHeader({...casesHeader, subtitle: e.target.value})} />
-              </div>
-            </div>
-            <Button onClick={handleSaveCasesHeader} className="bg-slate-900 h-12 px-8 rounded-xl"><Save className="mr-2" size={18} /> Save Results Header</Button>
-          </div>
-        )}
-
-        {activeTab === 'tech' && (
-          <div className="bg-white p-8 rounded-[32px] border border-slate-200 shadow-sm space-y-8 animate-in fade-in duration-500">
-            <div className="grid gap-6">
-              <div className="space-y-2">
-                <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Section Title</label>
-                <Input value={techHeader.title} onChange={(e) => setTechHeader({...techHeader, title: e.target.value})} />
-              </div>
-              <div className="space-y-2">
-                <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Section Subtitle</label>
-                <Input value={techHeader.subtitle} onChange={(e) => setTechHeader({...techHeader, subtitle: e.target.value})} />
-              </div>
-            </div>
-            <Button onClick={handleSaveTechHeader} className="bg-slate-900 h-12 px-8 rounded-xl"><Save className="mr-2" size={18} /> Save Tech Header</Button>
-          </div>
-        )}
-
-        {activeTab === 'about' && (
-          <div className="bg-white p-8 rounded-[32px] border border-slate-200 shadow-sm space-y-8 animate-in fade-in duration-500">
-            <div className="grid gap-6">
-              <div className="grid sm:grid-cols-2 gap-6">
-                <Input value={about.title} onChange={(e) => setAbout({...about, title: e.target.value})} placeholder="Title" />
-                <Input value={about.subtitle} onChange={(e) => setAbout({...about, subtitle: e.target.value})} placeholder="Subtitle" />
-              </div>
-              <Textarea value={about.description} onChange={(e) => setAbout({...about, description: e.target.value})} placeholder="Description" />
-              <div className="grid sm:grid-cols-2 gap-6">
-                <Textarea value={about.quote} onChange={(e) => setAbout({...about, quote: e.target.value})} placeholder="Quote" />
-                <Input value={about.quoteAuthor} onChange={(e) => setAbout({...about, quoteAuthor: e.target.value})} placeholder="Quote Author" />
-              </div>
-            </div>
-            <Button onClick={handleSaveAbout} className="bg-slate-900 h-12 px-8 rounded-xl"><Save className="mr-2" size={18} /> Save About</Button>
-          </div>
-        )}
-
-        {activeTab === 'testimonials' && (
-          <div className="bg-white p-8 rounded-[32px] border border-slate-200 shadow-sm space-y-8 animate-in fade-in duration-500">
-            <div className="grid gap-6">
-              <div className="space-y-2">
-                <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Section Title</label>
-                <Input value={testimonialsHeader.title} onChange={(e) => setTestimonialsHeader({...testimonialsHeader, title: e.target.value})} />
-              </div>
-              <div className="space-y-2">
-                <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Section Subtitle</label>
-                <Input value={testimonialsHeader.subtitle} onChange={(e) => setTestimonialsHeader({...testimonialsHeader, subtitle: e.target.value})} />
-              </div>
-            </div>
-            <Button onClick={handleSaveTestimonialsHeader} className="bg-slate-900 h-12 px-8 rounded-xl"><Save className="mr-2" size={18} /> Save Testimonials Header</Button>
-          </div>
-        )}
-
         {activeTab === 'contact' && (
-          <div className="bg-white p-8 rounded-[32px] border border-slate-200 shadow-sm space-y-8 animate-in fade-in duration-500">
-            <div className="grid gap-6">
-              <div className="space-y-2">
-                <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Section Title</label>
-                <Input value={contactHeader.title} onChange={(e) => setContactHeader({...contactHeader, title: e.target.value})} />
+          <div className="space-y-10 animate-in fade-in duration-500">
+            <div className="bg-white p-8 rounded-[32px] border border-slate-200 shadow-sm space-y-8">
+              <div className="flex items-center gap-3 pb-6 border-b border-slate-100">
+                <Phone className="text-slate-400" size={20} />
+                <h3 className="text-xl font-bold">Section Header</h3>
               </div>
-              <div className="space-y-2">
-                <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Section Subtitle</label>
-                <Input value={contactHeader.subtitle} onChange={(e) => setContactHeader({...contactHeader, subtitle: e.target.value})} />
+              <div className="grid gap-6">
+                <div className="space-y-2">
+                  <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Section Title</label>
+                  <Input value={contactHeader.title} onChange={(e) => setContactHeader({...contactHeader, title: e.target.value})} />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Section Subtitle</label>
+                  <Input value={contactHeader.subtitle} onChange={(e) => setContactHeader({...contactHeader, subtitle: e.target.value})} />
+                </div>
               </div>
             </div>
-            <Button onClick={handleSaveContactHeader} className="bg-slate-900 h-12 px-8 rounded-xl"><Save className="mr-2" size={18} /> Save Contact Header</Button>
+
+            <div className="bg-white p-8 rounded-[32px] border border-slate-200 shadow-sm space-y-8">
+              <div className="flex items-center gap-3 pb-6 border-b border-slate-100">
+                <FormInput className="text-slate-400" size={20} />
+                <h3 className="text-xl font-bold">Appointment Booking Form</h3>
+              </div>
+              <div className="grid gap-6">
+                <div className="space-y-2">
+                  <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Form Badge Text</label>
+                  <Input value={bookingForm.badge} onChange={(e) => setBookingForm({...bookingForm, badge: e.target.value})} />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Form Title</label>
+                  <Input value={bookingForm.title} onChange={(e) => setBookingForm({...bookingForm, title: e.target.value})} />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Form Description</label>
+                  <Textarea value={bookingForm.description} onChange={(e) => setBookingForm({...bookingForm, description: e.target.value})} />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Submit Button Text</label>
+                  <Input value={bookingForm.buttonText} onChange={(e) => setBookingForm({...bookingForm, buttonText: e.target.value})} />
+                </div>
+              </div>
+            </div>
+
+            <Button onClick={handleSaveContact} className="bg-slate-900 h-12 px-8 rounded-xl"><Save className="mr-2" size={18} /> Save Contact Section</Button>
           </div>
         )}
 
