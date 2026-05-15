@@ -2,12 +2,14 @@
 
 import React, { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Play } from 'lucide-react';
+import { ArrowRight, Play, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { contentService, HeroContent } from '@/services/contentService';
+import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
 
 const Hero = () => {
   const [hero, setHero] = useState<HeroContent | null>(null);
+  const [isVideoOpen, setIsVideoOpen] = useState(false);
 
   useEffect(() => {
     setHero(contentService.getHero());
@@ -15,8 +17,13 @@ const Hero = () => {
 
   if (!hero) return null;
 
+  const getYouTubeId = (url: string) => {
+    const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
+    const match = url.match(regExp);
+    return (match && match[2].length === 11) ? match[2] : null;
+  };
+
   const renderTitle = (title: string) => {
-    // Split by dot for the "A Smile That. Feels Like You." pattern
     const parts = title.split('.');
     if (parts.length > 1 && parts[1].trim()) {
       return (
@@ -27,7 +34,6 @@ const Hero = () => {
       );
     }
     
-    // Fallback: Split at a logical point for "A smile that feels like you"
     if (title.toLowerCase().includes('feels like you')) {
       const main = title.split(/feels like you/i)[0];
       return (
@@ -108,10 +114,29 @@ const Hero = () => {
             <div className="relative aspect-[4/5] rounded-[40px] overflow-hidden shadow-2xl z-10">
               <img src={hero.image} alt="Natural Smile Transformation" className="w-full h-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent" />
-              <button className="absolute inset-0 m-auto w-20 h-20 bg-white/20 backdrop-blur-md border border-white/30 rounded-full flex items-center justify-center text-white hover:scale-110 transition-transform group">
-                <Play className="fill-white ml-1" />
-              </button>
+              
+              {hero.hasVideo && (
+                <Dialog open={isVideoOpen} onOpenChange={setIsVideoOpen}>
+                  <DialogTrigger asChild>
+                    <button className="absolute inset-0 m-auto w-20 h-20 bg-white/20 backdrop-blur-md border border-white/30 rounded-full flex items-center justify-center text-white hover:scale-110 transition-transform group z-20">
+                      <Play className="fill-white ml-1" />
+                    </button>
+                  </DialogTrigger>
+                  <DialogContent className="max-w-5xl p-0 bg-black border-none overflow-hidden aspect-video">
+                    <iframe
+                      width="100%"
+                      height="100%"
+                      src={`https://www.youtube.com/embed/${getYouTubeId(hero.videoUrl)}?autoplay=1`}
+                      title="YouTube video player"
+                      frameBorder="0"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                    ></iframe>
+                  </DialogContent>
+                </Dialog>
+              )}
             </div>
+            
             <div className="absolute -bottom-8 left-4 lg:-left-12 bg-white p-6 rounded-3xl shadow-xl border border-slate-50 z-20 max-w-[240px] animate-in slide-in-from-bottom-4 duration-1000 delay-500">
               <div className="flex items-center gap-3 mb-3">
                 <div className="w-10 h-10 rounded-full bg-emerald-50 flex items-center justify-center text-emerald-600">

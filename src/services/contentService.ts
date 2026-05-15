@@ -25,6 +25,8 @@ export interface HeroContent {
   image: string;
   ctaText: string;
   secondaryCtaText: string;
+  hasVideo: boolean;
+  videoUrl: string;
 }
 
 export interface JourneyStep {
@@ -161,7 +163,9 @@ const DEFAULT_HERO: HeroContent = {
   subtitle: "Expert cosmetic dentistry designed to enhance your natural beauty. We focus on texture, light, and personality.",
   image: "https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&q=80&w=800",
   ctaText: "Book Consultation",
-  secondaryCtaText: "View Gallery"
+  secondaryCtaText: "View Gallery",
+  hasVideo: true,
+  videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
 };
 
 const INITIAL_JOURNEY: JourneyStep[] = [

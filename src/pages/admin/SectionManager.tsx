@@ -6,8 +6,10 @@ import { contentService, HeroContent, JourneyStep, AssessmentStep, AssessmentSuc
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
+import { Switch } from '@/components/ui/switch';
+import { Label } from '@/components/ui/label';
 import { showSuccess } from '@/utils/toast';
-import { Layout, Map, Wand2, Info, Plus, Trash2, Save, Stethoscope, Sparkles, Monitor, MessageSquare, Phone, LayoutPanelTop, CheckCircle2, HelpCircle, FormInput } from 'lucide-react';
+import { Layout, Map, Wand2, Info, Plus, Trash2, Save, Stethoscope, Sparkles, Monitor, MessageSquare, Phone, LayoutPanelTop, CheckCircle2, HelpCircle, FormInput, Video, Image as ImageIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const SectionManager = () => {
@@ -91,28 +93,62 @@ const SectionManager = () => {
 
         {activeTab === 'hero' && (
           <div className="bg-white p-8 rounded-[32px] border border-slate-200 shadow-sm space-y-8 animate-in fade-in duration-500">
-            <div className="grid gap-6">
-              <div className="space-y-2">
-                <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Main Title</label>
-                <Input value={hero.title} onChange={(e) => setHero({...hero, title: e.target.value})} />
-              </div>
-              <div className="space-y-2">
-                <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Subtitle</label>
-                <Textarea value={hero.subtitle} onChange={(e) => setHero({...hero, subtitle: e.target.value})} />
-              </div>
-              <div className="grid sm:grid-cols-2 gap-6">
-                <div className="space-y-2">
-                  <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Primary CTA</label>
-                  <Input value={hero.ctaText} onChange={(e) => setHero({...hero, ctaText: e.target.value})} />
+            <div className="grid gap-8">
+              <div className="space-y-6">
+                <div className="flex items-center justify-between p-6 bg-slate-50 rounded-2xl border border-slate-100">
+                  <div className="flex items-center gap-4">
+                    <div className={cn("w-12 h-12 rounded-xl flex items-center justify-center", hero.hasVideo ? "bg-slate-900 text-white" : "bg-white text-slate-400 border border-slate-200")}>
+                      {hero.hasVideo ? <Video size={24} /> : <ImageIcon size={24} />}
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-slate-900">Hero Media Mode</h4>
+                      <p className="text-xs text-slate-500">{hero.hasVideo ? "Video with cover image" : "Static image only"}</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center space-x-3">
+                    <Label htmlFor="hero-video-toggle" className="text-xs font-bold uppercase tracking-widest text-slate-500">Enable Video</Label>
+                    <Switch 
+                      id="hero-video-toggle" 
+                      checked={hero.hasVideo} 
+                      onCheckedChange={(checked) => setHero({...hero, hasVideo: checked})} 
+                    />
+                  </div>
                 </div>
-                <div className="space-y-2">
-                  <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Secondary CTA</label>
-                  <Input value={hero.secondaryCtaText} onChange={(e) => setHero({...hero, secondaryCtaText: e.target.value})} />
+
+                <div className="grid sm:grid-cols-2 gap-6">
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Main Title</label>
+                    <Input value={hero.title} onChange={(e) => setHero({...hero, title: e.target.value})} />
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Subtitle</label>
+                    <Textarea value={hero.subtitle} onChange={(e) => setHero({...hero, subtitle: e.target.value})} />
+                  </div>
                 </div>
-              </div>
-              <div className="space-y-2">
-                <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Hero Image URL</label>
-                <Input value={hero.image} onChange={(e) => setHero({...hero, image: e.target.value})} />
+
+                <div className="grid sm:grid-cols-2 gap-6">
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Primary CTA</label>
+                    <Input value={hero.ctaText} onChange={(e) => setHero({...hero, ctaText: e.target.value})} />
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Secondary CTA</label>
+                    <Input value={hero.secondaryCtaText} onChange={(e) => setHero({...hero, secondaryCtaText: e.target.value})} />
+                  </div>
+                </div>
+
+                <div className="grid sm:grid-cols-2 gap-6">
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">{hero.hasVideo ? "Video Cover Image URL" : "Hero Image URL"}</label>
+                    <Input value={hero.image} onChange={(e) => setHero({...hero, image: e.target.value})} />
+                  </div>
+                  {hero.hasVideo && (
+                    <div className="space-y-2">
+                      <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">YouTube Video URL</label>
+                      <Input value={hero.videoUrl} onChange={(e) => setHero({...hero, videoUrl: e.target.value})} placeholder="https://www.youtube.com/watch?v=..." />
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
             <Button onClick={handleSaveHero} className="bg-slate-900 h-12 px-8 rounded-xl"><Save className="mr-2" size={18} /> Save Hero</Button>
