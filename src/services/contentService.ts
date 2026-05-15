@@ -511,6 +511,14 @@ export const contentService = {
     const index = leads.findIndex(l => l.id === id);
     if (index > -1) { leads[index].status = status; contentService.setData(KEYS.LEADS, leads); }
   },
+  deleteLead: (id: string) => {
+    const leads = contentService.getLeads().filter(l => l.id !== id);
+    contentService.setData(KEYS.LEADS, leads);
+  },
+  deleteLeads: (ids: string[]) => {
+    const leads = contentService.getLeads().filter(l => !ids.includes(l.id));
+    contentService.setData(KEYS.LEADS, leads);
+  },
 
   // Gallery
   getGallery: () => contentService.getData<GalleryImage[]>(KEYS.GALLERY, INITIAL_GALLERY),
