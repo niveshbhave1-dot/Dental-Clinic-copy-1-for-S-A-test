@@ -55,7 +55,7 @@ const SmileAssessment = () => {
   if (steps.length === 0 || !successContent) return null;
 
   return (
-    <section className="py-24 md:py-32 bg-slate-950 relative overflow-hidden">
+    <section id="discovery" className="py-24 md:py-32 bg-slate-950 relative overflow-hidden">
       <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-blue-500/10 rounded-full blur-[120px] -z-10" />
       <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-emerald-500/10 rounded-full blur-[120px] -z-10" />
 

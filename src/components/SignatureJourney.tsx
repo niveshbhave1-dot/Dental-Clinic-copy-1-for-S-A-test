@@ -24,7 +24,7 @@ const SignatureJourney = () => {
   if (!cta) return null;
 
   return (
-    <section className="py-20 md:py-32 bg-white relative overflow-hidden">
+    <section id="journey" className="py-20 md:py-32 bg-white relative overflow-hidden">
       {/* Background Accents */}
       <div className="absolute top-0 right-0 w-1/3 h-1/3 bg-slate-50 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2 opacity-60" />
       <div className="absolute bottom-0 left-0 w-1/4 h-1/4 bg-blue-50/50 rounded-full blur-[100px] translate-y-1/2 -translate-x-1/2 opacity-40" />

@@ -38,7 +38,7 @@ const FAQ = () => {
   };
 
   return (
-    <section className="py-24 md:py-32 bg-white">
+    <section id="faq" className="py-24 md:py-32 bg-white">
       <div className="max-w-4xl mx-auto px-6 md:px-20">
         <div className="text-center mb-16 space-y-6">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-50 text-slate-400 text-[10px] font-bold tracking-[0.2em] uppercase border border-slate-100">

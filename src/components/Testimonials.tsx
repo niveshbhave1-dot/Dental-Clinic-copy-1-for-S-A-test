@@ -38,7 +38,7 @@ const Testimonials = () => {
   };
 
   return (
-    <section className="py-24 md:py-32 bg-[#FAF9F6] relative overflow-hidden">
+    <section id="testimonials" className="py-24 md:py-32 bg-[#FAF9F6] relative overflow-hidden">
       <div className="w-full mx-auto px-6 md:px-20 relative z-10">
         <div className="flex flex-col items-center text-center mb-16 space-y-6">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white shadow-sm border border-slate-100">

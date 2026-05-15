@@ -41,7 +41,7 @@ const TechSection = () => {
   };
 
   return (
-    <section className="py-24 md:py-32 bg-white relative overflow-hidden">
+    <section id="tech" className="py-24 md:py-32 bg-white relative overflow-hidden">
       <div className="absolute top-0 right-0 w-1/2 h-full bg-slate-50/50 -z-10 rounded-l-[100px]" />
       <div className="max-w-[1440px] mx-auto px-6 md:px-20">
         <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">

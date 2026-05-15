@@ -9,7 +9,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import { showSuccess } from '@/utils/toast';
-import { Layout, Map, Wand2, Info, Plus, Trash2, Save, Stethoscope, Sparkles, Monitor, MessageSquare, Phone, LayoutPanelTop, CheckCircle2, HelpCircle, FormInput, Video, Image as ImageIcon } from 'lucide-react';
+import { Layout, Map, Wand2, Info, Plus, Trash2, Save, Stethoscope, Sparkles, Monitor, MessageSquare, Phone, LayoutPanelTop, CheckCircle2, HelpCircle, FormInput, Video, Image as ImageIcon, Copy, Share2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const SectionManager = () => {
@@ -59,6 +59,37 @@ const SectionManager = () => {
   };
   const handleSaveFooter = () => { contentService.saveFooter(footer); showSuccess("Footer content updated."); };
 
+  const copySectionLink = (id: string) => {
+    const url = `${window.location.origin}/#${id}`;
+    navigator.clipboard.writeText(url);
+    showSuccess("Section link copied to clipboard!");
+  };
+
+  const ShareLinkBox = ({ id }: { id: string }) => (
+    <div className="mb-8 p-6 bg-slate-900 rounded-[24px] text-white flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div className="flex items-center gap-4">
+        <div className="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center">
+          <Share2 size={20} className="text-blue-400" />
+        </div>
+        <div>
+          <h4 className="font-bold text-sm">Direct Section Link</h4>
+          <p className="text-xs text-slate-400">Share this link to send users directly to this section.</p>
+        </div>
+      </div>
+      <div className="flex items-center gap-2 w-full sm:w-auto">
+        <div className="flex-1 sm:w-64 bg-white/5 border border-white/10 rounded-xl px-4 py-2 text-xs font-mono text-slate-300 truncate">
+          {window.location.origin}/#{id}
+        </div>
+        <Button 
+          onClick={() => copySectionLink(id)}
+          className="bg-white text-slate-900 hover:bg-slate-100 h-10 px-4 rounded-xl shrink-0"
+        >
+          <Copy size={16} className="mr-2" /> Copy
+        </Button>
+      </div>
+    </div>
+  );
+
   return (
     <AdminLayout>
       <div className="space-y-10">
@@ -97,71 +128,75 @@ const SectionManager = () => {
         </div>
 
         {activeTab === 'hero' && (
-          <div className="bg-white p-8 rounded-[32px] border border-slate-200 shadow-sm space-y-8 animate-in fade-in duration-500">
-            <div className="grid gap-8">
-              <div className="space-y-6">
-                <div className="flex items-center justify-between p-6 bg-slate-50 rounded-2xl border border-slate-100">
-                  <div className="flex items-center gap-4">
-                    <div className={cn("w-12 h-12 rounded-xl flex items-center justify-center", hero.hasVideo ? "bg-slate-900 text-white" : "bg-white text-slate-400 border border-slate-200")}>
-                      {hero.hasVideo ? <Video size={24} /> : <ImageIcon size={24} />}
+          <div className="animate-in fade-in duration-500">
+            <ShareLinkBox id="hero" />
+            <div className="bg-white p-8 rounded-[32px] border border-slate-200 shadow-sm space-y-8">
+              <div className="grid gap-8">
+                <div className="space-y-6">
+                  <div className="flex items-center justify-between p-6 bg-slate-50 rounded-2xl border border-slate-100">
+                    <div className="flex items-center gap-4">
+                      <div className={cn("w-12 h-12 rounded-xl flex items-center justify-center", hero.hasVideo ? "bg-slate-900 text-white" : "bg-white text-slate-400 border border-slate-200")}>
+                        {hero.hasVideo ? <Video size={24} /> : <ImageIcon size={24} />}
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-slate-900">Hero Media Mode</h4>
+                        <p className="text-xs text-slate-500">{hero.hasVideo ? "Video with cover image" : "Static image only"}</p>
+                      </div>
                     </div>
-                    <div>
-                      <h4 className="font-bold text-slate-900">Hero Media Mode</h4>
-                      <p className="text-xs text-slate-500">{hero.hasVideo ? "Video with cover image" : "Static image only"}</p>
+                    <div className="flex items-center space-x-3">
+                      <Label htmlFor="hero-video-toggle" className="text-xs font-bold uppercase tracking-widest text-slate-500">Enable Video</Label>
+                      <Switch 
+                        id="hero-video-toggle" 
+                        checked={hero.hasVideo} 
+                        onCheckedChange={(checked) => setHero({...hero, hasVideo: checked})} 
+                      />
                     </div>
                   </div>
-                  <div className="flex items-center space-x-3">
-                    <Label htmlFor="hero-video-toggle" className="text-xs font-bold uppercase tracking-widest text-slate-500">Enable Video</Label>
-                    <Switch 
-                      id="hero-video-toggle" 
-                      checked={hero.hasVideo} 
-                      onCheckedChange={(checked) => setHero({...hero, hasVideo: checked})} 
-                    />
-                  </div>
-                </div>
 
-                <div className="grid sm:grid-cols-2 gap-6">
-                  <div className="space-y-2">
-                    <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Main Title</label>
-                    <Input value={hero.title} onChange={(e) => setHero({...hero, title: e.target.value})} />
-                  </div>
-                  <div className="space-y-2">
-                    <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Subtitle</label>
-                    <Textarea value={hero.subtitle} onChange={(e) => setHero({...hero, subtitle: e.target.value})} />
-                  </div>
-                </div>
-
-                <div className="grid sm:grid-cols-2 gap-6">
-                  <div className="space-y-2">
-                    <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Primary CTA</label>
-                    <Input value={hero.ctaText} onChange={(e) => setHero({...hero, ctaText: e.target.value})} />
-                  </div>
-                  <div className="space-y-2">
-                    <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Secondary CTA</label>
-                    <Input value={hero.secondaryCtaText} onChange={(e) => setHero({...hero, secondaryCtaText: e.target.value})} />
-                  </div>
-                </div>
-
-                <div className="grid sm:grid-cols-2 gap-6">
-                  <div className="space-y-2">
-                    <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">{hero.hasVideo ? "Video Cover Image URL" : "Hero Image URL"}</label>
-                    <Input value={hero.image} onChange={(e) => setHero({...hero, image: e.target.value})} />
-                  </div>
-                  {hero.hasVideo && (
+                  <div className="grid sm:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                      <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">YouTube Video URL</label>
-                      <Input value={hero.videoUrl} onChange={(e) => setHero({...hero, videoUrl: e.target.value})} placeholder="https://www.youtube.com/watch?v=..." />
+                      <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Main Title</label>
+                      <Input value={hero.title} onChange={(e) => setHero({...hero, title: e.target.value})} />
                     </div>
-                  )}
+                    <div className="space-y-2">
+                      <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Subtitle</label>
+                      <Textarea value={hero.subtitle} onChange={(e) => setHero({...hero, subtitle: e.target.value})} />
+                    </div>
+                  </div>
+
+                  <div className="grid sm:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Primary CTA</label>
+                      <Input value={hero.ctaText} onChange={(e) => setHero({...hero, ctaText: e.target.value})} />
+                    </div>
+                    <div className="space-y-2">
+                      <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Secondary CTA</label>
+                      <Input value={hero.secondaryCtaText} onChange={(e) => setHero({...hero, secondaryCtaText: e.target.value})} />
+                    </div>
+                  </div>
+
+                  <div className="grid sm:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">{hero.hasVideo ? "Video Cover Image URL" : "Hero Image URL"}</label>
+                      <Input value={hero.image} onChange={(e) => setHero({...hero, image: e.target.value})} />
+                    </div>
+                    {hero.hasVideo && (
+                      <div className="space-y-2">
+                        <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">YouTube Video URL</label>
+                        <Input value={hero.videoUrl} onChange={(e) => setHero({...hero, videoUrl: e.target.value})} placeholder="https://www.youtube.com/watch?v=..." />
+                      </div>
+                    )}
+                  </div>
                 </div>
               </div>
+              <Button onClick={handleSaveHero} className="bg-slate-900 h-12 px-8 rounded-xl"><Save className="mr-2" size={18} /> Save Hero</Button>
             </div>
-            <Button onClick={handleSaveHero} className="bg-slate-900 h-12 px-8 rounded-xl"><Save className="mr-2" size={18} /> Save Hero</Button>
           </div>
         )}
 
         {activeTab === 'journey' && (
           <div className="space-y-10 animate-in fade-in duration-500">
+            <ShareLinkBox id="journey" />
             <div className="bg-white p-8 rounded-[32px] border border-slate-200 shadow-sm space-y-8">
               <div className="flex items-center gap-3 pb-6 border-b border-slate-100">
                 <Sparkles className="text-slate-400" size={20} />
@@ -215,8 +250,47 @@ const SectionManager = () => {
           </div>
         )}
 
+        {activeTab === 'services' && (
+          <div className="space-y-10 animate-in fade-in duration-500">
+            <ShareLinkBox id="services" />
+            <div className="bg-white p-8 rounded-[32px] border border-slate-200 shadow-sm space-y-8">
+              <div className="grid gap-6">
+                <div className="space-y-2">
+                  <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Section Title</label>
+                  <Input value={servicesHeader.title} onChange={(e) => setServicesHeader({...servicesHeader, title: e.target.value})} />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Section Subtitle</label>
+                  <Input value={servicesHeader.subtitle} onChange={(e) => setServicesHeader({...servicesHeader, subtitle: e.target.value})} />
+                </div>
+              </div>
+              <Button onClick={handleSaveServicesHeader} className="bg-slate-900 h-12 px-8 rounded-xl"><Save className="mr-2" size={18} /> Save Services Header</Button>
+            </div>
+          </div>
+        )}
+
+        {activeTab === 'results' && (
+          <div className="space-y-10 animate-in fade-in duration-500">
+            <ShareLinkBox id="results" />
+            <div className="bg-white p-8 rounded-[32px] border border-slate-200 shadow-sm space-y-8">
+              <div className="grid gap-6">
+                <div className="space-y-2">
+                  <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Section Title</label>
+                  <Input value={casesHeader.title} onChange={(e) => setCasesHeader({...casesHeader, title: e.target.value})} />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Section Subtitle</label>
+                  <Input value={casesHeader.subtitle} onChange={(e) => setCasesHeader({...casesHeader, subtitle: e.target.value})} />
+                </div>
+              </div>
+              <Button onClick={handleSaveCasesHeader} className="bg-slate-900 h-12 px-8 rounded-xl"><Save className="mr-2" size={18} /> Save Results Header</Button>
+            </div>
+          </div>
+        )}
+
         {activeTab === 'assessment' && (
           <div className="space-y-10 animate-in fade-in duration-500">
+            <ShareLinkBox id="discovery" />
             <div className="bg-white p-8 rounded-[32px] border border-slate-200 shadow-sm space-y-8">
               <div className="flex items-center gap-3 pb-6 border-b border-slate-100">
                 <CheckCircle2 className="text-emerald-500" size={20} />
@@ -261,8 +335,82 @@ const SectionManager = () => {
           </div>
         )}
 
+        {activeTab === 'tech' && (
+          <div className="space-y-10 animate-in fade-in duration-500">
+            <ShareLinkBox id="tech" />
+            <div className="bg-white p-8 rounded-[32px] border border-slate-200 shadow-sm space-y-8">
+              <div className="grid gap-6">
+                <div className="space-y-2">
+                  <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Section Title</label>
+                  <Input value={techHeader.title} onChange={(e) => setTechHeader({...techHeader, title: e.target.value})} />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Section Subtitle</label>
+                  <Input value={techHeader.subtitle} onChange={(e) => setTechHeader({...techHeader, subtitle: e.target.value})} />
+                </div>
+              </div>
+              <Button onClick={handleSaveTechHeader} className="bg-slate-900 h-12 px-8 rounded-xl"><Save className="mr-2" size={18} /> Save Technology Header</Button>
+            </div>
+          </div>
+        )}
+
+        {activeTab === 'about' && (
+          <div className="space-y-10 animate-in fade-in duration-500">
+            <ShareLinkBox id="the-clinic" />
+            <div className="bg-white p-8 rounded-[32px] border border-slate-200 shadow-sm space-y-8">
+              <div className="grid gap-6">
+                <div className="grid sm:grid-cols-2 gap-6">
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Section Title</label>
+                    <Input value={about.title} onChange={(e) => setAbout({...about, title: e.target.value})} />
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Section Subtitle</label>
+                    <Input value={about.subtitle} onChange={(e) => setAbout({...about, subtitle: e.target.value})} />
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Description</label>
+                  <Textarea value={about.description} onChange={(e) => setAbout({...about, description: e.target.value})} />
+                </div>
+                <div className="grid sm:grid-cols-2 gap-6">
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Quote</label>
+                    <Textarea value={about.quote} onChange={(e) => setAbout({...about, quote: e.target.value})} />
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Quote Author</label>
+                    <Input value={about.quoteAuthor} onChange={(e) => setAbout({...about, quoteAuthor: e.target.value})} />
+                  </div>
+                </div>
+              </div>
+              <Button onClick={handleSaveAbout} className="bg-slate-900 h-12 px-8 rounded-xl"><Save className="mr-2" size={18} /> Save About Section</Button>
+            </div>
+          </div>
+        )}
+
+        {activeTab === 'testimonials' && (
+          <div className="space-y-10 animate-in fade-in duration-500">
+            <ShareLinkBox id="testimonials" />
+            <div className="bg-white p-8 rounded-[32px] border border-slate-200 shadow-sm space-y-8">
+              <div className="grid gap-6">
+                <div className="space-y-2">
+                  <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Section Title</label>
+                  <Input value={testimonialsHeader.title} onChange={(e) => setTestimonialsHeader({...testimonialsHeader, title: e.target.value})} />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Section Subtitle</label>
+                  <Input value={testimonialsHeader.subtitle} onChange={(e) => setTestimonialsHeader({...testimonialsHeader, subtitle: e.target.value})} />
+                </div>
+              </div>
+              <Button onClick={handleSaveTestimonialsHeader} className="bg-slate-900 h-12 px-8 rounded-xl"><Save className="mr-2" size={18} /> Save Testimonials Header</Button>
+            </div>
+          </div>
+        )}
+
         {activeTab === 'faq' && (
           <div className="space-y-10 animate-in fade-in duration-500">
+            <ShareLinkBox id="faq" />
             <div className="bg-white p-8 rounded-[32px] border border-slate-200 shadow-sm space-y-8">
               <div className="grid gap-6">
                 <div className="space-y-2">
@@ -301,6 +449,7 @@ const SectionManager = () => {
 
         {activeTab === 'contact' && (
           <div className="space-y-10 animate-in fade-in duration-500">
+            <ShareLinkBox id="contact" />
             <div className="bg-white p-8 rounded-[32px] border border-slate-200 shadow-sm space-y-8">
               <div className="flex items-center gap-3 pb-6 border-b border-slate-100">
                 <Phone className="text-slate-400" size={20} />
