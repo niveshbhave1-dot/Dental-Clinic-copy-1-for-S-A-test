@@ -20,7 +20,7 @@ const SignatureJourney = () => {
   };
 
   return (
-    <section className="py-20 md:py-32 lg:py-40 bg-white relative overflow-hidden">
+    <section className="py-20 md:py-32 bg-white relative overflow-hidden">
       {/* Background Accents */}
       <div className="absolute top-0 right-0 w-1/3 h-1/3 bg-slate-50 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2 opacity-60" />
       <div className="absolute bottom-0 left-0 w-1/4 h-1/4 bg-blue-50/50 rounded-full blur-[100px] translate-y-1/2 -translate-x-1/2 opacity-40" />
@@ -32,7 +32,7 @@ const SignatureJourney = () => {
             <Sparkles size={12} className="text-slate-400" />
             The Patient Experience
           </div>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 tracking-tight leading-[1.1] mb-6">
+          <h2 className="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight leading-[1.1] mb-6">
             Your Path to a <br />
             <span className="text-slate-400 italic font-serif">Confident New Smile.</span>
           </h2>
@@ -84,25 +84,25 @@ const SignatureJourney = () => {
           ))}
         </div>
 
-        {/* Enhanced Conversion Footer */}
-        <div className="mt-24 md:mt-32 relative">
-          <div className="absolute inset-0 bg-slate-900 rounded-[40px] md:rounded-[60px] -rotate-1 scale-[1.02] opacity-5" />
-          <div className="relative bg-slate-900 rounded-[40px] md:rounded-[60px] p-8 md:p-16 lg:p-20 overflow-hidden">
+        {/* Refined Conversion Footer */}
+        <div className="mt-20 md:mt-28 relative">
+          <div className="absolute inset-0 bg-slate-900 rounded-[32px] md:rounded-[48px] opacity-5 translate-y-2" />
+          <div className="relative bg-slate-900 rounded-[32px] md:rounded-[48px] p-8 md:p-12 lg:p-16 overflow-hidden">
             {/* Decorative elements inside CTA */}
             <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
             <div className="absolute bottom-0 left-0 w-48 h-48 bg-blue-500/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
 
-            <div className="flex flex-col lg:flex-row items-center justify-between gap-12 relative z-10">
-              <div className="text-center lg:text-left space-y-6 max-w-2xl">
+            <div className="flex flex-col lg:flex-row items-center justify-between gap-10 relative z-10">
+              <div className="text-center lg:text-left space-y-4 max-w-xl">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-white/80 text-[10px] font-bold tracking-[0.2em] uppercase">
                   <Calendar size={12} />
                   Book Your Visit
                 </div>
-                <h4 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight">
+                <h4 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white leading-tight">
                   Ready to begin your <br className="hidden md:block" />
                   transformation?
                 </h4>
-                <p className="text-slate-400 text-lg">
+                <p className="text-slate-400 text-base md:text-lg">
                   Schedule your initial consultation today and take the first step towards the smile you've always wanted.
                 </p>
               </div>
@@ -111,10 +111,10 @@ const SignatureJourney = () => {
                 <Button 
                   onClick={scrollToContact}
                   size="lg" 
-                  className="bg-white hover:bg-slate-100 text-slate-900 rounded-full px-10 md:px-12 h-16 md:h-20 text-sm md:text-base font-bold tracking-widest uppercase shadow-2xl group transition-all hover:scale-105"
+                  className="bg-white hover:bg-slate-100 text-slate-900 rounded-full px-8 h-14 text-sm font-bold tracking-widest uppercase shadow-xl group transition-all hover:scale-105"
                 >
                   Start Your Journey
-                  <ArrowRight className="ml-3 h-5 w-5 transition-transform group-hover:translate-x-1" />
+                  <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Button>
               </div>
             </div>
