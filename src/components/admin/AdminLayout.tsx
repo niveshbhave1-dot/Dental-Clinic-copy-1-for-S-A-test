@@ -13,7 +13,8 @@ import {
   Settings,
   Monitor,
   LayoutTemplate,
-  MessageSquare
+  MessageSquare,
+  ShieldCheck
 } from 'lucide-react';
 import { authService } from '@/services/authService';
 import { cn } from '@/lib/utils';
@@ -27,6 +28,7 @@ const menuItems = [
   { name: 'Technology', icon: Monitor, path: '/admin/tech' },
   { name: 'Testimonials', icon: MessageSquare, path: '/admin/testimonials' },
   { name: 'Gallery', icon: ImageIcon, path: '/admin/gallery' },
+  { name: 'Staff & Auth', icon: ShieldCheck, path: '/admin/users' },
   { name: 'Settings', icon: Settings, path: '/admin/settings' },
 ];
 
