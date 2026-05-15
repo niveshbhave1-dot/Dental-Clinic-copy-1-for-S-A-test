@@ -456,6 +456,7 @@ export const contentService = {
   },
 
   // Leads
+  getLeads: () => contentService.getData<Lead[]>(KEYS.LEADS, []),
   addLead: (lead: Omit<Lead, 'id' | 'status' | 'createdAt'>) => {
     const leads = contentService.getLeads();
     const newLead: Lead = { ...lead, id: Math.random().toString(36).substr(2, 9), status: 'new', createdAt: new Date().toISOString() };
