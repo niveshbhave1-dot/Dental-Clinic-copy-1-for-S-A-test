@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import AdminLayout from '@/components/admin/AdminLayout';
-import { contentService, HeroContent, JourneyStep, AssessmentStep, AssessmentSuccessContent, AboutContent, SectionHeader, FooterContent, FAQItem, BookingFormContent } from '@/services/contentService';
+import { contentService, HeroContent, JourneyStep, JourneyCtaContent, AssessmentStep, AssessmentSuccessContent, AboutContent, SectionHeader, FooterContent, FAQItem, BookingFormContent } from '@/services/contentService';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -17,6 +17,7 @@ const SectionManager = () => {
   
   const [hero, setHero] = useState<HeroContent>(contentService.getHero());
   const [journey, setJourney] = useState<JourneyStep[]>(contentService.getJourney());
+  const [journeyCta, setJourneyCta] = useState<JourneyCtaContent>(contentService.getJourneyCta());
   const [servicesHeader, setServicesHeader] = useState<SectionHeader>(contentService.getServicesHeader());
   const [casesHeader, setCasesHeader] = useState<SectionHeader>(contentService.getCasesHeader());
   const [assessment, setAssessment] = useState<AssessmentStep[]>(contentService.getAssessment());
@@ -31,7 +32,11 @@ const SectionManager = () => {
   const [footer, setFooter] = useState<FooterContent>(contentService.getFooter());
 
   const handleSaveHero = () => { contentService.saveHero(hero); showSuccess("Hero section updated."); };
-  const handleSaveJourney = () => { contentService.saveJourney(journey); showSuccess("Journey steps updated."); };
+  const handleSaveJourney = () => { 
+    contentService.saveJourney(journey); 
+    contentService.saveJourneyCta(journeyCta);
+    showSuccess("Journey section updated."); 
+  };
   const handleSaveServicesHeader = () => { contentService.saveServicesHeader(servicesHeader); showSuccess("Services header updated."); };
   const handleSaveCasesHeader = () => { contentService.saveCasesHeader(casesHeader); showSuccess("Results header updated."); };
   const handleSaveAssessment = () => { 
@@ -156,26 +161,57 @@ const SectionManager = () => {
         )}
 
         {activeTab === 'journey' && (
-          <div className="space-y-6 animate-in fade-in duration-500">
-            {journey.map((step, index) => (
-              <div key={step.id} className="bg-white p-8 rounded-[32px] border border-slate-200 shadow-sm space-y-6">
-                <div className="flex justify-between items-center">
-                  <h3 className="font-bold text-slate-900">Step 0{index + 1}</h3>
-                  <Button variant="ghost" size="sm" className="text-rose-500" onClick={() => setJourney(journey.filter(s => s.id !== step.id))}><Trash2 size={16} /></Button>
-                </div>
+          <div className="space-y-10 animate-in fade-in duration-500">
+            <div className="bg-white p-8 rounded-[32px] border border-slate-200 shadow-sm space-y-8">
+              <div className="flex items-center gap-3 pb-6 border-b border-slate-100">
+                <Sparkles className="text-slate-400" size={20} />
+                <h3 className="text-xl font-bold">Conversion Footer</h3>
+              </div>
+              <div className="grid gap-6">
                 <div className="grid sm:grid-cols-2 gap-6">
-                  <div className="space-y-4">
-                    <Input value={step.title} onChange={(e) => { const n = [...journey]; n[index].title = e.target.value; setJourney(n); }} placeholder="Title" />
-                    <Textarea value={step.desc} onChange={(e) => { const n = [...journey]; n[index].desc = e.target.value; setJourney(n); }} placeholder="Description" />
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Badge Text</label>
+                    <Input value={journeyCta.badge} onChange={(e) => setJourneyCta({...journeyCta, badge: e.target.value})} />
                   </div>
-                  <Input value={step.image} onChange={(e) => { const n = [...journey]; n[index].image = e.target.value; setJourney(n); }} placeholder="Image URL" />
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Button Text</label>
+                    <Input value={journeyCta.buttonText} onChange={(e) => setJourneyCta({...journeyCta, buttonText: e.target.value})} />
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Title</label>
+                  <Input value={journeyCta.title} onChange={(e) => setJourneyCta({...journeyCta, title: e.target.value})} />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Description</label>
+                  <Textarea value={journeyCta.description} onChange={(e) => setJourneyCta({...journeyCta, description: e.target.value})} />
                 </div>
               </div>
-            ))}
-            <div className="flex gap-4">
-              <Button onClick={() => setJourney([...journey, { id: Math.random().toString(), title: '', desc: '', image: '' }])} variant="outline" className="h-12 rounded-xl"><Plus className="mr-2" size={18} /> Add Step</Button>
-              <Button onClick={handleSaveJourney} className="bg-slate-900 h-12 px-8 rounded-xl"><Save className="mr-2" size={18} /> Save Journey</Button>
             </div>
+
+            <div className="space-y-6">
+              <div className="flex justify-between items-center">
+                <h3 className="text-xl font-bold text-slate-900">Journey Steps</h3>
+                <Button onClick={() => setJourney([...journey, { id: Math.random().toString(), title: '', desc: '', image: '' }])} variant="outline" className="h-10 rounded-xl"><Plus className="mr-2" size={16} /> Add Step</Button>
+              </div>
+              {journey.map((step, index) => (
+                <div key={step.id} className="bg-white p-8 rounded-[32px] border border-slate-200 shadow-sm space-y-6">
+                  <div className="flex justify-between items-center">
+                    <h3 className="font-bold text-slate-900">Step 0{index + 1}</h3>
+                    <Button variant="ghost" size="sm" className="text-rose-500" onClick={() => setJourney(journey.filter(s => s.id !== step.id))}><Trash2 size={16} /></Button>
+                  </div>
+                  <div className="grid sm:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <Input value={step.title} onChange={(e) => { const n = [...journey]; n[index].title = e.target.value; setJourney(n); }} placeholder="Title" />
+                      <Textarea value={step.desc} onChange={(e) => { const n = [...journey]; n[index].desc = e.target.value; setJourney(n); }} placeholder="Description" />
+                    </div>
+                    <Input value={step.image} onChange={(e) => { const n = [...journey]; n[index].image = e.target.value; setJourney(n); }} placeholder="Image URL" />
+                  </div>
+                </div>
+              ))}
+            </div>
+            
+            <Button onClick={handleSaveJourney} className="bg-slate-900 h-12 px-8 rounded-xl"><Save className="mr-2" size={18} /> Save Journey Section</Button>
           </div>
         )}
 

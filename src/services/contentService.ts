@@ -36,6 +36,13 @@ export interface JourneyStep {
   image: string;
 }
 
+export interface JourneyCtaContent {
+  badge: string;
+  title: string;
+  description: string;
+  buttonText: string;
+}
+
 export interface AssessmentStep {
   id: string;
   question: string;
@@ -174,6 +181,13 @@ const INITIAL_JOURNEY: JourneyStep[] = [
   { id: '3', title: "The Reveal", desc: "Your custom-crafted smile is placed with precision. You leave with a look that is uniquely yours.", image: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=400" }
 ];
 
+const DEFAULT_JOURNEY_CTA: JourneyCtaContent = {
+  badge: "Book Your Visit",
+  title: "Ready to begin your transformation?",
+  description: "Schedule your initial consultation today and take the first step towards the smile you've always wanted.",
+  buttonText: "Start Your Journey"
+};
+
 const INITIAL_ASSESSMENT: AssessmentStep[] = [
   { id: '1', question: "What would you like to improve?", options: ["The color of my teeth", "The shape or alignment", "Replacing a missing tooth", "A complete makeover"] },
   { id: '2', question: "What is most important to you?", options: ["A natural look", "A bright 'Hollywood' look", "Fixing pain or function", "Speed of treatment"] },
@@ -286,6 +300,7 @@ const KEYS = {
   SETTINGS: 'ds_settings',
   HERO: 'ds_hero',
   JOURNEY: 'ds_journey',
+  JOURNEY_CTA: 'ds_journey_cta',
   ASSESSMENT: 'ds_assessment',
   ASSESSMENT_SUCCESS: 'ds_assessment_success',
   ABOUT: 'ds_about',
@@ -327,6 +342,8 @@ export const contentService = {
   // Journey
   getJourney: () => contentService.getData<JourneyStep[]>(KEYS.JOURNEY, INITIAL_JOURNEY),
   saveJourney: (steps: JourneyStep[]) => contentService.setData(KEYS.JOURNEY, steps),
+  getJourneyCta: () => contentService.getData<JourneyCtaContent>(KEYS.JOURNEY_CTA, DEFAULT_JOURNEY_CTA),
+  saveJourneyCta: (content: JourneyCtaContent) => contentService.setData(KEYS.JOURNEY_CTA, content),
 
   // Assessment
   getAssessment: () => contentService.getData<AssessmentStep[]>(KEYS.ASSESSMENT, INITIAL_ASSESSMENT),

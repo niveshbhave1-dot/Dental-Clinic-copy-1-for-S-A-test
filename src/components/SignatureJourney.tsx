@@ -1,15 +1,17 @@
 "use client";
 
 import React, { useEffect, useState } from 'react';
-import { contentService, JourneyStep } from '@/services/contentService';
+import { contentService, JourneyStep, JourneyCtaContent } from '@/services/contentService';
 import { ArrowRight, Sparkles, CheckCircle2, Calendar } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const SignatureJourney = () => {
   const [steps, setSteps] = useState<JourneyStep[]>([]);
+  const [cta, setCta] = useState<JourneyCtaContent | null>(null);
 
   useEffect(() => {
     setSteps(contentService.getJourney());
+    setCta(contentService.getJourneyCta());
   }, []);
 
   const scrollToContact = () => {
@@ -18,6 +20,8 @@ const SignatureJourney = () => {
       contactSection.scrollIntoView({ behavior: 'smooth' });
     }
   };
+
+  if (!cta) return null;
 
   return (
     <section className="py-20 md:py-32 bg-white relative overflow-hidden">
@@ -96,14 +100,13 @@ const SignatureJourney = () => {
               <div className="text-center lg:text-left space-y-4 max-w-xl">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-white/80 text-[10px] font-bold tracking-[0.2em] uppercase">
                   <Calendar size={12} />
-                  Book Your Visit
+                  {cta.badge}
                 </div>
                 <h4 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white leading-tight">
-                  Ready to begin your <br className="hidden md:block" />
-                  transformation?
+                  {cta.title}
                 </h4>
                 <p className="text-slate-400 text-base md:text-lg">
-                  Schedule your initial consultation today and take the first step towards the smile you've always wanted.
+                  {cta.description}
                 </p>
               </div>
 
@@ -113,7 +116,7 @@ const SignatureJourney = () => {
                   size="lg" 
                   className="bg-white hover:bg-slate-100 text-slate-900 rounded-full px-8 h-14 text-sm font-bold tracking-widest uppercase shadow-xl group transition-all hover:scale-105"
                 >
-                  Start Your Journey
+                  {cta.buttonText}
                   <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Button>
               </div>
