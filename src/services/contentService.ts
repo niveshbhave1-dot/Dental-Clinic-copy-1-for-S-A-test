@@ -17,6 +17,10 @@ export interface ClinicSettings {
   heroTitle?: string;
   heroSubtitle?: string;
   showStickyCTA?: boolean;
+  // WhatsApp Notification Settings
+  whatsappNotificationsEnabled: boolean;
+  whatsappOwnerNumber: string;
+  whatsappApiKey: string;
 }
 
 export interface HeroContent {
@@ -162,7 +166,10 @@ const DEFAULT_SETTINGS: ClinicSettings = {
   googleReviewsUrl: "https://maps.google.com",
   heroTitle: "A Smile That. Feels Like You.",
   heroSubtitle: "Expert cosmetic dentistry designed to enhance your natural beauty. We focus on texture, light, and personality.",
-  showStickyCTA: true
+  showStickyCTA: true,
+  whatsappNotificationsEnabled: false,
+  whatsappOwnerNumber: "",
+  whatsappApiKey: ""
 };
 
 const DEFAULT_HERO: HeroContent = {
@@ -435,13 +442,29 @@ export const contentService = {
   getFooter: () => contentService.getData<FooterContent>(KEYS.FOOTER, DEFAULT_FOOTER),
   saveFooter: (footer: FooterContent) => contentService.setData(KEYS.FOOTER, footer),
 
+  // WhatsApp Notifications Helper
+  sendWhatsAppNotification: async (message: string) => {
+    const settings = contentService.getSettings();
+    if (!settings.whatsappNotificationsEnabled || !settings.whatsappOwnerNumber || !settings.whatsappApiKey) return;
+
+    try {
+      const url = `https://api.callmebot.com/whatsapp.php?phone=${settings.whatsappOwnerNumber}&text=${encodeURIComponent(message)}&apikey=${settings.whatsappApiKey}`;
+      await fetch(url, { mode: 'no-cors' }); // CallMeBot API works with simple GET
+    } catch (error) {
+      console.error("WhatsApp notification failed:", error);
+    }
+  },
+
   // Leads
-  getLeads: () => contentService.getData<Lead[]>(KEYS.LEADS, []),
   addLead: (lead: Omit<Lead, 'id' | 'status' | 'createdAt'>) => {
     const leads = contentService.getLeads();
     const newLead: Lead = { ...lead, id: Math.random().toString(36).substr(2, 9), status: 'new', createdAt: new Date().toISOString() };
     leads.unshift(newLead);
     contentService.setData(KEYS.LEADS, leads);
+
+    // Send Notification
+    const msg = `*New Appointment Request*\n\n*Name:* ${lead.name}\n*Phone:* ${lead.phone}\n*Service:* ${lead.service}\n*Message:* ${lead.message || 'N/A'}`;
+    contentService.sendWhatsAppNotification(msg);
   },
   addNewsletterLead: (email: string) => {
     const leads = contentService.getLeads();
@@ -457,6 +480,10 @@ export const contentService = {
     };
     leads.unshift(newLead);
     contentService.setData(KEYS.LEADS, leads);
+
+    // Send Notification
+    const msg = `*New Newsletter Signup*\n\n*Email:* ${email}`;
+    contentService.sendWhatsAppNotification(msg);
   },
   addDiscoveryLead: (contact: { name: string; phone: string }, answers: { question: string; answer: string }[]) => {
     const leads = contentService.getLeads();
@@ -472,6 +499,11 @@ export const contentService = {
     };
     leads.unshift(newLead);
     contentService.setData(KEYS.LEADS, leads);
+
+    // Send Notification
+    const answersStr = answers.map(a => `• ${a.question}: ${a.answer}`).join('\n');
+    const msg = `*New Smile Discovery Result*\n\n*Name:* ${contact.name}\n*Phone:* ${contact.phone}\n\n*Answers:*\n${answersStr}`;
+    contentService.sendWhatsAppNotification(msg);
   },
   updateLeadStatus: (id: string, status: Lead['status']) => {
     const leads = contentService.getLeads();
