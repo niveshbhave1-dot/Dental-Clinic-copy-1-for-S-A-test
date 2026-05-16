@@ -29,7 +29,7 @@ const SignatureJourney = () => {
       <div className="absolute top-0 right-0 w-1/3 h-1/3 bg-slate-50 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2 opacity-60" />
       <div className="absolute bottom-0 left-0 w-1/4 h-1/4 bg-blue-50/50 rounded-full blur-[100px] translate-y-1/2 -translate-x-1/2 opacity-40" />
 
-      <div className="max-w-7xl mx-auto px-4 md:px-8 lg:px-12 relative z-10">
+      <div className="max-w-7xl mx-auto px-6 md:px-20 relative z-10">
         {/* Section Header */}
         <div className="max-w-3xl mb-16 md:mb-24">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold tracking-[0.2em] uppercase mb-6">
