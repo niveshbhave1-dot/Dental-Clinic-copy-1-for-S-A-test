@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { contentService, JourneyStep, JourneyCtaContent } from '@/services/contentService';
-import { ArrowRight, Sparkles, CheckCircle2, Calendar } from 'lucide-react';
+import { ArrowRight, Sparkles, Calendar } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const SignatureJourney = () => {
@@ -37,11 +37,11 @@ const SignatureJourney = () => {
             The Patient Experience
           </div>
           <h2 className="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight leading-[1.1] mb-6">
-            Your Path to a <br />
-            <span className="text-slate-400 italic font-serif">Confident New Smile.</span>
+            A Seamless Path to <br />
+            <span className="text-slate-400 italic font-serif">Exceptional Dental Care.</span>
           </h2>
           <p className="text-lg text-slate-500 leading-relaxed max-w-xl">
-            We've simplified the process into three clear steps, ensuring you feel informed, comfortable, and cared for at every stage.
+            Regardless of your needs, we've refined our process to ensure your visit is comfortable, transparent, and tailored to your health goals.
           </p>
         </div>
 
@@ -77,11 +77,6 @@ const SignatureJourney = () => {
                   <p className="text-slate-500 leading-relaxed">
                     {step.desc}
                   </p>
-                  
-                  <div className="pt-2 flex items-center gap-2 text-slate-400 text-[10px] font-bold uppercase tracking-widest">
-                    <CheckCircle2 size={14} className="text-emerald-500" />
-                    <span>Personalized Care</span>
-                  </div>
                 </div>
               </div>
             </div>
