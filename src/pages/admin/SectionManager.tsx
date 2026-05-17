@@ -38,7 +38,8 @@ import {
   Layers,
   Type,
   Image as ImageIcon,
-  FileText
+  FileText,
+  Sparkles
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
