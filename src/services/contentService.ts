@@ -374,7 +374,6 @@ export const contentService = {
     if (!saved) return initial;
     try {
       const parsed = JSON.parse(saved);
-      // Basic check to ensure we don't return empty objects if structure changed
       if (typeof parsed === 'object' && parsed !== null && Object.keys(parsed).length === 0) return initial;
       return parsed;
     } catch (e) {
@@ -498,7 +497,7 @@ export const contentService = {
     const items = contentService.getTestimonials();
     const index = items.findIndex(i => i.id === item.id);
     if (index > -1) items[index] = item; else items.push(item);
-    contentService.setData(KEYS.TESTIMONIALS, items);
+    contentService.setData(KEYS.TESTIMOLIALS, items);
   },
   deleteTestimonial: (id: string) => contentService.setData(KEYS.TESTIMONIALS, contentService.getTestimonials().filter(i => i.id !== id)),
 

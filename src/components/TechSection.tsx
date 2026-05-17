@@ -12,12 +12,14 @@ const iconMap: Record<string, any> = { Monitor, ShieldCheck, Zap, Sparkles };
 
 const TechSection = () => {
   const [techs, setTechs] = useState<TechItem[]>([]);
-  const [header, setHeader] = useState<SectionHeader>({ title: '', subtitle: '' });
+  const [header, setHeader] = useState<SectionHeader | null>(null);
 
   useEffect(() => {
     setTechs(contentService.getTech());
     setHeader(contentService.getTechHeader());
   }, []);
+
+  if (!header) return null;
 
   const renderTitle = (title: string) => {
     const parts = title.split('.');
@@ -25,16 +27,7 @@ const TechSection = () => {
       return (
         <>
           {parts[0]} <br />
-          <span className="text-slate-400 italic font-serif">{parts[1]}</span>
-        </>
-      );
-    }
-    const lastSpaceIndex = title.lastIndexOf(' ');
-    if (lastSpaceIndex !== -1) {
-      return (
-        <>
-          {title.substring(0, lastSpaceIndex)} <br />
-          <span className="text-slate-400 italic font-serif">{title.substring(lastSpaceIndex + 1)}</span>
+          <span className="text-slate-400 italic font-serif">{parts[1].trim()}</span>
         </>
       );
     }
@@ -53,10 +46,11 @@ const TechSection = () => {
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 leading-[1.1] tracking-tight">
               {renderTitle(header.title)}
             </h2>
+            {header.description && <p className="text-slate-500 text-lg leading-relaxed max-w-lg">{header.description}</p>}
           </div>
           
           <div className="grid sm:grid-cols-2 gap-6">
-            {techs.slice(0, 4).map((tech) => {
+            {techs.length > 0 ? techs.slice(0, 4).map((tech) => {
               const Icon = iconMap[tech.icon] || Monitor;
               return (
                 <div key={tech.id} className="group p-8 rounded-[32px] bg-white border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-500">
@@ -65,15 +59,22 @@ const TechSection = () => {
                   <p className="text-sm text-slate-500 leading-relaxed">{tech.desc}</p>
                 </div>
               );
-            })}
+            }) : (
+              <div className="col-span-full p-12 border-2 border-dashed border-slate-100 rounded-[32px] text-center">
+                <p className="text-slate-400 font-medium">No technology items added yet.</p>
+                <Link to="/admin/tech" className="text-slate-900 font-bold text-sm underline mt-2 inline-block">Add Items in Admin</Link>
+              </div>
+            )}
           </div>
 
-          <Button asChild variant="outline" className="rounded-full px-10 h-16 border-slate-200 text-slate-900 font-bold tracking-widest uppercase hover:bg-slate-900 hover:text-white transition-all group shadow-sm hover:shadow-xl hover:-translate-y-1">
-            <Link to="/gallery?tab=tech" className="flex items-center gap-3">
-              Explore Our Technology
-              <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-2" />
-            </Link>
-          </Button>
+          {header.ctaText && (
+            <Button asChild variant="outline" className="rounded-full px-10 h-16 border-slate-200 text-slate-900 font-bold tracking-widest uppercase hover:bg-slate-900 hover:text-white transition-all group shadow-sm hover:shadow-xl hover:-translate-y-1">
+              <Link to={header.ctaLink || "/gallery?tab=tech"} className="flex items-center gap-3">
+                {header.ctaText}
+                <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-2" />
+              </Link>
+            </Button>
+          )}
         </div>
 
         <div className="relative">

@@ -8,7 +8,7 @@ import Section from './Section';
 
 const FAQ = () => {
   const [faqs, setFaqs] = useState<FAQItem[]>([]);
-  const [header, setHeader] = useState<SectionHeader>({ title: '', subtitle: '' });
+  const [header, setHeader] = useState<SectionHeader | null>(null);
   const [openId, setOpenId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -16,22 +16,15 @@ const FAQ = () => {
     setHeader(contentService.getFAQsHeader());
   }, []);
 
+  if (!header) return null;
+
   const renderTitle = (title: string) => {
     const parts = title.split('.');
     if (parts.length > 1 && parts[1].trim()) {
       return (
         <>
           {parts[0]} <br />
-          <span className="text-slate-400 italic font-serif">{parts[1]}</span>
-        </>
-      );
-    }
-    const lastSpaceIndex = title.lastIndexOf(' ');
-    if (lastSpaceIndex !== -1) {
-      return (
-        <>
-          {title.substring(0, lastSpaceIndex)} <br />
-          <span className="text-slate-400 italic font-serif">{title.substring(lastSpaceIndex + 1)}</span>
+          <span className="text-slate-400 italic font-serif">{parts[1].trim()}</span>
         </>
       );
     }
@@ -40,56 +33,51 @@ const FAQ = () => {
 
   return (
     <Section id="faq" className="bg-white">
-      <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-16 space-y-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-50 text-slate-400 text-[10px] font-bold tracking-[0.2em] uppercase border border-slate-100">
-            <HelpCircle size={14} />
-            {header.subtitle}
+      <div className="grid lg:grid-cols-5 gap-20">
+        <div className="lg:col-span-2 space-y-8">
+          <div className="space-y-6">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-50 text-slate-500 text-[10px] font-bold tracking-[0.2em] uppercase border border-slate-100">
+              <HelpCircle size={12} className="text-slate-400" />
+              {header.subtitle}
+            </div>
+            <h2 className="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight leading-[1.1]">
+              {renderTitle(header.title)}
+            </h2>
+            {header.description && <p className="text-lg text-slate-500 leading-relaxed">{header.description}</p>}
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight leading-[1.1]">
-            {renderTitle(header.title)}
-          </h2>
+          
+          <div className="p-8 bg-slate-50 rounded-[32px] border border-slate-100 space-y-4">
+            <p className="font-bold text-slate-900">Still have questions?</p>
+            <p className="text-slate-500 text-sm">We're here to help you understand every step of your journey.</p>
+            <a href="#contact" className="inline-flex items-center gap-2 text-slate-900 font-bold text-sm tracking-widest uppercase group">
+              Contact Support
+              <div className="w-8 h-8 rounded-full bg-white border border-slate-100 flex items-center justify-center group-hover:bg-slate-900 group-hover:text-white transition-all">
+                <Plus size={14} />
+              </div>
+            </a>
+          </div>
         </div>
 
-        <div className="space-y-4">
-          {faqs.map((faq) => {
-            const isOpen = openId === faq.id;
-            return (
-              <div 
-                key={faq.id} 
-                className={cn(
-                  "rounded-[32px] border transition-all duration-500 overflow-hidden",
-                  isOpen ? "bg-slate-50 border-slate-200 shadow-sm" : "bg-white border-slate-100 hover:border-slate-200"
-                )}
-              >
-                <button 
-                  onClick={() => setOpenId(isOpen ? null : faq.id)}
-                  className="w-full px-8 py-8 flex items-center justify-between text-left group"
-                >
-                  <span className={cn(
-                    "text-lg font-bold transition-colors",
-                    isOpen ? "text-slate-900" : "text-slate-600 group-hover:text-slate-900"
-                  )}>
-                    {faq.question}
-                  </span>
-                  <div className={cn(
-                    "w-10 h-10 rounded-full flex items-center justify-center transition-all duration-500",
-                    isOpen ? "bg-slate-900 text-white rotate-180" : "bg-slate-100 text-slate-400 group-hover:bg-slate-200"
-                  )}>
-                    {isOpen ? <Minus size={18} /> : <Plus size={18} />}
-                  </div>
-                </button>
-                <div className={cn(
-                  "px-8 transition-all duration-500 ease-in-out overflow-hidden",
-                  isOpen ? "max-h-96 pb-8 opacity-100" : "max-h-0 opacity-0"
-                )}>
-                  <p className="text-slate-500 leading-relaxed text-base">
-                    {faq.answer}
-                  </p>
+        <div className="lg:col-span-3 space-y-4">
+          {faqs.length > 0 ? faqs.map((faq) => (
+            <div key={faq.id} className={cn("rounded-[32px] border transition-all duration-500 overflow-hidden", openId === faq.id ? "bg-slate-50 border-slate-200 shadow-lg" : "bg-white border-slate-100 hover:border-slate-200")}>
+              <button onClick={() => setOpenId(openId === faq.id ? null : faq.id)} className="w-full flex items-center justify-between p-8 text-left">
+                <span className="text-xl font-bold text-slate-900 pr-8">{faq.question}</span>
+                <div className={cn("w-10 h-10 rounded-full flex items-center justify-center transition-all duration-500 shrink-0", openId === faq.id ? "bg-slate-900 text-white rotate-180" : "bg-slate-100 text-slate-400")}>
+                  {openId === faq.id ? <Minus size={20} /> : <Plus size={20} />}
+                </div>
+              </button>
+              <div className={cn("transition-all duration-500 ease-in-out", openId === faq.id ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0")}>
+                <div className="px-8 pb-8 text-slate-500 leading-relaxed text-lg border-t border-slate-200/50 pt-6">
+                  {faq.answer}
                 </div>
               </div>
-            );
-          })}
+            </div>
+          )) : (
+            <div className="p-20 border-2 border-dashed border-slate-100 rounded-[32px] text-center">
+              <p className="text-slate-400 font-medium">No FAQs added yet.</p>
+            </div>
+          )}
         </div>
       </div>
     </Section>
