@@ -6,10 +6,17 @@ import {
   contentService, 
   SectionConfig, 
   SiteTheme, 
-  SiteVersion 
+  SiteVersion,
+  HeroContent,
+  AboutContent,
+  SectionHeader,
+  JourneyCtaContent,
+  AssessmentSuccessContent,
+  BookingFormContent
 } from '@/services/contentService';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import { Slider } from '@/components/ui/slider';
@@ -28,16 +35,32 @@ import {
   RotateCcw,
   Maximize,
   Columns,
-  Layers
+  Layers,
+  Type,
+  Image as ImageIcon,
+  FileText
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const SectionManager = () => {
-  const [activeTab, setActiveTab] = useState<'order' | 'theme' | 'history'>('order');
+  const [activeTab, setActiveTab] = useState<'order' | 'content' | 'theme' | 'history'>('order');
   const [sections, setSections] = useState<SectionConfig[]>([]);
   const [theme, setTheme] = useState<SiteTheme | null>(null);
   const [versions, setVersions] = useState<SiteVersion[]>([]);
   
+  // Content States
+  const [hero, setHero] = useState<HeroContent | null>(null);
+  const [about, setAbout] = useState<AboutContent | null>(null);
+  const [servicesHeader, setServicesHeader] = useState<SectionHeader | null>(null);
+  const [casesHeader, setCasesHeader] = useState<SectionHeader | null>(null);
+  const [techHeader, setTechHeader] = useState<SectionHeader | null>(null);
+  const [testimonialsHeader, setTestimonialsHeader] = useState<SectionHeader | null>(null);
+  const [faqHeader, setFaqHeader] = useState<SectionHeader | null>(null);
+  const [contactHeader, setContactHeader] = useState<SectionHeader | null>(null);
+  const [journeyCta, setJourneyCta] = useState<JourneyCtaContent | null>(null);
+  const [assessmentSuccess, setAssessmentSuccess] = useState<AssessmentSuccessContent | null>(null);
+  const [bookingForm, setBookingForm] = useState<BookingFormContent | null>(null);
+
   // Undo/Redo Stacks
   const [history, setHistory] = useState<{ sections: SectionConfig[], theme: SiteTheme }[]>([]);
   const [historyIndex, setHistoryIndex] = useState(-1);
@@ -49,6 +72,19 @@ const SectionManager = () => {
     setTheme(t);
     setVersions(contentService.getVersions());
     
+    // Load Content
+    setHero(contentService.getHero());
+    setAbout(contentService.getAbout());
+    setServicesHeader(contentService.getServicesHeader());
+    setCasesHeader(contentService.getCasesHeader());
+    setTechHeader(contentService.getTechHeader());
+    setTestimonialsHeader(contentService.getTestimonialsHeader());
+    setFaqHeader(contentService.getFAQsHeader());
+    setContactHeader(contentService.getContactHeader());
+    setJourneyCta(contentService.getJourneyCta());
+    setAssessmentSuccess(contentService.getAssessmentSuccess());
+    setBookingForm(contentService.getBookingForm());
+
     // Initial history state
     setHistory([{ sections: s, theme: t }]);
     setHistoryIndex(0);
@@ -80,9 +116,24 @@ const SectionManager = () => {
   };
 
   const saveAll = () => {
+    // Save Structure & Theme
     contentService.saveSectionsConfig(sections);
     if (theme) contentService.saveTheme(theme);
-    showSuccess("Website layout and theme saved successfully.");
+
+    // Save Content
+    if (hero) contentService.saveHero(hero);
+    if (about) contentService.saveAbout(about);
+    if (servicesHeader) contentService.saveServicesHeader(servicesHeader);
+    if (casesHeader) contentService.saveCasesHeader(casesHeader);
+    if (techHeader) contentService.saveTechHeader(techHeader);
+    if (testimonialsHeader) contentService.saveTestimonialsHeader(testimonialsHeader);
+    if (faqHeader) contentService.saveFAQsHeader(faqHeader);
+    if (contactHeader) contentService.saveContactHeader(contactHeader);
+    if (journeyCta) contentService.saveJourneyCta(journeyCta);
+    if (assessmentSuccess) contentService.saveAssessmentSuccess(assessmentSuccess);
+    if (bookingForm) contentService.saveBookingForm(bookingForm);
+
+    showSuccess("All website changes saved successfully.");
   };
 
   const handleCreateVersion = () => {
@@ -130,8 +181,8 @@ const SectionManager = () => {
       <div className="space-y-10">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div>
-            <h1 className="text-3xl font-bold text-slate-900">Section & Theme Manager</h1>
-            <p className="text-slate-500">Orchestrate your website's structure, aesthetics, and history.</p>
+            <h1 className="text-3xl font-bold text-slate-900">Homepage Manager</h1>
+            <p className="text-slate-500">Manage your website's structure, content, and global aesthetics.</p>
           </div>
           <div className="flex items-center gap-3">
             <div className="flex bg-white border border-slate-200 rounded-xl p-1">
@@ -151,16 +202,17 @@ const SectionManager = () => {
               </button>
             </div>
             <Button onClick={saveAll} className="bg-slate-900 rounded-xl h-12 px-6">
-              <Save size={18} className="mr-2" /> Save Changes
+              <Save size={18} className="mr-2" /> Save All Changes
             </Button>
           </div>
         </div>
 
         <div className="flex gap-4 border-b border-slate-200 overflow-x-auto no-scrollbar">
           {[
-            { id: 'order', label: 'Layout & Order', icon: Layers },
+            { id: 'order', label: 'Structure', icon: Layers },
+            { id: 'content', label: 'Section Content', icon: FileText },
             { id: 'theme', label: 'Global Theme', icon: Palette },
-            { id: 'history', label: 'Version History', icon: History }
+            { id: 'history', label: 'History', icon: History }
           ].map((tab) => (
             <button 
               key={tab.id}
@@ -264,6 +316,178 @@ const SectionManager = () => {
                   </div>
                 </div>
               ))}
+            </div>
+          </div>
+        )}
+
+        {activeTab === 'content' && (
+          <div className="space-y-12 animate-in fade-in duration-500">
+            {/* Hero Section Content */}
+            <div className="bg-white p-8 rounded-[32px] border border-slate-100 shadow-sm space-y-8">
+              <div className="flex items-center gap-3 pb-6 border-b border-slate-100">
+                <Type className="text-slate-400" size={20} />
+                <h3 className="text-xl font-bold">Hero Section</h3>
+              </div>
+              {hero && (
+                <div className="grid gap-6">
+                  <div className="grid sm:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Main Title</label>
+                      <Input value={hero.title} onChange={(e) => setHero({...hero, title: e.target.value})} />
+                    </div>
+                    <div className="space-y-2">
+                      <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Hero Image URL</label>
+                      <Input value={hero.image} onChange={(e) => setHero({...hero, image: e.target.value})} />
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Subtitle</label>
+                    <Textarea value={hero.subtitle} onChange={(e) => setHero({...hero, subtitle: e.target.value})} />
+                  </div>
+                  <div className="grid sm:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Primary CTA Text</label>
+                      <Input value={hero.ctaText} onChange={(e) => setHero({...hero, ctaText: e.target.value})} />
+                    </div>
+                    <div className="space-y-2">
+                      <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Secondary CTA Text</label>
+                      <Input value={hero.secondaryCtaText} onChange={(e) => setHero({...hero, secondaryCtaText: e.target.value})} />
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* About Section Content */}
+            <div className="bg-white p-8 rounded-[32px] border border-slate-100 shadow-sm space-y-8">
+              <div className="flex items-center gap-3 pb-6 border-b border-slate-100">
+                <FileText className="text-slate-400" size={20} />
+                <h3 className="text-xl font-bold">About Section</h3>
+              </div>
+              {about && (
+                <div className="grid gap-6">
+                  <div className="grid sm:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Section Title</label>
+                      <Input value={about.title} onChange={(e) => setAbout({...about, title: e.target.value})} />
+                    </div>
+                    <div className="space-y-2">
+                      <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Subtitle Badge</label>
+                      <Input value={about.subtitle} onChange={(e) => setAbout({...about, subtitle: e.target.value})} />
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Main Description</label>
+                    <Textarea value={about.description} onChange={(e) => setAbout({...about, description: e.target.value})} />
+                  </div>
+                  <div className="grid sm:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Featured Quote</label>
+                      <Input value={about.quote} onChange={(e) => setAbout({...about, quote: e.target.value})} />
+                    </div>
+                    <div className="space-y-2">
+                      <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Quote Author</label>
+                      <Input value={about.quoteAuthor} onChange={(e) => setAbout({...about, quoteAuthor: e.target.value})} />
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Section Headers (Services, Results, Tech, etc.) */}
+            <div className="bg-white p-8 rounded-[32px] border border-slate-100 shadow-sm space-y-8">
+              <div className="flex items-center gap-3 pb-6 border-b border-slate-100">
+                <Layers className="text-slate-400" size={20} />
+                <h3 className="text-xl font-bold">Section Headers</h3>
+              </div>
+              <div className="grid sm:grid-cols-2 gap-10">
+                {/* Services Header */}
+                <div className="space-y-4">
+                  <h4 className="text-sm font-bold text-slate-900">Services Section</h4>
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Title</label>
+                    <Input value={servicesHeader?.title} onChange={(e) => setServicesHeader({...servicesHeader!, title: e.target.value})} />
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Subtitle</label>
+                    <Input value={servicesHeader?.subtitle} onChange={(e) => setServicesHeader({...servicesHeader!, subtitle: e.target.value})} />
+                  </div>
+                </div>
+
+                {/* Results Header */}
+                <div className="space-y-4">
+                  <h4 className="text-sm font-bold text-slate-900">Results Section</h4>
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Title</label>
+                    <Input value={casesHeader?.title} onChange={(e) => setCasesHeader({...casesHeader!, title: e.target.value})} />
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Subtitle</label>
+                    <Input value={casesHeader?.subtitle} onChange={(e) => setCasesHeader({...casesHeader!, subtitle: e.target.value})} />
+                  </div>
+                </div>
+
+                {/* Tech Header */}
+                <div className="space-y-4">
+                  <h4 className="text-sm font-bold text-slate-900">Technology Section</h4>
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Title</label>
+                    <Input value={techHeader?.title} onChange={(e) => setTechHeader({...techHeader!, title: e.target.value})} />
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Subtitle</label>
+                    <Input value={techHeader?.subtitle} onChange={(e) => setTechHeader({...techHeader!, subtitle: e.target.value})} />
+                  </div>
+                </div>
+
+                {/* Testimonials Header */}
+                <div className="space-y-4">
+                  <h4 className="text-sm font-bold text-slate-900">Voices Section</h4>
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Title</label>
+                    <Input value={testimonialsHeader?.title} onChange={(e) => setTestimonialsHeader({...testimonialsHeader!, title: e.target.value})} />
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Subtitle</label>
+                    <Input value={testimonialsHeader?.subtitle} onChange={(e) => setTestimonialsHeader({...testimonialsHeader!, subtitle: e.target.value})} />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* CTA & Forms Content */}
+            <div className="bg-white p-8 rounded-[32px] border border-slate-100 shadow-sm space-y-8">
+              <div className="flex items-center gap-3 pb-6 border-b border-slate-100">
+                <Sparkles className="text-slate-400" size={20} />
+                <h3 className="text-xl font-bold">CTAs & Forms</h3>
+              </div>
+              <div className="grid sm:grid-cols-2 gap-10">
+                {/* Journey CTA */}
+                <div className="space-y-4">
+                  <h4 className="text-sm font-bold text-slate-900">Journey CTA Card</h4>
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Title</label>
+                    <Input value={journeyCta?.title} onChange={(e) => setJourneyCta({...journeyCta!, title: e.target.value})} />
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Button Text</label>
+                    <Input value={journeyCta?.buttonText} onChange={(e) => setJourneyCta({...journeyCta!, buttonText: e.target.value})} />
+                  </div>
+                </div>
+
+                {/* Booking Form */}
+                <div className="space-y-4">
+                  <h4 className="text-sm font-bold text-slate-900">Contact Form Header</h4>
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Title</label>
+                    <Input value={bookingForm?.title} onChange={(e) => setBookingForm({...bookingForm!, title: e.target.value})} />
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Description</label>
+                    <Input value={bookingForm?.description} onChange={(e) => setBookingForm({...bookingForm!, description: e.target.value})} />
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         )}
