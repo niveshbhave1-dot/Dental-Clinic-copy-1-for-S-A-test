@@ -3,7 +3,7 @@
 // Types
 export interface SectionHeader {
   title: string;
-  subtitle: string; // This is the "Tag"
+  subtitle: string;
   description?: string;
   ctaText?: string;
   ctaLink?: string;
@@ -53,6 +53,7 @@ export interface ClinicSettings {
 export interface NavbarContent {
   logoText: string;
   logoSubtext: string;
+  logoImage?: string;
   ctaText: string;
   links: { label: string; href: string }[];
 }
@@ -227,11 +228,11 @@ const DEFAULT_NAVBAR: NavbarContent = {
   logoSubtext: "Dental Excellence",
   ctaText: "Book Your Visit",
   links: [
-    { name: 'Services', href: '#services' },
-    { name: 'The Clinic', href: '#about' },
-    { name: 'Results', href: '#results' },
-    { name: 'Contact', href: '#contact' }
-  ].map(l => ({ label: l.name, href: l.href }))
+    { label: 'Services', href: '#services' },
+    { label: 'The Clinic', href: '#about' },
+    { label: 'Results', href: '#results' },
+    { label: 'Contact', href: '#contact' }
+  ]
 };
 
 const DEFAULT_HERO: HeroContent = {
@@ -370,7 +371,15 @@ export const contentService = {
   getData: <T>(key: string, initial: T): T => {
     if (typeof window === 'undefined') return initial;
     const saved = localStorage.getItem(key);
-    return saved ? JSON.parse(saved) : initial;
+    if (!saved) return initial;
+    try {
+      const parsed = JSON.parse(saved);
+      // Basic check to ensure we don't return empty objects if structure changed
+      if (typeof parsed === 'object' && parsed !== null && Object.keys(parsed).length === 0) return initial;
+      return parsed;
+    } catch (e) {
+      return initial;
+    }
   },
   setData: <T>(key: string, data: T) => {
     localStorage.setItem(key, JSON.stringify(data));
@@ -429,7 +438,7 @@ export const contentService = {
   getAbout: () => contentService.getData<AboutContent>(KEYS.ABOUT, DEFAULT_ABOUT),
   saveAbout: (about: AboutContent) => contentService.setData(KEYS.ABOUT, about),
 
-  // Section Headers (Standardized)
+  // Section Headers
   getServicesHeader: () => contentService.getData<SectionHeader>(KEYS.SERVICES_HEADER, { title: "High Tech. Human Touch.", subtitle: "Our Expertise", description: "We combine clinical excellence with a warm, patient-focused approach.", ctaText: "View All Treatments", ctaLink: "/gallery?tab=services" }),
   saveServicesHeader: (header: SectionHeader) => contentService.setData(KEYS.SERVICES_HEADER, header),
   

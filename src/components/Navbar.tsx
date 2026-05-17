@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Globe } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { contentService, NavbarContent } from '@/services/contentService';
@@ -27,13 +27,19 @@ const Navbar = () => {
     )}>
       <div className="max-w-7xl mx-auto flex justify-between items-center">
         <a href="/" className="flex items-center gap-3 group cursor-pointer shrink-0">
-          <div className="w-10 h-10 bg-slate-900 flex items-center justify-center rounded-full transition-transform duration-500 group-hover:rotate-[360deg]">
-            <span className="text-white font-serif text-xl">{content.logoText.charAt(0)}</span>
-          </div>
-          <div className="flex flex-col">
-            <span className="text-lg font-bold tracking-[0.2em] text-slate-900 leading-none">{content.logoText}</span>
-            <span className="text-[10px] font-medium text-slate-400 tracking-[0.4em] uppercase">{content.logoSubtext}</span>
-          </div>
+          {content.logoImage ? (
+            <img src={content.logoImage} alt="Logo" className="h-10 w-auto object-contain" />
+          ) : (
+            <>
+              <div className="w-10 h-10 bg-slate-900 flex items-center justify-center rounded-full transition-transform duration-500 group-hover:rotate-[360deg]">
+                <span className="text-white font-serif text-xl">{content.logoText.charAt(0)}</span>
+              </div>
+              <div className="flex flex-col">
+                <span className="text-lg font-bold tracking-[0.2em] text-slate-900 leading-none">{content.logoText}</span>
+                <span className="text-[10px] font-medium text-slate-400 tracking-[0.4em] uppercase">{content.logoSubtext}</span>
+              </div>
+            </>
+          )}
         </a>
         
         <div className="hidden lg:flex items-center gap-6 xl:gap-10">

@@ -37,7 +37,8 @@ import {
   Video,
   Save,
   Navigation,
-  Layout
+  Layout,
+  Image as LucideImage
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -97,18 +98,18 @@ const HomepageContent = () => {
   };
 
   const menuItems = [
-    { id: 'navbar', label: 'Navigation Bar', icon: Navigation },
-    { id: 'hero', label: 'Hero Banner', icon: Type },
-    { id: 'journey', label: 'Patient Journey', icon: Sparkles },
-    { id: 'services', label: 'Services Header', icon: Stethoscope },
-    { id: 'results', label: 'Results Header', icon: ImageIcon },
-    { id: 'discovery', label: 'Smile Discovery', icon: Wand2 },
-    { id: 'tech', label: 'Tech Header', icon: Maximize },
-    { id: 'about', label: 'About Content', icon: FileText },
-    { id: 'testimonials', label: 'Voices Header', icon: MessageSquare },
-    { id: 'faq', label: 'FAQ Manager', icon: HelpCircle },
-    { id: 'contact', label: 'Contact & Booking', icon: Phone },
-    { id: 'footer', label: 'Footer Content', icon: Layout },
+    { id: 'navbar', label: 'Navbar', icon: Navigation },
+    { id: 'hero', label: 'Hero', icon: Type },
+    { id: 'journey', label: 'Journey', icon: Sparkles },
+    { id: 'services', label: 'Services', icon: Stethoscope },
+    { id: 'results', label: 'Results', icon: ImageIcon },
+    { id: 'discovery', label: 'Discovery', icon: Wand2 },
+    { id: 'tech', label: 'Tech', icon: Maximize },
+    { id: 'about', label: 'About', icon: FileText },
+    { id: 'testimonials', label: 'Voices', icon: MessageSquare },
+    { id: 'faq', label: 'FAQ', icon: HelpCircle },
+    { id: 'contact', label: 'Contact', icon: Phone },
+    { id: 'footer', label: 'Footer', icon: Layout },
   ];
 
   return (
@@ -156,6 +157,10 @@ const HomepageContent = () => {
                   <div className="space-y-2">
                     <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Logo Subtext</label>
                     <Input value={navbar.logoSubtext} onChange={(e) => setNavbar({...navbar, logoSubtext: e.target.value})} />
+                  </div>
+                  <div className="space-y-2 col-span-full">
+                    <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest flex items-center gap-2"><LucideImage size={12} /> Logo Image URL (Optional)</label>
+                    <Input value={navbar.logoImage} onChange={(e) => setNavbar({...navbar, logoImage: e.target.value})} placeholder="https://... (Leave empty to use text logo)" />
                   </div>
                   <div className="space-y-2">
                     <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">CTA Button Text</label>
