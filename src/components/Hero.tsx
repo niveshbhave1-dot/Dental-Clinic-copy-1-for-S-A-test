@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Play, X } from 'lucide-react';
+import { ArrowRight, Play } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { contentService, HeroContent } from '@/services/contentService';
 import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
@@ -34,26 +34,6 @@ const Hero = () => {
         </>
       );
     }
-    
-    if (title.toLowerCase().includes('feels like you')) {
-      const main = title.split(/feels like you/i)[0];
-      return (
-        <>
-          <span className="block">{main}</span>
-          <span className="block text-slate-400 italic font-serif">feels like you.</span>
-        </>
-      );
-    }
-
-    const lastSpaceIndex = title.lastIndexOf(' ');
-    if (lastSpaceIndex !== -1) {
-      return (
-        <>
-          <span className="block">{title.substring(0, lastSpaceIndex)}</span>
-          <span className="block text-slate-400 italic font-serif">{title.substring(lastSpaceIndex + 1)}</span>
-        </>
-      );
-    }
     return title;
   };
 
@@ -69,7 +49,7 @@ const Hero = () => {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
               </span>
-              Now Accepting New Patients
+              {hero.tag}
             </div>
             
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-900 leading-[1.1] tracking-tight max-w-2xl">
@@ -83,11 +63,11 @@ const Hero = () => {
           
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
             <Button asChild size="lg" className="bg-slate-900 hover:bg-slate-800 text-white rounded-2xl px-10 h-16 text-sm font-bold tracking-widest uppercase shadow-xl shadow-slate-200 transition-all">
-              <a href="#contact">{hero.ctaText}</a>
+              <a href={hero.ctaLink}>{hero.ctaText}</a>
             </Button>
             
             <Button asChild variant="ghost" size="lg" className="rounded-2xl h-16 px-8 text-slate-900 font-bold tracking-widest uppercase hover:bg-slate-50 group">
-              <Link to="/gallery">
+              <Link to={hero.secondaryCtaLink}>
                 {hero.secondaryCtaText}
                 <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
@@ -103,15 +83,15 @@ const Hero = () => {
               ))}
             </div>
             <div className="text-sm">
-              <p className="font-bold text-slate-900">500+ Happy Patients</p>
-              <p className="text-slate-500">Rated 4.9/5 on Google</p>
+              <p className="font-bold text-slate-900">{hero.statsTitle}</p>
+              <p className="text-slate-500">{hero.statsSubtext}</p>
             </div>
           </div>
         </div>
 
         <div className="relative mt-12 lg:mt-0">
           <div className="relative aspect-[4/5] rounded-[40px] overflow-hidden shadow-2xl z-10">
-            <img src={hero.image} alt="Natural Smile Transformation" className="w-full h-full object-cover" />
+            <img src={hero.image} alt="Hero" className="w-full h-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent" />
             
             {hero.hasVideo && (
@@ -135,17 +115,6 @@ const Hero = () => {
               </Dialog>
             )}
           </div>
-          
-          <div className="absolute -bottom-8 left-4 lg:-left-12 bg-white p-6 rounded-3xl shadow-xl border border-slate-50 z-20 max-w-[240px] animate-in slide-in-from-bottom-4 duration-1000 delay-500">
-            <div className="flex items-center gap-3 mb-3">
-              <div className="w-10 h-10 rounded-full bg-emerald-50 flex items-center justify-center text-emerald-600">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              </div>
-              <span className="text-xs font-bold text-slate-900 uppercase tracking-wider">Natural Result</span>
-            </div>
-            <p className="text-xs text-slate-500 leading-relaxed">"It doesn't look like I had work done. It just looks like me."</p>
-          </div>
-          <div className="absolute -top-10 -right-10 w-40 h-40 bg-slate-100 rounded-full -z-10 blur-3xl opacity-50" />
         </div>
       </div>
     </Section>

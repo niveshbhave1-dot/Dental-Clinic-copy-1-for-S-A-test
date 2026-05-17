@@ -2,19 +2,19 @@
 
 import React, { useEffect, useState } from 'react';
 import { Star, Quote, ArrowRight } from 'lucide-react';
-import { contentService, Testimonial, SectionHeader, ClinicSettings } from '@/services/contentService';
+import { contentService, Testimonial, SectionHeader } from '@/services/contentService';
 import Section from './Section';
 
 const Testimonials = () => {
   const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
-  const [header, setHeader] = useState<SectionHeader>({ title: '', subtitle: '' });
-  const [settings, setSettings] = useState<ClinicSettings | null>(null);
+  const [header, setHeader] = useState<SectionHeader | null>(null);
 
   useEffect(() => {
     setTestimonials(contentService.getTestimonials());
     setHeader(contentService.getTestimonialsHeader());
-    setSettings(contentService.getSettings());
   }, []);
+
+  if (!header) return null;
 
   const renderTitle = (title: string) => {
     const parts = title.split('.');
@@ -22,16 +22,7 @@ const Testimonials = () => {
       return (
         <>
           {parts[0]} <br />
-          <span className="text-slate-400 italic font-serif">{parts[1]}</span>
-        </>
-      );
-    }
-    const lastSpaceIndex = title.lastIndexOf(' ');
-    if (lastSpaceIndex !== -1) {
-      return (
-        <>
-          {title.substring(0, lastSpaceIndex)} <br />
-          <span className="text-slate-400 italic font-serif">{title.substring(lastSpaceIndex + 1)}</span>
+          <span className="text-slate-400 italic font-serif">{parts[1].trim()}</span>
         </>
       );
     }
@@ -47,21 +38,17 @@ const Testimonials = () => {
               <Star key={i} size={14} className="fill-amber-400 text-amber-400" />
             ))}
           </div>
-          <span className="text-[10px] font-bold text-slate-900 tracking-widest uppercase ml-2">4.9/5 Google Rating</span>
+          <span className="text-[10px] font-bold text-slate-900 tracking-widest uppercase ml-2">{header.subtitle}</span>
         </div>
-        
         <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight leading-[1.1]">
           {renderTitle(header.title)}
         </h2>
+        {header.description && <p className="text-slate-500 max-w-2xl mx-auto">{header.description}</p>}
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {testimonials.slice(0, 6).map((item, i) => (
-          <div 
-            key={item.id} 
-            className="bg-white p-10 rounded-[40px] border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-500 group animate-in fade-in slide-in-from-bottom-4"
-            style={{ animationDelay: `${i * 100}ms` }}
-          >
+          <div key={item.id} className="bg-white p-10 rounded-[40px] border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-500 group animate-in fade-in slide-in-from-bottom-4" style={{ animationDelay: `${i * 100}ms` }}>
             <Quote className="text-slate-100 h-12 w-12 mb-6 group-hover:text-slate-200 transition-colors" />
             <p className="text-lg text-slate-600 leading-relaxed mb-8 italic">"{item.text}"</p>
             <div className="flex items-center gap-4">
@@ -75,17 +62,14 @@ const Testimonials = () => {
         ))}
       </div>
 
-      <div className="mt-20 flex flex-col items-center">
-        <a 
-          href={settings?.googleReviewsUrl || "#"} 
-          target="_blank" 
-          rel="noopener noreferrer"
-          className="inline-flex items-center justify-center px-10 py-5 bg-slate-900 text-white rounded-full font-bold text-sm tracking-widest uppercase hover:bg-slate-800 transition-all shadow-xl shadow-slate-200 group"
-        >
-          Read all reviews on Google
-          <ArrowRight size={18} className="ml-3 transition-transform group-hover:translate-x-1" />
-        </a>
-      </div>
+      {header.ctaText && (
+        <div className="mt-20 flex flex-col items-center">
+          <a href={header.ctaLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center px-10 py-5 bg-slate-900 text-white rounded-full font-bold text-sm tracking-widest uppercase hover:bg-slate-800 transition-all shadow-xl shadow-slate-200 group">
+            {header.ctaText}
+            <ArrowRight size={18} className="ml-3 transition-transform group-hover:translate-x-1" />
+          </a>
+        </div>
+      )}
     </Section>
   );
 };

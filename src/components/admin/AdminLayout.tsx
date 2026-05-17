@@ -1,6 +1,6 @@
 "use client";
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { 
   LayoutDashboard, 
@@ -15,7 +15,9 @@ import {
   LayoutTemplate,
   MessageSquare,
   ShieldCheck,
-  FileText
+  FileText,
+  PanelLeftClose,
+  PanelLeftOpen
 } from 'lucide-react';
 import { authService } from '@/services/authService';
 import { cn } from '@/lib/utils';
@@ -37,6 +39,7 @@ const menuItems = [
 const AdminLayout = ({ children }: { children: React.ReactNode }) => {
   const location = useLocation();
   const navigate = useNavigate();
+  const [isCollapsed, setIsCollapsed] = useState(false);
 
   const handleLogout = () => {
     authService.logout();
@@ -45,14 +48,25 @@ const AdminLayout = ({ children }: { children: React.ReactNode }) => {
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col lg:flex-row">
-      <aside className="w-full lg:w-64 bg-white border-b lg:border-b-0 lg:border-r border-slate-200 flex flex-col">
-        <div className="p-6 lg:p-8 flex items-center justify-between lg:block">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 bg-slate-900 rounded-lg flex items-center justify-center">
+      <aside className={cn(
+        "bg-white border-b lg:border-b-0 lg:border-r border-slate-200 flex flex-col transition-all duration-300 ease-in-out relative",
+        isCollapsed ? "w-full lg:w-20" : "w-full lg:w-64"
+      )}>
+        <div className="p-6 lg:p-8 flex items-center justify-between">
+          <div className="flex items-center gap-3 overflow-hidden">
+            <div className="w-8 h-8 bg-slate-900 rounded-lg flex items-center justify-center shrink-0">
               <span className="text-white font-bold text-sm">S</span>
             </div>
-            <span className="font-bold tracking-widest text-xs uppercase">Admin Panel</span>
+            {!isCollapsed && (
+              <span className="font-bold tracking-widest text-xs uppercase whitespace-nowrap animate-in fade-in duration-500">Admin Panel</span>
+            )}
           </div>
+          <button 
+            onClick={() => setIsCollapsed(!isCollapsed)}
+            className="hidden lg:flex p-1.5 hover:bg-slate-50 rounded-lg text-slate-400 transition-colors"
+          >
+            {isCollapsed ? <PanelLeftOpen size={18} /> : <PanelLeftClose size={18} />}
+          </button>
         </div>
 
         <nav className="flex-1 px-4 py-2 lg:py-0 space-y-1 overflow-x-auto lg:overflow-x-visible flex lg:flex-col gap-2 lg:gap-1">
@@ -63,20 +77,33 @@ const AdminLayout = ({ children }: { children: React.ReactNode }) => {
                 key={item.path}
                 to={item.path}
                 className={cn(
-                  "flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium transition-all group whitespace-nowrap lg:whitespace-normal",
-                  isActive ? "bg-slate-900 text-white shadow-lg shadow-slate-200" : "text-slate-500 hover:bg-slate-50 hover:text-slate-900"
+                  "flex items-center px-4 py-3 rounded-xl text-sm font-medium transition-all group whitespace-nowrap",
+                  isActive ? "bg-slate-900 text-white shadow-lg shadow-slate-200" : "text-slate-500 hover:bg-slate-50 hover:text-slate-900",
+                  isCollapsed ? "lg:justify-center lg:px-0" : "justify-between"
                 )}
+                title={isCollapsed ? item.name : ""}
               >
-                <div className="flex items-center gap-3"><item.icon size={18} />{item.name}</div>
-                {isActive && <ChevronRight size={14} className="hidden lg:block" />}
+                <div className="flex items-center gap-3">
+                  <item.icon size={18} className="shrink-0" />
+                  {!isCollapsed && <span className="animate-in fade-in duration-500">{item.name}</span>}
+                </div>
+                {!isCollapsed && isActive && <ChevronRight size={14} className="hidden lg:block" />}
               </Link>
             );
           })}
         </nav>
 
         <div className="p-4 border-t border-slate-100 hidden lg:block">
-          <button onClick={handleLogout} className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-rose-500 hover:bg-rose-50 transition-all">
-            <LogOut size={18} /> Logout
+          <button 
+            onClick={handleLogout} 
+            className={cn(
+              "w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-rose-500 hover:bg-rose-50 transition-all",
+              isCollapsed && "justify-center px-0"
+            )}
+            title={isCollapsed ? "Logout" : ""}
+          >
+            <LogOut size={18} />
+            {!isCollapsed && <span className="animate-in fade-in duration-500">Logout</span>}
           </button>
         </div>
       </aside>
