@@ -6,6 +6,33 @@ export interface SectionHeader {
   subtitle: string;
 }
 
+export interface SectionConfig {
+  id: string;
+  name: string;
+  isVisible: boolean;
+  layout: 'default' | 'alternate' | 'compact';
+  spacingTop: number; // 0 to 10 scale
+  spacingBottom: number; // 0 to 10 scale
+}
+
+export interface SiteTheme {
+  primaryColor: string;
+  secondaryColor: string;
+  accentColor: string;
+  borderRadius: 'none' | 'sm' | 'md' | 'lg' | 'xl' | 'full';
+  horizontalPadding: number; // 1 to 5 scale
+}
+
+export interface SiteVersion {
+  id: string;
+  timestamp: string;
+  name: string;
+  data: {
+    sections: SectionConfig[];
+    theme: SiteTheme;
+  };
+}
+
 export interface ClinicSettings {
   name: string;
   tagline: string;
@@ -17,7 +44,6 @@ export interface ClinicSettings {
   heroTitle?: string;
   heroSubtitle?: string;
   showStickyCTA?: boolean;
-  // WhatsApp Notification Settings
   whatsappNotificationsEnabled: boolean;
   whatsappOwnerNumber: string;
   whatsappApiKey: string;
@@ -172,6 +198,27 @@ const DEFAULT_SETTINGS: ClinicSettings = {
   whatsappApiKey: ""
 };
 
+const DEFAULT_THEME: SiteTheme = {
+  primaryColor: "#0f172a", // Slate 900
+  secondaryColor: "#64748b", // Slate 500
+  accentColor: "#fbbf24", // Amber 400
+  borderRadius: "xl",
+  horizontalPadding: 3
+};
+
+const DEFAULT_SECTIONS: SectionConfig[] = [
+  { id: 'hero', name: 'Hero', isVisible: true, layout: 'default', spacingTop: 0, spacingBottom: 5 },
+  { id: 'journey', name: 'Journey', isVisible: true, layout: 'default', spacingTop: 5, spacingBottom: 5 },
+  { id: 'services', name: 'Services', isVisible: true, layout: 'default', spacingTop: 5, spacingBottom: 5 },
+  { id: 'results', name: 'Results', isVisible: true, layout: 'default', spacingTop: 5, spacingBottom: 5 },
+  { id: 'assessment', name: 'Discovery', isVisible: true, layout: 'default', spacingTop: 5, spacingBottom: 5 },
+  { id: 'tech', name: 'Technology', isVisible: true, layout: 'default', spacingTop: 5, spacingBottom: 5 },
+  { id: 'about', name: 'About', isVisible: true, layout: 'default', spacingTop: 5, spacingBottom: 5 },
+  { id: 'testimonials', name: 'Voices', isVisible: true, layout: 'default', spacingTop: 5, spacingBottom: 5 },
+  { id: 'faq', name: 'FAQ', isVisible: true, layout: 'default', spacingTop: 5, spacingBottom: 5 },
+  { id: 'contact', name: 'Contact', isVisible: true, layout: 'default', spacingTop: 5, spacingBottom: 5 }
+];
+
 const DEFAULT_HERO: HeroContent = {
   title: "A Smile That. Feels Like You.",
   subtitle: "Expert cosmetic dentistry designed to enhance your natural beauty. We focus on texture, light, and personality.",
@@ -305,6 +352,9 @@ const DEFAULT_BOOKING_FORM: BookingFormContent = {
 // Storage Keys
 const KEYS = {
   SETTINGS: 'ds_settings',
+  THEME: 'ds_theme',
+  SECTIONS_CONFIG: 'ds_sections_config',
+  VERSIONS: 'ds_versions',
   HERO: 'ds_hero',
   JOURNEY: 'ds_journey',
   JOURNEY_CTA: 'ds_journey_cta',
@@ -336,6 +386,41 @@ export const contentService = {
   },
   setData: <T>(key: string, data: T) => {
     localStorage.setItem(key, JSON.stringify(data));
+  },
+
+  // Theme & Layout Config
+  getTheme: () => contentService.getData<SiteTheme>(KEYS.THEME, DEFAULT_THEME),
+  saveTheme: (theme: SiteTheme) => contentService.setData(KEYS.THEME, theme),
+  
+  getSectionsConfig: () => contentService.getData<SectionConfig[]>(KEYS.SECTIONS_CONFIG, DEFAULT_SECTIONS),
+  saveSectionsConfig: (config: SectionConfig[]) => contentService.setData(KEYS.SECTIONS_CONFIG, config),
+
+  // Version History
+  getVersions: () => contentService.getData<SiteVersion[]>(KEYS.VERSIONS, []),
+  saveVersion: (name: string) => {
+    const versions = contentService.getVersions();
+    const newVersion: SiteVersion = {
+      id: Math.random().toString(36).substr(2, 9),
+      timestamp: new Date().toISOString(),
+      name,
+      data: {
+        sections: contentService.getSectionsConfig(),
+        theme: contentService.getTheme()
+      }
+    };
+    versions.unshift(newVersion);
+    contentService.setData(KEYS.VERSIONS, versions.slice(0, 10)); // Keep last 10
+    return newVersion;
+  },
+  restoreVersion: (id: string) => {
+    const versions = contentService.getVersions();
+    const version = versions.find(v => v.id === id);
+    if (version) {
+      contentService.saveSectionsConfig(version.data.sections);
+      contentService.saveTheme(version.data.theme);
+      return true;
+    }
+    return false;
   },
 
   // Settings
@@ -449,7 +534,7 @@ export const contentService = {
 
     try {
       const url = `https://api.callmebot.com/whatsapp.php?phone=${settings.whatsappOwnerNumber}&text=${encodeURIComponent(message)}&apikey=${settings.whatsappApiKey}`;
-      await fetch(url, { mode: 'no-cors' }); // CallMeBot API works with simple GET
+      await fetch(url, { mode: 'no-cors' });
     } catch (error) {
       console.error("WhatsApp notification failed:", error);
     }
@@ -463,7 +548,6 @@ export const contentService = {
     leads.unshift(newLead);
     contentService.setData(KEYS.LEADS, leads);
 
-    // Send Notification
     const msg = `*New Appointment Request*\n\n*Name:* ${lead.name}\n*Phone:* ${lead.phone}\n*Service:* ${lead.service}\n*Message:* ${lead.message || 'N/A'}`;
     contentService.sendWhatsAppNotification(msg);
   },
@@ -482,7 +566,6 @@ export const contentService = {
     leads.unshift(newLead);
     contentService.setData(KEYS.LEADS, leads);
 
-    // Send Notification
     const msg = `*New Newsletter Signup*\n\n*Email:* ${email}`;
     contentService.sendWhatsAppNotification(msg);
   },
@@ -501,7 +584,6 @@ export const contentService = {
     leads.unshift(newLead);
     contentService.setData(KEYS.LEADS, leads);
 
-    // Send Notification
     const answersStr = answers.map(a => `• ${a.question}: ${a.answer}`).join('\n');
     const msg = `*New Smile Discovery Result*\n\n*Name:* ${contact.name}\n*Phone:* ${contact.phone}\n\n*Answers:*\n${answersStr}`;
     contentService.sendWhatsAppNotification(msg);
