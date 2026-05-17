@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight, Sparkles, ArrowRight } from 'lucide-react';
 import { contentService, CaseStudy, SectionHeader } from '@/services/contentService';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
+import Section from './Section';
 
 const ComparisonSlider = ({ before, after }: { before: string; after: string }) => {
   const [sliderPos, setSliderPos] = useState(50);
@@ -86,44 +87,42 @@ const BeforeAfter = () => {
   };
 
   return (
-    <section id="results" className="py-24 md:py-32 bg-slate-50 overflow-hidden">
-      <div className="max-w-[1440px] mx-auto px-6 md:px-20">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-16 gap-8">
-          <div className="max-w-2xl space-y-6">
-            <div className="inline-flex items-center gap-3 text-slate-400 text-[10px] font-bold tracking-[0.3em] uppercase">
-              <Sparkles size={14} className="text-amber-400" />
-              {header.subtitle}
-            </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight leading-[1.1]">
-              {renderTitle(header.title)}
-            </h2>
+    <Section id="results" className="bg-slate-50 overflow-hidden">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-16 gap-8">
+        <div className="max-w-2xl space-y-6">
+          <div className="inline-flex items-center gap-3 text-slate-400 text-[10px] font-bold tracking-[0.3em] uppercase">
+            <Sparkles size={14} className="text-amber-400" />
+            {header.subtitle}
           </div>
-        </div>
-
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16">
-          {cases.slice(0, 2).map((item) => (
-            <div key={item.id} className="group space-y-8">
-              <div className="rounded-[40px] overflow-hidden shadow-2xl bg-white border border-slate-100 transition-transform duration-500 group-hover:scale-[1.01]">
-                <ComparisonSlider before={item.before} after={item.after} />
-              </div>
-              <div className="px-4 space-y-4">
-                <h3 className="text-2xl font-bold text-slate-900">{item.title}</h3>
-                <p className="text-slate-500 leading-relaxed">{item.shortDesc}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-20 flex justify-center">
-          <Button asChild variant="outline" className="rounded-full px-10 h-16 border-slate-200 text-slate-900 font-bold tracking-widest uppercase hover:bg-slate-900 hover:text-white transition-all group shadow-sm hover:shadow-xl hover:-translate-y-1">
-            <Link to="/gallery?tab=cases" className="flex items-center gap-3">
-              View All Case Studies
-              <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-2" />
-            </Link>
-          </Button>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight leading-[1.1]">
+            {renderTitle(header.title)}
+          </h2>
         </div>
       </div>
-    </section>
+
+      <div className="grid lg:grid-cols-2 gap-12 lg:gap-16">
+        {cases.slice(0, 2).map((item) => (
+          <div key={item.id} className="group space-y-8">
+            <div className="rounded-[40px] overflow-hidden shadow-2xl bg-white border border-slate-100 transition-transform duration-500 group-hover:scale-[1.01]">
+              <ComparisonSlider before={item.before} after={item.after} />
+            </div>
+            <div className="px-4 space-y-4">
+              <h3 className="text-2xl font-bold text-slate-900">{item.title}</h3>
+              <p className="text-slate-500 leading-relaxed">{item.shortDesc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-20 flex justify-center">
+        <Button asChild variant="outline" className="rounded-full px-10 h-16 border-slate-200 text-slate-900 font-bold tracking-widest uppercase hover:bg-slate-900 hover:text-white transition-all group shadow-sm hover:shadow-xl hover:-translate-y-1">
+          <Link to="/gallery?tab=cases" className="flex items-center gap-3">
+            View All Case Studies
+            <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-2" />
+          </Link>
+        </Button>
+      </div>
+    </Section>
   );
 };
 
