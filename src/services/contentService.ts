@@ -243,7 +243,7 @@ const DEFAULT_HERO: HeroContent = {
   ctaText: "Book Consultation",
   ctaLink: "#contact",
   secondaryCtaText: "View Gallery",
-  secondaryCtaLink: "/gallery",
+  secondaryCtaLink: "/gallery?tab=clinic",
   hasVideo: true,
   videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
   statsTitle: "500+ Happy Patients",
@@ -267,8 +267,21 @@ const DEFAULT_TECH: TechItem[] = [
 ];
 
 const DEFAULT_TESTIMONIALS: Testimonial[] = [
-  { id: '1', name: "Sarah Jenkins", role: "Patient", text: "The most comfortable dental experience I've ever had. My new smile looks so natural!", rating: 5, image: "https://i.pravatar.cc/150?u=sarah" },
-  { id: '2', name: "Michael Chen", role: "Patient", text: "Professional, high-tech, and very caring. Highly recommend for anyone nervous about the dentist.", rating: 5, image: "https://i.pravatar.cc/150?u=michael" }
+  { id: '1', name: "Sarah Jenkins", role: "Patient", text: "The most comfortable dental experience I've ever had. My new smile looks so natural and I couldn't be happier with the results!", rating: 5, image: "https://i.pravatar.cc/150?u=sarah" },
+  { id: '2', name: "Michael Chen", role: "Patient", text: "Professional, high-tech, and very caring. Highly recommend for anyone nervous about the dentist. They really take their time.", rating: 5, image: "https://i.pravatar.cc/150?u=michael" },
+  { id: '3', name: "Elena Rodriguez", role: "Patient", text: "I traveled from out of state for my veneers and it was worth every mile. The attention to detail is simply unmatched.", rating: 5, image: "https://i.pravatar.cc/150?u=elena" },
+  { id: '4', name: "David Thompson", role: "Patient", text: "The Invisalign process was so smooth. I finished my treatment 2 months early and my teeth look perfect.", rating: 5, image: "https://i.pravatar.cc/150?u=david" },
+  { id: '5', name: "Jessica Wu", role: "Patient", text: "Finally found a dentist that understands aesthetics. They didn't just fix my teeth, they designed a smile that fits my face.", rating: 5, image: "https://i.pravatar.cc/150?u=jessica" },
+  { id: '6', name: "Robert Miller", role: "Patient", text: "The technology here is incredible. Being able to see a 3D scan of my mouth instantly made the whole process so clear.", rating: 5, image: "https://i.pravatar.cc/150?u=robert" }
+];
+
+const DEFAULT_GALLERY: GalleryImage[] = [
+  { id: 'g1', url: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=800", caption: "Modern Treatment Suite", category: "Clinic" },
+  { id: 'g2', url: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&q=80&w=800", caption: "Advanced Diagnostics", category: "Clinic" },
+  { id: 'g3', url: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=800", caption: "Patient Comfort Lounge", category: "Clinic" },
+  { id: 'g4', url: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&q=80&w=800", caption: "Sterilization Center", category: "Clinic" },
+  { id: 'g5', url: "https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&q=80&w=800", caption: "Consultation Room", category: "Clinic" },
+  { id: 'g6', url: "https://images.unsplash.com/photo-1629909615184-74f495363b67?auto=format&fit=crop&q=80&w=800", caption: "Digital Lab", category: "Clinic" }
 ];
 
 const DEFAULT_FAQS: FAQItem[] = [
@@ -530,7 +543,7 @@ export const contentService = {
   getFAQs: () => contentService.getData<FAQItem[]>(KEYS.FAQS, DEFAULT_FAQS),
   saveFAQs: (items: FAQItem[]) => contentService.setData(KEYS.FAQS, items),
 
-  getGallery: () => contentService.getData<GalleryImage[]>(KEYS.GALLERY, []),
+  getGallery: () => contentService.getData<GalleryImage[]>(KEYS.GALLERY, DEFAULT_GALLERY),
   saveGalleryImage: (item: GalleryImage) => {
     const items = contentService.getGallery();
     const index = items.findIndex(i => i.id === item.id);
