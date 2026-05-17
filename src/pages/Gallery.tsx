@@ -38,7 +38,7 @@ const ComparisonSlider = ({ before, after }: { before: string; after: string }) 
   return (
     <div 
       ref={containerRef}
-      className="relative w-full aspect-[4/3] overflow-hidden cursor-ew-resize select-none rounded-[32px] border border-slate-100 shadow-xl"
+      className="relative w-full aspect-[4/3] overflow-hidden cursor-ew-resize select-none rounded-[32px] border border-white/20 shadow-2xl"
       onMouseDown={() => setIsResizing(true)}
       onTouchStart={() => setIsResizing(true)}
       onMouseMove={handleMove}
@@ -64,7 +64,7 @@ const CaseDetailModal = ({ caseStudy, onClose }: { caseStudy: CaseStudy; onClose
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6">
       <div className="absolute inset-0 bg-slate-950/80 backdrop-blur-md" onClick={onClose} />
-      <div className="relative bg-white w-full max-w-5xl max-h-[90vh] overflow-y-auto rounded-[40px] shadow-2xl animate-in zoom-in-95 duration-300">
+      <div className="relative bg-white w-full max-w-5xl max-h-[90vh] overflow-y-auto rounded-[48px] shadow-2xl animate-in zoom-in-95 duration-300">
         <button onClick={onClose} className="absolute top-8 right-8 w-12 h-12 bg-slate-100 rounded-full flex items-center justify-center hover:bg-slate-200 transition-colors z-10">
           <X size={24} />
         </button>
@@ -178,12 +178,16 @@ const Gallery = () => {
           </div>
 
           {activeTab === 'clinic' && (
-            <div className="columns-1 sm:columns-2 lg:columns-3 gap-8 space-y-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
               {gallery.map((img) => (
-                <div key={img.id} className="break-inside-avoid group relative rounded-[32px] overflow-hidden shadow-lg bg-white p-2">
-                  <img src={img.url} alt={img.caption} className="w-full h-auto rounded-[24px] transition-transform duration-700 group-hover:scale-105" />
-                  <div className="p-4">
-                    <p className="text-xs font-bold text-slate-900 uppercase tracking-widest">{img.caption}</p>
+                <div key={img.id} className="group relative rounded-[48px] overflow-hidden aspect-[4/5] transition-all duration-700 hover:shadow-2xl hover:-translate-y-2 cursor-pointer isolate">
+                  <div className="absolute inset-0 z-0">
+                    <img src={img.url} alt={img.caption} className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
+                  </div>
+                  <div className="relative z-10 h-full p-10 flex flex-col justify-end">
+                    <p className="text-xs font-bold text-white/60 uppercase tracking-[0.3em] mb-2">Studio Space</p>
+                    <h3 className="text-2xl font-bold text-white tracking-tight">{img.caption}</h3>
                   </div>
                 </div>
               ))}
@@ -191,20 +195,28 @@ const Gallery = () => {
           )}
 
           {activeTab === 'cases' && (
-            <div className="grid md:grid-cols-2 gap-12 lg:gap-20">
+            <div className="grid md:grid-cols-2 gap-12">
               {cases.map((item) => (
-                <div key={item.id} className="space-y-8 group cursor-pointer" onClick={() => setSelectedCase(item)}>
+                <div key={item.id} className="group bg-white rounded-[48px] p-6 border border-slate-100 shadow-sm hover:shadow-2xl transition-all duration-700 cursor-pointer" onClick={() => setSelectedCase(item)}>
                   <ComparisonSlider before={item.before} after={item.after} />
-                  <div className="space-y-4">
-                    <div className="flex items-center gap-4">
-                      <span className="text-[10px] font-bold text-slate-900 uppercase tracking-widest bg-white border border-slate-100 px-4 py-1.5 rounded-full shadow-sm">
+                  <div className="p-8 space-y-6">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[10px] font-bold text-slate-900 uppercase tracking-widest bg-slate-50 px-4 py-1.5 rounded-full border border-slate-100">
                         {item.category}
                       </span>
-                      <div className="h-[1px] flex-1 bg-slate-200" />
+                      <div className="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 group-hover:bg-slate-900 group-hover:text-white transition-all duration-500">
+                        <ArrowUpRight size={20} />
+                      </div>
                     </div>
-                    <h3 className="text-2xl font-bold text-slate-900 group-hover:text-slate-600 transition-colors">{item.title}</h3>
-                    <p className="text-slate-500 leading-relaxed">{item.shortDesc}</p>
-                    <button className="text-xs font-bold uppercase tracking-widest text-slate-900 border-b border-slate-900 pb-1">View Case Details</button>
+                    <div className="space-y-3">
+                      <h3 className="text-3xl font-bold text-slate-900">{item.title}</h3>
+                      <p className="text-slate-500 leading-relaxed line-clamp-2">{item.shortDesc}</p>
+                    </div>
+                    <div className="pt-4">
+                      <span className="text-[10px] font-bold text-slate-900 uppercase tracking-[0.3em] border-b border-slate-900/20 pb-1 group-hover:border-slate-900 transition-colors">
+                        View Case Details
+                      </span>
+                    </div>
                   </div>
                 </div>
               ))}
@@ -261,17 +273,24 @@ const Gallery = () => {
           )}
 
           {activeTab === 'tech' && (
-            <div className="grid sm:grid-cols-2 gap-8">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
               {tech.map((item) => {
                 const Icon = iconMap[item.icon] || Monitor;
                 return (
-                  <div key={item.id} className="bg-white p-10 rounded-[40px] border border-slate-100 shadow-sm flex flex-col lg:flex-row gap-8 items-center">
-                    <div className={cn("w-20 h-20 rounded-3xl flex items-center justify-center shrink-0", item.color)}>
-                      <Icon size={32} />
+                  <div key={item.id} className="group bg-white rounded-[48px] p-10 border border-slate-100 shadow-sm hover:shadow-2xl transition-all duration-700 flex flex-col justify-between aspect-[4/5]">
+                    <div className="space-y-8">
+                      <div className={cn("w-16 h-16 rounded-2xl flex items-center justify-center transition-transform duration-500 group-hover:scale-110", item.color)}>
+                        <Icon size={32} />
+                      </div>
+                      <div className="space-y-4">
+                        <h3 className="text-3xl font-bold text-slate-900 tracking-tight">{item.title}</h3>
+                        <p className="text-slate-500 leading-relaxed">{item.desc}</p>
+                      </div>
                     </div>
-                    <div className="space-y-3 text-center lg:text-left">
-                      <h3 className="text-2xl font-bold text-slate-900">{item.title}</h3>
-                      <p className="text-slate-500 leading-relaxed">{item.desc}</p>
+                    <div className="pt-8 border-t border-slate-50">
+                      <span className="text-[10px] font-bold text-slate-900 uppercase tracking-[0.3em] border-b border-slate-900/20 pb-1 group-hover:border-slate-900 transition-colors">
+                        Clinical Standards
+                      </span>
                     </div>
                   </div>
                 );
