@@ -11,9 +11,14 @@ import Section from './Section';
 const Hero = () => {
   const [hero, setHero] = useState<HeroContent | null>(null);
   const [isVideoOpen, setIsVideoOpen] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
-    setHero(contentService.getHero());
+    const data = contentService.getHero();
+    setHero(data);
+    // Small delay to ensure DOM is ready for transitions
+    const timer = setTimeout(() => setIsLoaded(true), 100);
+    return () => clearTimeout(timer);
   }, []);
 
   if (!hero) return null;
@@ -41,8 +46,12 @@ const Hero = () => {
     <Section id="hero" className="relative min-h-[85vh] flex items-center pt-32 md:pt-40 bg-white overflow-hidden">
       <div className="absolute top-0 right-0 w-1/3 h-full bg-slate-50 -z-10 hidden lg:block" />
       
-      <div className="grid lg:grid-cols-2 gap-16 lg:gap-20 items-center">
-        <div className="space-y-8 lg:space-y-10 animate-in fade-in slide-in-from-left-8 duration-1000">
+      <div className="grid lg:grid-cols-2 gap-16 lg:gap-20 items-center w-full">
+        <div 
+          className={`space-y-8 lg:space-y-10 transition-all duration-1000 relative z-20 ${
+            isLoaded ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'
+          }`}
+        >
           <div className="space-y-6">
             <div className="inline-flex items-center gap-3 px-3 py-1.5 rounded-full bg-slate-100 text-slate-500 text-[10px] font-bold tracking-[0.2em] uppercase">
               <span className="relative flex h-2 w-2">
@@ -89,7 +98,9 @@ const Hero = () => {
           </div>
         </div>
 
-        <div className="relative mt-12 lg:mt-0">
+        <div className={`relative mt-12 lg:mt-0 transition-all duration-1000 delay-300 ${
+          isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+        }`}>
           <div className="relative aspect-[4/5] rounded-[40px] overflow-hidden shadow-2xl z-10">
             <img src={hero.image} alt="Hero" className="w-full h-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent" />
