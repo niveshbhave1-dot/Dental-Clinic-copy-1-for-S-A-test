@@ -37,9 +37,12 @@ import {
   Columns,
   Layers,
   Type,
-  Image as ImageIcon,
+  ImageIcon,
   FileText,
-  Sparkles
+  Sparkles,
+  Video,
+  Wand2,
+  MessageSquare
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -325,9 +328,21 @@ const SectionManager = () => {
           <div className="space-y-12 animate-in fade-in duration-500">
             {/* Hero Section Content */}
             <div className="bg-white p-8 rounded-[32px] border border-slate-100 shadow-sm space-y-8">
-              <div className="flex items-center gap-3 pb-6 border-b border-slate-100">
-                <Type className="text-slate-400" size={20} />
-                <h3 className="text-xl font-bold">Hero Section</h3>
+              <div className="flex items-center justify-between pb-6 border-b border-slate-100">
+                <div className="flex items-center gap-3">
+                  <Type className="text-slate-400" size={20} />
+                  <h3 className="text-xl font-bold">Hero Section</h3>
+                </div>
+                {hero && (
+                  <div className="flex items-center gap-3 bg-slate-50 px-4 py-2 rounded-xl">
+                    <Label htmlFor="hero-video" className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Video Background</Label>
+                    <Switch 
+                      id="hero-video" 
+                      checked={hero.hasVideo} 
+                      onCheckedChange={(checked) => setHero({...hero, hasVideo: checked})} 
+                    />
+                  </div>
+                )}
               </div>
               {hero && (
                 <div className="grid gap-6">
@@ -341,6 +356,16 @@ const SectionManager = () => {
                       <Input value={hero.image} onChange={(e) => setHero({...hero, image: e.target.value})} />
                     </div>
                   </div>
+                  
+                  {hero.hasVideo && (
+                    <div className="space-y-2 animate-in fade-in slide-in-from-top-2">
+                      <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest flex items-center gap-2">
+                        <Video size={12} /> YouTube Video URL
+                      </label>
+                      <Input value={hero.videoUrl} onChange={(e) => setHero({...hero, videoUrl: e.target.value})} placeholder="https://www.youtube.com/watch?v=..." />
+                    </div>
+                  )}
+
                   <div className="space-y-2">
                     <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Subtitle</label>
                     <Textarea value={hero.subtitle} onChange={(e) => setHero({...hero, subtitle: e.target.value})} />
@@ -354,6 +379,62 @@ const SectionManager = () => {
                       <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Secondary CTA Text</label>
                       <Input value={hero.secondaryCtaText} onChange={(e) => setHero({...hero, secondaryCtaText: e.target.value})} />
                     </div>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Journey CTA Content */}
+            <div className="bg-white p-8 rounded-[32px] border border-slate-100 shadow-sm space-y-8">
+              <div className="flex items-center gap-3 pb-6 border-b border-slate-100">
+                <Sparkles className="text-slate-400" size={20} />
+                <h3 className="text-xl font-bold">Journey CTA Card</h3>
+              </div>
+              {journeyCta && (
+                <div className="grid gap-6">
+                  <div className="grid sm:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Badge Text</label>
+                      <Input value={journeyCta.badge} onChange={(e) => setJourneyCta({...journeyCta, badge: e.target.value})} />
+                    </div>
+                    <div className="space-y-2">
+                      <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Button Text</label>
+                      <Input value={journeyCta.buttonText} onChange={(e) => setJourneyCta({...journeyCta, buttonText: e.target.value})} />
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Title</label>
+                    <Input value={journeyCta.title} onChange={(e) => setJourneyCta({...journeyCta, title: e.target.value})} />
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Description</label>
+                    <Textarea value={journeyCta.description} onChange={(e) => setJourneyCta({...journeyCta, description: e.target.value})} />
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Discovery Success Content */}
+            <div className="bg-white p-8 rounded-[32px] border border-slate-100 shadow-sm space-y-8">
+              <div className="flex items-center gap-3 pb-6 border-b border-slate-100">
+                <Wand2 className="text-slate-400" size={20} />
+                <h3 className="text-xl font-bold">Discovery Success Message</h3>
+              </div>
+              {assessmentSuccess && (
+                <div className="grid gap-6">
+                  <div className="grid sm:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Success Title</label>
+                      <Input value={assessmentSuccess.title} onChange={(e) => setAssessmentSuccess({...assessmentSuccess, title: e.target.value})} />
+                    </div>
+                    <div className="space-y-2">
+                      <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Button Text</label>
+                      <Input value={assessmentSuccess.buttonText} onChange={(e) => setAssessmentSuccess({...assessmentSuccess, buttonText: e.target.value})} />
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Success Description</label>
+                    <Textarea value={assessmentSuccess.description} onChange={(e) => setAssessmentSuccess({...assessmentSuccess, description: e.target.value})} />
                   </div>
                 </div>
               )}
@@ -395,14 +476,13 @@ const SectionManager = () => {
               )}
             </div>
 
-            {/* Section Headers (Services, Results, Tech, etc.) */}
+            {/* Section Headers */}
             <div className="bg-white p-8 rounded-[32px] border border-slate-100 shadow-sm space-y-8">
               <div className="flex items-center gap-3 pb-6 border-b border-slate-100">
                 <Layers className="text-slate-400" size={20} />
                 <h3 className="text-xl font-bold">Section Headers</h3>
               </div>
               <div className="grid sm:grid-cols-2 gap-10">
-                {/* Services Header */}
                 <div className="space-y-4">
                   <h4 className="text-sm font-bold text-slate-900">Services Section</h4>
                   <div className="space-y-2">
@@ -415,7 +495,6 @@ const SectionManager = () => {
                   </div>
                 </div>
 
-                {/* Results Header */}
                 <div className="space-y-4">
                   <h4 className="text-sm font-bold text-slate-900">Results Section</h4>
                   <div className="space-y-2">
@@ -428,7 +507,6 @@ const SectionManager = () => {
                   </div>
                 </div>
 
-                {/* Tech Header */}
                 <div className="space-y-4">
                   <h4 className="text-sm font-bold text-slate-900">Technology Section</h4>
                   <div className="space-y-2">
@@ -441,7 +519,6 @@ const SectionManager = () => {
                   </div>
                 </div>
 
-                {/* Testimonials Header */}
                 <div className="space-y-4">
                   <h4 className="text-sm font-bold text-slate-900">Voices Section</h4>
                   <div className="space-y-2">
@@ -456,36 +533,38 @@ const SectionManager = () => {
               </div>
             </div>
 
-            {/* CTA & Forms Content */}
+            {/* Contact & Booking Content */}
             <div className="bg-white p-8 rounded-[32px] border border-slate-100 shadow-sm space-y-8">
               <div className="flex items-center gap-3 pb-6 border-b border-slate-100">
-                <Sparkles className="text-slate-400" size={20} />
-                <h3 className="text-xl font-bold">CTAs & Forms</h3>
+                <MessageSquare className="text-slate-400" size={20} />
+                <h3 className="text-xl font-bold">Contact & Booking Form</h3>
               </div>
               <div className="grid sm:grid-cols-2 gap-10">
-                {/* Journey CTA */}
                 <div className="space-y-4">
-                  <h4 className="text-sm font-bold text-slate-900">Journey CTA Card</h4>
+                  <h4 className="text-sm font-bold text-slate-900">Contact Header</h4>
                   <div className="space-y-2">
                     <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Title</label>
-                    <Input value={journeyCta?.title} onChange={(e) => setJourneyCta({...journeyCta!, title: e.target.value})} />
+                    <Input value={contactHeader?.title} onChange={(e) => setContactHeader({...contactHeader!, title: e.target.value})} />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Button Text</label>
-                    <Input value={journeyCta?.buttonText} onChange={(e) => setJourneyCta({...journeyCta!, buttonText: e.target.value})} />
+                    <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Subtitle</label>
+                    <Input value={contactHeader?.subtitle} onChange={(e) => setContactHeader({...contactHeader!, subtitle: e.target.value})} />
                   </div>
                 </div>
 
-                {/* Booking Form */}
                 <div className="space-y-4">
-                  <h4 className="text-sm font-bold text-slate-900">Contact Form Header</h4>
+                  <h4 className="text-sm font-bold text-slate-900">Booking Form Details</h4>
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Badge</label>
+                    <Input value={bookingForm?.badge} onChange={(e) => setBookingForm({...bookingForm!, badge: e.target.value})} />
+                  </div>
                   <div className="space-y-2">
                     <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Title</label>
                     <Input value={bookingForm?.title} onChange={(e) => setBookingForm({...bookingForm!, title: e.target.value})} />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Description</label>
-                    <Input value={bookingForm?.description} onChange={(e) => setBookingForm({...bookingForm!, description: e.target.value})} />
+                    <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Button Text</label>
+                    <Input value={bookingForm?.buttonText} onChange={(e) => setBookingForm({...bookingForm!, buttonText: e.target.value})} />
                   </div>
                 </div>
               </div>
