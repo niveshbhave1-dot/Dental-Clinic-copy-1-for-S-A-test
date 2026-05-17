@@ -250,6 +250,32 @@ const DEFAULT_HERO: HeroContent = {
   statsSubtext: "Rated 4.9/5 on Google"
 };
 
+const DEFAULT_SERVICES: Service[] = [
+  { id: '1', title: "Smile Design", desc: "A comprehensive approach to creating your perfect smile using digital mapping and custom veneers.", icon: "Sparkles", image: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&q=80&w=600", size: 'lg', color: 'bg-amber-500/10 text-amber-600', expectations: ["Digital Preview", "Custom Craftsmanship", "Natural Results"] },
+  { id: '2', title: "Dental Implants", desc: "Permanent, natural-looking replacements for missing teeth that restore both function and confidence.", icon: "Shield", image: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&q=80&w=600", size: 'sm', color: 'bg-blue-500/10 text-blue-600', expectations: ["Titanium Strength", "Bone Preservation", "Lifetime Solution"] },
+  { id: '3', title: "Invisalign", desc: "Straighten your teeth discreetly with clear, removable aligners tailored to your unique dental structure.", icon: "Heart", image: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=600", size: 'sm', color: 'bg-rose-500/10 text-rose-600', expectations: ["Nearly Invisible", "Removable", "Predictable Results"] }
+];
+
+const DEFAULT_CASES: CaseStudy[] = [
+  { id: '1', title: "Full Smile Makeover", category: "Cosmetic", shortDesc: "Complete transformation using 10 upper porcelain veneers.", longDesc: "Patient wanted to address discoloration and uneven edges. We used ultra-thin porcelain veneers to create a natural, bright smile.", before: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&q=80&w=600", after: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&q=80&w=600", duration: "2 Weeks", complexity: "Moderate" },
+  { id: '2', title: "Gap Closure", category: "Orthodontics", shortDesc: "Closing a midline diastema with Invisalign.", longDesc: "Using a series of clear aligners, we closed the gap between the front teeth in just 6 months.", before: "https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&q=80&w=600", after: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=600", duration: "6 Months", complexity: "Simple" }
+];
+
+const DEFAULT_TECH: TechItem[] = [
+  { id: '1', title: "3D Intraoral Scanner", desc: "No more messy impressions. We capture a precise digital map of your teeth in seconds.", icon: "Monitor", image: "", color: "bg-blue-500/10 text-blue-600" },
+  { id: '2', title: "Digital Smile Design", desc: "See your results before we even start. We use software to plan your perfect smile.", icon: "Sparkles", image: "", color: "bg-amber-500/10 text-amber-600" }
+];
+
+const DEFAULT_TESTIMONIALS: Testimonial[] = [
+  { id: '1', name: "Sarah Jenkins", role: "Patient", text: "The most comfortable dental experience I've ever had. My new smile looks so natural!", rating: 5, image: "https://i.pravatar.cc/150?u=sarah" },
+  { id: '2', name: "Michael Chen", role: "Patient", text: "Professional, high-tech, and very caring. Highly recommend for anyone nervous about the dentist.", rating: 5, image: "https://i.pravatar.cc/150?u=michael" }
+];
+
+const DEFAULT_FAQS: FAQItem[] = [
+  { id: '1', question: "How long does a smile makeover take?", answer: "Most smile makeovers can be completed in just 2-3 visits over a period of 2 weeks." },
+  { id: '2', question: "Is cosmetic dentistry painful?", answer: "We use advanced numbing techniques and offer sedation options to ensure your treatment is completely pain-free." }
+];
+
 const DEFAULT_JOURNEY: JourneyContent = {
   tag: "The Patient Experience",
   title: "A Seamless Path to. Exceptional Dental Care.",
@@ -465,7 +491,7 @@ export const contentService = {
   saveBookingForm: (form: BookingFormContent) => contentService.setData(KEYS.BOOKING_FORM, form),
 
   // Collections
-  getServices: () => contentService.getData<Service[]>(KEYS.SERVICES, []),
+  getServices: () => contentService.getData<Service[]>(KEYS.SERVICES, DEFAULT_SERVICES),
   saveService: (service: Service) => {
     const items = contentService.getServices();
     const index = items.findIndex(i => i.id === service.id);
@@ -474,7 +500,7 @@ export const contentService = {
   },
   deleteService: (id: string) => contentService.setData(KEYS.SERVICES, contentService.getServices().filter(i => i.id !== id)),
 
-  getTech: () => contentService.getData<TechItem[]>(KEYS.TECH, []),
+  getTech: () => contentService.getData<TechItem[]>(KEYS.TECH, DEFAULT_TECH),
   saveTech: (item: TechItem) => {
     const items = contentService.getTech();
     const index = items.findIndex(i => i.id === item.id);
@@ -483,7 +509,7 @@ export const contentService = {
   },
   deleteTech: (id: string) => contentService.setData(KEYS.TECH, contentService.getTech().filter(i => i.id !== id)),
 
-  getCases: () => contentService.getData<CaseStudy[]>(KEYS.CASES, []),
+  getCases: () => contentService.getData<CaseStudy[]>(KEYS.CASES, DEFAULT_CASES),
   saveCase: (item: CaseStudy) => {
     const items = contentService.getCases();
     const index = items.findIndex(i => i.id === item.id);
@@ -492,16 +518,16 @@ export const contentService = {
   },
   deleteCase: (id: string) => contentService.setData(KEYS.CASES, contentService.getCases().filter(i => i.id !== id)),
 
-  getTestimonials: () => contentService.getData<Testimonial[]>(KEYS.TESTIMONIALS, []),
+  getTestimonials: () => contentService.getData<Testimonial[]>(KEYS.TESTIMONIALS, DEFAULT_TESTIMONIALS),
   saveTestimonial: (item: Testimonial) => {
     const items = contentService.getTestimonials();
     const index = items.findIndex(i => i.id === item.id);
     if (index > -1) items[index] = item; else items.push(item);
-    contentService.setData(KEYS.TESTIMOLIALS, items);
+    contentService.setData(KEYS.TESTIMONIALS, items);
   },
   deleteTestimonial: (id: string) => contentService.setData(KEYS.TESTIMONIALS, contentService.getTestimonials().filter(i => i.id !== id)),
 
-  getFAQs: () => contentService.getData<FAQItem[]>(KEYS.FAQS, []),
+  getFAQs: () => contentService.getData<FAQItem[]>(KEYS.FAQS, DEFAULT_FAQS),
   saveFAQs: (items: FAQItem[]) => contentService.setData(KEYS.FAQS, items),
 
   getGallery: () => contentService.getData<GalleryImage[]>(KEYS.GALLERY, []),
