@@ -46,7 +46,7 @@ const Services = () => {
           {header.description && <p className="text-lg text-slate-500 leading-relaxed">{header.description}</p>}
         </div>
         {header.ctaText && (
-          <Link to={header.ctaLink || "/gallery?tab=services"} className="hidden lg:flex group items-center gap-3 text-slate-900 font-bold tracking-widest uppercase text-sm hover:text-slate-600 transition-colors">
+          <Link to={header.ctaLink || "/portfolio?tab=services"} className="hidden lg:flex group items-center gap-3 text-slate-900 font-bold tracking-widest uppercase text-sm hover:text-slate-600 transition-colors">
             {header.ctaText}
             <div className="w-10 h-10 rounded-full bg-white border border-slate-100 flex items-center justify-center group-hover:bg-slate-900 group-hover:text-white transition-all">
               <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
@@ -65,7 +65,7 @@ const Services = () => {
               </div>
               <h3 className="text-2xl font-bold text-slate-900 mb-4">{service.title}</h3>
               <p className="text-slate-500 leading-relaxed mb-8 flex-1">{service.desc}</p>
-              <Link to={`/gallery?tab=services&id=${service.id}`} className="inline-flex items-center gap-2 text-slate-900 font-bold text-sm tracking-widest uppercase group/link">
+              <Link to={`/portfolio?tab=services&id=${service.id}`} className="inline-flex items-center gap-2 text-slate-900 font-bold text-sm tracking-widest uppercase group/link">
                 Learn More
                 <ArrowRight size={16} className="transition-transform group-hover/link:translate-x-1" />
               </Link>
@@ -81,7 +81,7 @@ const Services = () => {
 
       {header.ctaText && (
         <div className="mt-16 flex lg:hidden justify-center">
-          <Link to={header.ctaLink || "/gallery?tab=services"} className="group flex items-center gap-3 text-slate-900 font-bold tracking-widest uppercase text-sm hover:text-slate-600 transition-colors">
+          <Link to={header.ctaLink || "/portfolio?tab=services"} className="group flex items-center gap-3 text-slate-900 font-bold tracking-widest uppercase text-sm hover:text-slate-600 transition-colors">
             {header.ctaText}
             <div className="w-12 h-12 rounded-full bg-white border border-slate-100 flex items-center justify-center group-hover:bg-slate-900 group-hover:text-white transition-all shadow-sm">
               <ArrowRight size={20} className="transition-transform group-hover:translate-x-1" />

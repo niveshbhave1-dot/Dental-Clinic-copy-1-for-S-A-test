@@ -64,7 +64,7 @@ const Results = () => {
                 <span className="px-4 py-1.5 rounded-full bg-slate-100 text-slate-500 text-[10px] font-bold uppercase tracking-widest">{item.category}</span>
               </div>
               <p className="text-slate-500 text-lg leading-relaxed">{item.shortDesc}</p>
-              <Link to={`/gallery?tab=cases&id=${item.id}`} className="inline-flex items-center gap-3 text-slate-900 font-bold tracking-widest uppercase text-sm group/link">
+              <Link to={`/portfolio?tab=cases&id=${item.id}`} className="inline-flex items-center gap-3 text-slate-900 font-bold tracking-widest uppercase text-sm group/link">
                 View Case Details
                 <ArrowRight size={18} className="transition-transform group-hover/link:translate-x-2" />
               </Link>
@@ -82,7 +82,7 @@ const Results = () => {
       {header.ctaText && (
         <div className="mt-20 flex justify-center">
           <Button asChild className="bg-slate-900 hover:bg-slate-800 text-white rounded-full px-10 h-16 text-sm font-bold tracking-widest uppercase shadow-xl shadow-slate-200 transition-all group">
-            <Link to={header.ctaLink || "/gallery?tab=cases"}>
+            <Link to={header.ctaLink || "/portfolio?tab=cases"}>
               {header.ctaText}
               <ArrowRight className="ml-3 transition-transform group-hover:translate-x-1" size={18} />
             </Link>

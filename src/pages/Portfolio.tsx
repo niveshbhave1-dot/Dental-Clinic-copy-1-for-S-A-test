@@ -6,8 +6,8 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import SEO from '@/components/SEO';
 import ServiceDetailModal from '@/components/ServiceDetailModal';
-import { contentService, CaseStudy, GalleryImage, Service, TechItem } from '@/services/contentService';
-import { ChevronLeft, ChevronRight, ArrowLeft, Clock, BarChart3, X, Monitor, ShieldCheck, Zap, Smile, Sparkles, HeartPulse, Microscope, ArrowUpRight } from 'lucide-react';
+import { contentService, CaseStudy, GalleryImage, Service, TechItem, Doctor } from '@/services/contentService';
+import { ChevronLeft, ChevronRight, ArrowLeft, Clock, BarChart3, X, Monitor, ShieldCheck, Zap, Smile, Sparkles, HeartPulse, Microscope, ArrowUpRight, GraduationCap, Award } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const iconMap: Record<string, any> = { Monitor, ShieldCheck, Zap, Smile, Sparkles, HeartPulse, Microscope };
@@ -113,13 +113,14 @@ const CaseDetailModal = ({ caseStudy, onClose }: { caseStudy: CaseStudy; onClose
   );
 };
 
-const Gallery = () => {
+const Portfolio = () => {
   const [searchParams] = useSearchParams();
   const [cases, setCases] = useState<CaseStudy[]>([]);
   const [gallery, setGallery] = useState<GalleryImage[]>([]);
   const [services, setServices] = useState<Service[]>([]);
   const [tech, setTech] = useState<TechItem[]>([]);
-  const [activeTab, setActiveTab] = useState<'clinic' | 'cases' | 'services' | 'tech'>('clinic');
+  const [doctors, setDoctors] = useState<Doctor[]>([]);
+  const [activeTab, setActiveTab] = useState<'clinic' | 'cases' | 'services' | 'tech' | 'team'>('clinic');
   const [selectedCase, setSelectedCase] = useState<CaseStudy | null>(null);
   const [selectedService, setSelectedService] = useState<Service | null>(null);
 
@@ -128,11 +129,13 @@ const Gallery = () => {
     setGallery(contentService.getGallery());
     setServices(contentService.getServices());
     setTech(contentService.getTech());
+    setDoctors(contentService.getDoctors());
     
     const tab = searchParams.get('tab');
     if (tab === 'cases') setActiveTab('cases');
     else if (tab === 'services') setActiveTab('services');
     else if (tab === 'tech') setActiveTab('tech');
+    else if (tab === 'team') setActiveTab('team');
     else setActiveTab('clinic');
     
     window.scrollTo(0, 0);
@@ -161,6 +164,7 @@ const Gallery = () => {
             <div className="inline-flex p-2 bg-slate-100/50 backdrop-blur-sm rounded-full border border-slate-200/60 overflow-x-auto no-scrollbar max-w-full">
               {[
                 { id: 'clinic', label: 'Studio' },
+                { id: 'team', label: 'Team' },
                 { id: 'cases', label: 'Cases' },
                 { id: 'services', label: 'Treatments' },
                 { id: 'tech', label: 'Technology' }
@@ -193,6 +197,54 @@ const Gallery = () => {
                   <div className="relative z-10 h-full p-8 sm:p-10 flex flex-col justify-end">
                     <p className="text-[9px] font-bold text-white/50 uppercase tracking-[0.3em] mb-2">Studio Space</p>
                     <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">{img.caption}</h3>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* Team View */}
+          {activeTab === 'team' && (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-16 animate-in fade-in duration-700">
+              {doctors.map((doctor) => (
+                <div key={doctor.id} className="group space-y-8">
+                  <div className="relative aspect-[4/5] rounded-[40px] overflow-hidden shadow-2xl bg-slate-100 border border-slate-100">
+                    <img 
+                      src={doctor.image} 
+                      alt={doctor.name} 
+                      className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" 
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                  </div>
+                  
+                  <div className="space-y-6 px-4">
+                    <div className="space-y-2">
+                      <h3 className="text-3xl font-bold text-slate-900 tracking-tight">{doctor.name}</h3>
+                      <p className="text-blue-600 font-bold text-xs uppercase tracking-widest">{doctor.role}</p>
+                    </div>
+                    
+                    <p className="text-slate-500 leading-relaxed">{doctor.bio}</p>
+                    
+                    <div className="space-y-4 pt-4 border-t border-slate-100">
+                      <div className="flex items-start gap-3">
+                        <div className="w-8 h-8 rounded-lg bg-slate-50 flex items-center justify-center text-slate-400 shrink-0">
+                          <GraduationCap size={16} />
+                        </div>
+                        <div className="space-y-1">
+                          <p className="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Qualifications</p>
+                          <p className="text-slate-700 text-sm font-medium">{doctor.qualifications}</p>
+                        </div>
+                      </div>
+                      <div className="flex items-start gap-3">
+                        <div className="w-8 h-8 rounded-lg bg-slate-50 flex items-center justify-center text-slate-400 shrink-0">
+                          <Award size={16} />
+                        </div>
+                        <div className="space-y-1">
+                          <p className="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Experience</p>
+                          <p className="text-slate-700 text-sm font-medium">{doctor.experience}</p>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </div>
               ))}
@@ -315,4 +367,4 @@ const Gallery = () => {
   );
 };
 
-export default Gallery;
+export default Portfolio;

@@ -69,7 +69,7 @@ const TechSection = () => {
 
           {header.ctaText && (
             <Button asChild variant="outline" className="rounded-full px-10 h-16 border-slate-200 text-slate-900 font-bold tracking-widest uppercase hover:bg-slate-900 hover:text-white transition-all group shadow-sm hover:shadow-xl hover:-translate-y-1">
-              <Link to={header.ctaLink || "/gallery?tab=tech"} className="flex items-center gap-3">
+              <Link to={header.ctaLink || "/portfolio?tab=tech"} className="flex items-center gap-3">
                 {header.ctaText}
                 <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-2" />
               </Link>

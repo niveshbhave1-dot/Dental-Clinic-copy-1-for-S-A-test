@@ -76,7 +76,7 @@ const Hero = () => {
             </Button>
             
             <Button asChild variant="ghost" size="lg" className="rounded-2xl h-16 px-8 text-slate-900 font-bold tracking-widest uppercase hover:bg-slate-50 group">
-              <Link to={hero.secondaryCtaLink}>
+              <Link to={hero.secondaryCtaLink || "/portfolio?tab=clinic"}>
                 {hero.secondaryCtaText}
                 <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>

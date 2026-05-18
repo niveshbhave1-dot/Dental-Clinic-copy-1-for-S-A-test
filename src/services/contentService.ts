@@ -252,8 +252,8 @@ const DEFAULT_HERO: HeroContent = {
   image: "https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&q=80&w=800",
   ctaText: "Book Consultation",
   ctaLink: "#contact",
-  secondaryCtaText: "View Gallery",
-  secondaryCtaLink: "/gallery?tab=clinic",
+  secondaryCtaText: "View Portfolio",
+  secondaryCtaLink: "/portfolio?tab=clinic",
   hasVideo: true,
   videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
   statsTitle: "500+ Happy Patients",
@@ -496,16 +496,16 @@ export const contentService = {
   saveAbout: (about: AboutContent) => contentService.setData(KEYS.ABOUT, about),
 
   // Section Headers
-  getServicesHeader: () => contentService.getData<SectionHeader>(KEYS.SERVICES_HEADER, { title: "High Tech. Human Touch.", subtitle: "Our Expertise", description: "We combine clinical excellence with a warm, patient-focused approach.", ctaText: "View All Treatments", ctaLink: "/gallery?tab=services" }),
+  getServicesHeader: () => contentService.getData<SectionHeader>(KEYS.SERVICES_HEADER, { title: "High Tech. Human Touch.", subtitle: "Our Expertise", description: "We combine clinical excellence with a warm, patient-focused approach.", ctaText: "View All Treatments", ctaLink: "/portfolio?tab=services" }),
   saveServicesHeader: (header: SectionHeader) => contentService.setData(KEYS.SERVICES_HEADER, header),
   
-  getTechHeader: () => contentService.getData<SectionHeader>(KEYS.TECH_HEADER, { title: "Modern Standards. Proven Results.", subtitle: "The Clinical Edge", description: "Our studio is equipped with the latest dental technology for precise diagnostics and pain-free treatments.", ctaText: "Explore Our Tech", ctaLink: "/gallery?tab=tech" }),
+  getTechHeader: () => contentService.getData<SectionHeader>(KEYS.TECH_HEADER, { title: "Modern Standards. Proven Results.", subtitle: "The Clinical Edge", description: "Our studio is equipped with the latest dental technology for precise diagnostics and pain-free treatments.", ctaText: "Explore Our Tech", ctaLink: "/portfolio?tab=tech" }),
   saveTechHeader: (header: SectionHeader) => contentService.setData(KEYS.TECH_HEADER, header),
   
-  getCasesHeader: () => contentService.getData<SectionHeader>(KEYS.CASES_HEADER, { title: "Artful Smiles. Proven Results.", subtitle: "Clinical Artistry", description: "See the real transformations we've achieved for our patients.", ctaText: "View All Case Studies", ctaLink: "/gallery?tab=cases" }),
+  getCasesHeader: () => contentService.getData<SectionHeader>(KEYS.CASES_HEADER, { title: "Artful Smiles. Proven Results.", subtitle: "Clinical Artistry", description: "See the real transformations we've achieved for our patients.", ctaText: "View All Case Studies", ctaLink: "/portfolio?tab=cases" }),
   saveCasesHeader: (header: SectionHeader) => contentService.setData(KEYS.CASES_HEADER, header),
 
-  getDoctorsHeader: () => contentService.getData<SectionHeader>(KEYS.DOCTORS_HEADER, { title: "Clinical Excellence. Personal Care.", subtitle: "The Specialists", description: "Meet the dedicated professionals behind your transformation.", ctaText: "Meet Our Full Team", ctaLink: "/team" }),
+  getDoctorsHeader: () => contentService.getData<SectionHeader>(KEYS.DOCTORS_HEADER, { title: "Clinical Excellence. Personal Care.", subtitle: "The Specialists", description: "Meet the dedicated professionals behind your transformation.", ctaText: "Meet Our Full Team", ctaLink: "/portfolio?tab=team" }),
   saveDoctorsHeader: (header: SectionHeader) => contentService.setData(KEYS.DOCTORS_HEADER, header),
   
   getTestimonialsHeader: () => contentService.getData<SectionHeader>(KEYS.TESTIMONIALS_HEADER, { title: "Patient Stories. Real Voices.", subtitle: "Patient Stories", description: "Hear from those who have experienced the Dental Studio difference.", ctaText: "Read Google Reviews", ctaLink: "https://google.com" }),

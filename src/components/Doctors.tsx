@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { contentService, Doctor, SectionHeader } from '@/services/contentService';
 import { GraduationCap, Award, Sparkles, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { Button } from '@/components/ui/button';
 import Section from './Section';
 
 const Doctors = () => {
@@ -44,7 +45,7 @@ const Doctors = () => {
           {header.description && <p className="text-lg text-slate-500 leading-relaxed">{header.description}</p>}
         </div>
         {header.ctaText && (
-          <Link to={header.ctaLink || "/team"} target="_blank" className="hidden lg:flex group items-center gap-3 text-slate-900 font-bold tracking-widest uppercase text-sm hover:text-slate-600 transition-colors">
+          <Link to={header.ctaLink || "/portfolio?tab=team"} className="hidden lg:flex group items-center gap-3 text-slate-900 font-bold tracking-widest uppercase text-sm hover:text-slate-600 transition-colors">
             {header.ctaText}
             <div className="w-10 h-10 rounded-full bg-white border border-slate-100 flex items-center justify-center group-hover:bg-slate-900 group-hover:text-white transition-all">
               <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
@@ -100,7 +101,7 @@ const Doctors = () => {
 
       {header.ctaText && (
         <div className="mt-16 flex lg:hidden justify-center">
-          <Link to={header.ctaLink || "/team"} target="_blank" className="group flex items-center gap-3 text-slate-900 font-bold tracking-widest uppercase text-sm hover:text-slate-600 transition-colors">
+          <Link to={header.ctaLink || "/portfolio?tab=team"} className="group flex items-center gap-3 text-slate-900 font-bold tracking-widest uppercase text-sm hover:text-slate-600 transition-colors">
             {header.ctaText}
             <div className="w-12 h-12 rounded-full bg-white border border-slate-100 flex items-center justify-center group-hover:bg-slate-900 group-hover:text-white transition-all shadow-sm">
               <ArrowRight size={20} className="transition-transform group-hover:translate-x-1" />
