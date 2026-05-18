@@ -1,0 +1,93 @@
+"use client";
+
+import React, { useEffect, useState } from 'react';
+import { contentService, Doctor, SectionHeader } from '@/services/contentService';
+import { GraduationCap, Award, Sparkles } from 'lucide-react';
+import Section from './Section';
+
+const Doctors = () => {
+  const [doctors, setDoctors] = useState<Doctor[]>([]);
+  const [header, setHeader] = useState<SectionHeader | null>(null);
+
+  useEffect(() => {
+    setDoctors(contentService.getDoctors());
+    setHeader(contentService.getDoctorsHeader());
+  }, []);
+
+  if (!header || doctors.length === 0) return null;
+
+  const renderTitle = (title: string) => {
+    const parts = title.split('.');
+    if (parts.length > 1 && parts[1].trim()) {
+      return (
+        <>
+          {parts[0]} <br />
+          <span className="text-slate-400 italic font-serif">{parts[1].trim()}</span>
+        </>
+      );
+    }
+    return title;
+  };
+
+  return (
+    <Section id="doctors" className="bg-white">
+      <div className="flex flex-col items-center text-center mb-16 md:mb-24 space-y-6">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-50 text-slate-500 text-[10px] font-bold tracking-[0.2em] uppercase border border-slate-100">
+          <Sparkles size={12} className="text-amber-400" />
+          {header.subtitle}
+        </div>
+        <h2 className="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight leading-[1.1] max-w-3xl">
+          {renderTitle(header.title)}
+        </h2>
+        {header.description && <p className="text-lg text-slate-500 leading-relaxed max-w-2xl mx-auto">{header.description}</p>}
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-16">
+        {doctors.map((doctor) => (
+          <div key={doctor.id} className="group space-y-8">
+            <div className="relative aspect-[4/5] rounded-[48px] overflow-hidden shadow-2xl bg-slate-100">
+              <img 
+                src={doctor.image} 
+                alt={doctor.name} 
+                className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" 
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+            </div>
+            
+            <div className="space-y-6 px-4">
+              <div className="space-y-2">
+                <h3 className="text-3xl font-bold text-slate-900 tracking-tight">{doctor.name}</h3>
+                <p className="text-blue-600 font-bold text-xs uppercase tracking-widest">{doctor.role}</p>
+              </div>
+              
+              <p className="text-slate-500 leading-relaxed">{doctor.bio}</p>
+              
+              <div className="space-y-4 pt-4 border-t border-slate-100">
+                <div className="flex items-start gap-3">
+                  <div className="w-8 h-8 rounded-lg bg-slate-50 flex items-center justify-center text-slate-400 shrink-0">
+                    <GraduationCap size={16} />
+                  </div>
+                  <div className="space-y-1">
+                    <p className="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Qualifications</p>
+                    <p className="text-slate-700 text-sm font-medium">{doctor.qualifications}</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <div className="w-8 h-8 rounded-lg bg-slate-50 flex items-center justify-center text-slate-400 shrink-0">
+                    <Award size={16} />
+                  </div>
+                  <div className="space-y-1">
+                    <p className="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Experience</p>
+                    <p className="text-slate-700 text-sm font-medium">{doctor.experience}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </Section>
+  );
+};
+
+export default Doctors;

@@ -170,6 +170,16 @@ export interface TechItem {
   color: string;
 }
 
+export interface Doctor {
+  id: string;
+  name: string;
+  role: string;
+  qualifications: string;
+  experience: string;
+  bio: string;
+  image: string;
+}
+
 export interface Lead {
   id: string;
   name: string;
@@ -254,6 +264,11 @@ const DEFAULT_SERVICES: Service[] = [
   { id: '1', title: "Smile Design", desc: "A comprehensive approach to creating your perfect smile using digital mapping and custom veneers.", icon: "Sparkles", image: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&q=80&w=600", size: 'lg', color: 'bg-amber-500/10 text-amber-600', expectations: ["Digital Preview", "Custom Craftsmanship", "Natural Results"] },
   { id: '2', title: "Dental Implants", desc: "Permanent, natural-looking replacements for missing teeth that restore both function and confidence.", icon: "Shield", image: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&q=80&w=600", size: 'sm', color: 'bg-blue-500/10 text-blue-600', expectations: ["Titanium Strength", "Bone Preservation", "Lifetime Solution"] },
   { id: '3', title: "Invisalign", desc: "Straighten your teeth discreetly with clear, removable aligners tailored to your unique dental structure.", icon: "Heart", image: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=600", size: 'sm', color: 'bg-rose-500/10 text-rose-600', expectations: ["Nearly Invisible", "Removable", "Predictable Results"] }
+];
+
+const DEFAULT_DOCTORS: Doctor[] = [
+  { id: '1', name: "Dr. Sarah Mitchell", role: "Lead Cosmetic Dentist", qualifications: "DDS, Master of Aesthetic Dentistry", experience: "12+ Years Experience", bio: "Specializing in natural-looking veneers and full smile reconstructions with a focus on facial harmony.", image: "https://images.unsplash.com/photo-1559839734-2b71f153678f?auto=format&fit=crop&q=80&w=400" },
+  { id: '2', name: "Dr. James Wilson", role: "Implant Specialist", qualifications: "DDS, PhD in Implantology", experience: "15+ Years Experience", bio: "Expert in complex dental implants and bone grafting, dedicated to restoring function and confidence.", image: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&q=80&w=400" }
 ];
 
 const DEFAULT_CASES: CaseStudy[] = [
@@ -371,6 +386,7 @@ const DEFAULT_SECTIONS: SectionConfig[] = [
   { id: 'services', name: 'Services', isVisible: true, layout: 'default', spacingTop: 5, spacingBottom: 5 },
   { id: 'results', name: 'Results', isVisible: true, layout: 'default', spacingTop: 5, spacingBottom: 5 },
   { id: 'assessment', name: 'Discovery', isVisible: true, layout: 'default', spacingTop: 5, spacingBottom: 5 },
+  { id: 'doctors', name: 'Medical Team', isVisible: true, layout: 'default', spacingTop: 5, spacingBottom: 5 },
   { id: 'tech', name: 'Technology', isVisible: true, layout: 'default', spacingTop: 5, spacingBottom: 5 },
   { id: 'about', name: 'About', isVisible: true, layout: 'default', spacingTop: 5, spacingBottom: 5 },
   { id: 'testimonials', name: 'Voices', isVisible: true, layout: 'default', spacingTop: 5, spacingBottom: 5 },
@@ -392,6 +408,7 @@ const KEYS = {
   SERVICES_HEADER: 'ds_services_header_v2',
   TECH_HEADER: 'ds_tech_header_v2',
   CASES_HEADER: 'ds_cases_header_v2',
+  DOCTORS_HEADER: 'ds_doctors_header_v2',
   TESTIMONIALS_HEADER: 'ds_testimonials_header_v2',
   FAQS_HEADER: 'ds_faqs_header_v2',
   CONTACT_HEADER: 'ds_contact_header_v2',
@@ -399,6 +416,7 @@ const KEYS = {
   FOOTER: 'ds_footer_v2',
   SERVICES: 'ds_services',
   TECH: 'ds_tech',
+  DOCTORS: 'ds_doctors',
   LEADS: 'ds_leads',
   CASES: 'ds_cases',
   GALLERY: 'ds_gallery',
@@ -485,6 +503,9 @@ export const contentService = {
   
   getCasesHeader: () => contentService.getData<SectionHeader>(KEYS.CASES_HEADER, { title: "Artful Smiles. Proven Results.", subtitle: "Clinical Artistry", description: "See the real transformations we've achieved for our patients.", ctaText: "View All Case Studies", ctaLink: "/gallery?tab=cases" }),
   saveCasesHeader: (header: SectionHeader) => contentService.setData(KEYS.CASES_HEADER, header),
+
+  getDoctorsHeader: () => contentService.getData<SectionHeader>(KEYS.DOCTORS_HEADER, { title: "Clinical Excellence. Personal Care.", subtitle: "The Specialists", description: "Meet the dedicated professionals behind your transformation." }),
+  saveDoctorsHeader: (header: SectionHeader) => contentService.setData(KEYS.DOCTORS_HEADER, header),
   
   getTestimonialsHeader: () => contentService.getData<SectionHeader>(KEYS.TESTIMONIALS_HEADER, { title: "Patient Stories. Real Voices.", subtitle: "Patient Stories", description: "Hear from those who have experienced the Dental Studio difference.", ctaText: "Read Google Reviews", ctaLink: "https://google.com" }),
   saveTestimonialsHeader: (header: SectionHeader) => contentService.setData(KEYS.TESTIMONIALS_HEADER, header),
@@ -521,6 +542,15 @@ export const contentService = {
     contentService.setData(KEYS.TECH, items);
   },
   deleteTech: (id: string) => contentService.setData(KEYS.TECH, contentService.getTech().filter(i => i.id !== id)),
+
+  getDoctors: () => contentService.getData<Doctor[]>(KEYS.DOCTORS, DEFAULT_DOCTORS),
+  saveDoctor: (item: Doctor) => {
+    const items = contentService.getDoctors();
+    const index = items.findIndex(i => i.id === item.id);
+    if (index > -1) items[index] = item; else items.push(item);
+    contentService.setData(KEYS.DOCTORS, items);
+  },
+  deleteDoctor: (id: string) => contentService.setData(KEYS.DOCTORS, contentService.getDoctors().filter(i => i.id !== id)),
 
   getCases: () => contentService.getData<CaseStudy[]>(KEYS.CASES, DEFAULT_CASES),
   saveCase: (item: CaseStudy) => {

@@ -9,6 +9,7 @@ import BeforeAfter from '@/components/BeforeAfter';
 import SmileAssessment from '@/components/SmileAssessment';
 import SignatureJourney from '@/components/SignatureJourney';
 import TechSection from '@/components/TechSection';
+import Doctors from '@/components/Doctors';
 import About from '@/components/About';
 import Testimonials from '@/components/Testimonials';
 import FAQ from '@/components/FAQ';
@@ -34,6 +35,7 @@ const Index = () => {
     services: <Services />,
     results: <BeforeAfter />,
     assessment: <SmileAssessment />,
+    doctors: <Doctors />,
     tech: <TechSection />,
     about: <About />,
     testimonials: <Testimonials />,

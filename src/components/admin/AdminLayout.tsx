@@ -18,7 +18,8 @@ import {
   FileText,
   PanelLeftClose,
   PanelLeftOpen,
-  Globe
+  Globe,
+  UserRound
 } from 'lucide-react';
 import { authService } from '@/services/authService';
 import { cn } from '@/lib/utils';
@@ -29,6 +30,7 @@ const menuItems = [
   { name: 'Homepage Content', icon: FileText, path: '/admin/content' },
   { name: 'Homepage Structure', icon: LayoutTemplate, path: '/admin/sections' },
   { name: 'Services', icon: Stethoscope, path: '/admin/services' },
+  { name: 'Medical Team', icon: UserRound, path: '/admin/doctors' },
   { name: 'Case Studies', icon: Sparkles, path: '/admin/cases' },
   { name: 'Technology', icon: Monitor, path: '/admin/tech' },
   { name: 'Testimonials', icon: MessageSquare, path: '/admin/testimonials' },

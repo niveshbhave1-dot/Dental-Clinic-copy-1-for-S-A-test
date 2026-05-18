@@ -38,7 +38,8 @@ import {
   Save,
   Navigation,
   Layout,
-  Image as LucideImage
+  Image as LucideImage,
+  UserRound
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -52,6 +53,7 @@ const HomepageContent = () => {
   const [servicesHeader, setServicesHeader] = useState<SectionHeader | null>(null);
   const [casesHeader, setCasesHeader] = useState<SectionHeader | null>(null);
   const [assessment, setAssessment] = useState<AssessmentContent | null>(null);
+  const [doctorsHeader, setDoctorsHeader] = useState<SectionHeader | null>(null);
   const [techHeader, setTechHeader] = useState<SectionHeader | null>(null);
   const [about, setAbout] = useState<AboutContent | null>(null);
   const [testimonialsHeader, setTestimonialsHeader] = useState<SectionHeader | null>(null);
@@ -68,6 +70,7 @@ const HomepageContent = () => {
     setServicesHeader(contentService.getServicesHeader());
     setCasesHeader(contentService.getCasesHeader());
     setAssessment(contentService.getAssessment());
+    setDoctorsHeader(contentService.getDoctorsHeader());
     setTechHeader(contentService.getTechHeader());
     setAbout(contentService.getAbout());
     setTestimonialsHeader(contentService.getTestimonialsHeader());
@@ -85,6 +88,7 @@ const HomepageContent = () => {
     if (servicesHeader) contentService.saveServicesHeader(servicesHeader);
     if (casesHeader) contentService.saveCasesHeader(casesHeader);
     if (assessment) contentService.saveAssessment(assessment);
+    if (doctorsHeader) contentService.saveDoctorsHeader(doctorsHeader);
     if (techHeader) contentService.saveTechHeader(techHeader);
     if (about) contentService.saveAbout(about);
     if (testimonialsHeader) contentService.saveTestimonialsHeader(testimonialsHeader);
@@ -104,6 +108,7 @@ const HomepageContent = () => {
     { id: 'services', label: 'Services', icon: Stethoscope },
     { id: 'results', label: 'Results', icon: ImageIcon },
     { id: 'discovery', label: 'Discovery', icon: Wand2 },
+    { id: 'doctors', label: 'Team', icon: UserRound },
     { id: 'tech', label: 'Tech', icon: Maximize },
     { id: 'about', label: 'About', icon: FileText },
     { id: 'testimonials', label: 'Voices', icon: MessageSquare },
@@ -476,7 +481,7 @@ const HomepageContent = () => {
             )}
 
             {/* SECTION HEADERS EDITOR */}
-            {(activeSection === 'services' || activeSection === 'results' || activeSection === 'tech' || activeSection === 'testimonials' || activeSection === 'faq' || activeSection === 'contact') && (
+            {(activeSection === 'services' || activeSection === 'results' || activeSection === 'doctors' || activeSection === 'tech' || activeSection === 'testimonials' || activeSection === 'faq' || activeSection === 'contact') && (
               <div className="bg-white p-8 rounded-[40px] border border-slate-100 shadow-sm space-y-8 animate-in fade-in slide-in-from-right-4">
                 <h3 className="text-xl font-bold pb-6 border-b border-slate-100">Section Header & CTA</h3>
                 {activeSection === 'services' && servicesHeader && (
@@ -520,6 +525,22 @@ const HomepageContent = () => {
                     <div className="space-y-2">
                       <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Description</label>
                       <Textarea value={casesHeader.description} onChange={(e) => setCasesHeader({...casesHeader, description: e.target.value})} />
+                    </div>
+                  </div>
+                )}
+                {activeSection === 'doctors' && doctorsHeader && (
+                  <div className="grid gap-6">
+                    <div className="space-y-2">
+                      <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Tag Badge</label>
+                      <Input value={doctorsHeader.subtitle} onChange={(e) => setDoctorsHeader({...doctorsHeader, subtitle: e.target.value})} />
+                    </div>
+                    <div className="space-y-2">
+                      <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Title</label>
+                      <Input value={doctorsHeader.title} onChange={(e) => setDoctorsHeader({...doctorsHeader, title: e.target.value})} />
+                    </div>
+                    <div className="space-y-2">
+                      <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Description</label>
+                      <Textarea value={doctorsHeader.description} onChange={(e) => setDoctorsHeader({...doctorsHeader, description: e.target.value})} />
                     </div>
                   </div>
                 )}
