@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { ArrowRight, Sparkles, ImageIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { contentService, CaseStudy, SectionHeader } from '@/services/contentService';
+import { Button } from '@/components/ui/button';
 import Section from './Section';
 
 const Results = () => {

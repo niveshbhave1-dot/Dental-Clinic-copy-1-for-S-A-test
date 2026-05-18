@@ -21,10 +21,10 @@ const ContentEditor = () => {
   }, []);
 
   const handleSave = () => {
-    if (hero) contentService.updateHero(hero);
-    if (about) contentService.updateAbout(about);
-    if (footer) contentService.updateFooter(footer);
-    if (settings) contentService.updateSettings(settings);
+    if (hero) contentService.saveHero(hero);
+    if (about) contentService.saveAbout(about);
+    if (footer) contentService.saveFooter(footer);
+    if (settings) contentService.saveSettings(settings);
     showSuccess("Content updated successfully!");
   };
 
