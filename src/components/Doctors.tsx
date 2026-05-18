@@ -46,7 +46,7 @@ const Doctors = () => {
       <div className="flex flex-wrap justify-center gap-10 lg:gap-16">
         {doctors.map((doctor) => (
           <div key={doctor.id} className="w-full md:w-[calc(50%-20px)] lg:w-[calc(33.333%-43px)] max-w-[400px] group space-y-8">
-            <div className="relative aspect-[4/5] rounded-[48px] overflow-hidden shadow-2xl bg-slate-100">
+            <div className="relative aspect-[4/5] rounded-[32px] overflow-hidden shadow-xl bg-slate-100 border border-slate-100">
               <img 
                 src={doctor.image} 
                 alt={doctor.name} 
