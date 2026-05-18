@@ -530,9 +530,19 @@ const HomepageContent = () => {
                 )}
                 {activeSection === 'doctors' && doctorsHeader && (
                   <div className="grid gap-6">
-                    <div className="space-y-2">
-                      <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Tag Badge</label>
-                      <Input value={doctorsHeader.subtitle} onChange={(e) => setDoctorsHeader({...doctorsHeader, subtitle: e.target.value})} />
+                    <div className="grid sm:grid-cols-2 gap-6">
+                      <div className="space-y-2">
+                        <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Tag Badge</label>
+                        <Input value={doctorsHeader.subtitle} onChange={(e) => setDoctorsHeader({...doctorsHeader, subtitle: e.target.value})} />
+                      </div>
+                      <div className="space-y-2">
+                        <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">CTA Text</label>
+                        <Input value={doctorsHeader.ctaText} onChange={(e) => setDoctorsHeader({...doctorsHeader, ctaText: e.target.value})} />
+                      </div>
+                      <div className="space-y-2">
+                        <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">CTA Link</label>
+                        <Input value={doctorsHeader.ctaLink} onChange={(e) => setDoctorsHeader({...doctorsHeader, ctaLink: e.target.value})} />
+                      </div>
                     </div>
                     <div className="space-y-2">
                       <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Title</label>

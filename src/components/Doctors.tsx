@@ -2,7 +2,9 @@
 
 import React, { useEffect, useState } from 'react';
 import { contentService, Doctor, SectionHeader } from '@/services/contentService';
-import { GraduationCap, Award, Sparkles } from 'lucide-react';
+import { GraduationCap, Award, Sparkles, ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Button } from '@/components/ui/button';
 import Section from './Section';
 
 const Doctors = () => {
@@ -44,7 +46,7 @@ const Doctors = () => {
 
       {/* Centered Flex Layout for better responsiveness with 1, 2, or 3+ doctors */}
       <div className="flex flex-wrap justify-center gap-10 lg:gap-16">
-        {doctors.map((doctor) => (
+        {doctors.slice(0, 3).map((doctor) => (
           <div key={doctor.id} className="w-full md:w-[calc(50%-20px)] lg:w-[calc(33.333%-43px)] max-w-[400px] group space-y-8">
             <div className="relative aspect-[4/5] rounded-[32px] overflow-hidden shadow-xl bg-slate-100 border border-slate-100">
               <img 
@@ -87,6 +89,17 @@ const Doctors = () => {
           </div>
         ))}
       </div>
+
+      {header.ctaText && (
+        <div className="mt-20 flex justify-center">
+          <Button asChild variant="outline" className="rounded-full px-10 h-16 border-slate-200 text-slate-900 font-bold tracking-widest uppercase hover:bg-slate-900 hover:text-white transition-all group shadow-sm hover:shadow-xl hover:-translate-y-1">
+            <Link to={header.ctaLink || "/team"} target="_blank" className="flex items-center gap-3">
+              {header.ctaText}
+              <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-2" />
+            </Link>
+          </Button>
+        </div>
+      )}
     </Section>
   );
 };

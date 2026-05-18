@@ -268,7 +268,8 @@ const DEFAULT_SERVICES: Service[] = [
 
 const DEFAULT_DOCTORS: Doctor[] = [
   { id: '1', name: "Dr. Ananya Sharma", role: "Lead Cosmetic Dentist", qualifications: "MDS (Prosthodontics), BDS", experience: "15+ Years Experience", bio: "Specializing in natural-looking veneers and full smile reconstructions with a focus on facial harmony and aesthetic precision.", image: "https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&q=80&w=800" },
-  { id: '2', name: "Dr. Rohan Malhotra", role: "Implant Specialist", qualifications: "MDS (Oral Surgery), BDS", experience: "12+ Years Experience", bio: "Expert in complex dental implants and bone grafting, dedicated to restoring function and confidence through advanced surgical techniques.", image: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&q=80&w=800" }
+  { id: '2', name: "Dr. Rohan Malhotra", role: "Implant Specialist", qualifications: "MDS (Oral Surgery), BDS", experience: "12+ Years Experience", bio: "Expert in complex dental implants and bone grafting, dedicated to restoring function and confidence through advanced surgical techniques.", image: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&q=80&w=800" },
+  { id: '3', name: "Dr. Vikram Mehta", role: "Orthodontist", qualifications: "MDS (Orthodontics), BDS", experience: "10+ Years Experience", bio: "Specialist in digital orthodontics and clear aligner therapy, helping patients achieve perfectly aligned smiles with minimal discomfort.", image: "https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&q=80&w=800" }
 ];
 
 const DEFAULT_CASES: CaseStudy[] = [
@@ -504,7 +505,7 @@ export const contentService = {
   getCasesHeader: () => contentService.getData<SectionHeader>(KEYS.CASES_HEADER, { title: "Artful Smiles. Proven Results.", subtitle: "Clinical Artistry", description: "See the real transformations we've achieved for our patients.", ctaText: "View All Case Studies", ctaLink: "/gallery?tab=cases" }),
   saveCasesHeader: (header: SectionHeader) => contentService.setData(KEYS.CASES_HEADER, header),
 
-  getDoctorsHeader: () => contentService.getData<SectionHeader>(KEYS.DOCTORS_HEADER, { title: "Clinical Excellence. Personal Care.", subtitle: "The Specialists", description: "Meet the dedicated professionals behind your transformation." }),
+  getDoctorsHeader: () => contentService.getData<SectionHeader>(KEYS.DOCTORS_HEADER, { title: "Clinical Excellence. Personal Care.", subtitle: "The Specialists", description: "Meet the dedicated professionals behind your transformation.", ctaText: "Meet Our Full Team", ctaLink: "/team" }),
   saveDoctorsHeader: (header: SectionHeader) => contentService.setData(KEYS.DOCTORS_HEADER, header),
   
   getTestimonialsHeader: () => contentService.getData<SectionHeader>(KEYS.TESTIMONIALS_HEADER, { title: "Patient Stories. Real Voices.", subtitle: "Patient Stories", description: "Hear from those who have experienced the Dental Studio difference.", ctaText: "Read Google Reviews", ctaLink: "https://google.com" }),
