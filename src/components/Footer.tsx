@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from 'react';
-import { Stethoscope, Instagram, Facebook, Linkedin, Mail, Phone, MapPin, ArrowRight, Lock, ChevronUp } from 'lucide-react';
+import { Stethoscope, Instagram, Facebook, Linkedin, Mail, Phone, ArrowRight, Lock, ChevronUp } from 'lucide-react';
 import { contentService, ClinicSettings, FooterContent } from '@/services/contentService';
 import { showSuccess, showError } from '@/utils/toast';
 import { Link } from 'react-router-dom';
@@ -29,19 +29,33 @@ const Footer = () => {
   return (
     <footer className="bg-slate-950 text-white pt-24 pb-12 overflow-hidden relative">
       <div className="max-w-7xl mx-auto px-6 md:px-20 relative z-10">
+        {/* Enhanced CTA Banner */}
         <div className="relative group mb-24">
-          <div className="relative bg-white/[0.03] backdrop-blur-xl border border-white/10 rounded-[32px] p-8 md:p-12 lg:p-14 flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-12 overflow-hidden">
-            <div className="max-w-xl text-center lg:text-left space-y-5 relative z-10">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[10px] font-bold text-blue-400 tracking-widest uppercase">
+          <div className="relative bg-gradient-to-br from-white/[0.08] to-transparent backdrop-blur-2xl border border-white/10 rounded-[40px] p-10 md:p-14 lg:p-16 flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-16 overflow-hidden">
+            {/* Decorative background element */}
+            <div className="absolute -top-24 -right-24 w-64 h-64 bg-blue-500/10 rounded-full blur-[100px] pointer-events-none" />
+            
+            <div className="max-w-xl text-center lg:text-left space-y-6 relative z-10">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-[10px] font-bold text-blue-400 tracking-[0.2em] uppercase">
                 {footer.ctaTag}
               </div>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-tight">{footer.ctaTitle}</h2>
-              <p className="text-slate-400 text-base lg:text-lg leading-relaxed max-w-md mx-auto lg:mx-0">{footer.ctaDesc}</p>
+              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.1]">
+                {footer.ctaTitle}
+              </h2>
+              <p className="text-slate-400 text-base lg:text-lg leading-relaxed max-w-md mx-auto lg:mx-0">
+                {footer.ctaDesc}
+              </p>
             </div>
-            <div className="relative z-10 flex flex-col items-center lg:items-end gap-4 w-full lg:w-auto">
-              <a href={footer.ctaButtonLink} className="group relative bg-white text-slate-950 w-full sm:w-auto px-10 py-5 rounded-2xl font-bold text-base flex items-center justify-center gap-3 hover:bg-blue-50 transition-all shadow-xl active:scale-95">
-                {footer.ctaButtonText}
-                <ArrowRight className="group-hover:translate-x-1 transition-transform" size={18} />
+
+            <div className="relative z-10 w-full lg:w-auto">
+              <a 
+                href={footer.ctaButtonLink} 
+                className="group relative bg-white text-slate-950 w-full sm:w-auto px-12 py-6 rounded-[24px] font-bold text-sm tracking-widest uppercase flex items-center justify-center gap-4 hover:bg-blue-50 transition-all shadow-[0_20px_50px_rgba(255,255,255,0.1)] active:scale-[0.98] overflow-hidden"
+              >
+                <span className="relative z-10">{footer.ctaButtonText}</span>
+                <ArrowRight className="relative z-10 group-hover:translate-x-1 transition-transform" size={18} />
+                {/* Subtle button glow effect */}
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
               </a>
             </div>
           </div>
