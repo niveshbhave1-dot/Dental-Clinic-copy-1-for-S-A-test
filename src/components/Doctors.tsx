@@ -4,7 +4,6 @@ import React, { useEffect, useState } from 'react';
 import { contentService, Doctor, SectionHeader } from '@/services/contentService';
 import { GraduationCap, Award, Sparkles, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { Button } from '@/components/ui/button';
 import Section from './Section';
 
 const Doctors = () => {
@@ -33,18 +32,27 @@ const Doctors = () => {
 
   return (
     <Section id="doctors" className="bg-white">
-      <div className="flex flex-col items-center text-center mb-16 md:mb-24 space-y-6">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-50 text-slate-500 text-[10px] font-bold tracking-[0.2em] uppercase border border-slate-100">
-          <Sparkles size={12} className="text-amber-400" />
-          {header.subtitle}
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-10 mb-16 md:mb-24">
+        <div className="max-w-2xl space-y-6">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-50 text-slate-500 text-[10px] font-bold tracking-[0.2em] uppercase border border-slate-100">
+            <Sparkles size={12} className="text-amber-400" />
+            {header.subtitle}
+          </div>
+          <h2 className="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight leading-[1.1]">
+            {renderTitle(header.title)}
+          </h2>
+          {header.description && <p className="text-lg text-slate-500 leading-relaxed">{header.description}</p>}
         </div>
-        <h2 className="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight leading-[1.1] max-w-3xl">
-          {renderTitle(header.title)}
-        </h2>
-        {header.description && <p className="text-lg text-slate-500 leading-relaxed max-w-2xl mx-auto">{header.description}</p>}
+        {header.ctaText && (
+          <Link to={header.ctaLink || "/team"} target="_blank" className="hidden lg:flex group items-center gap-3 text-slate-900 font-bold tracking-widest uppercase text-sm hover:text-slate-600 transition-colors">
+            {header.ctaText}
+            <div className="w-10 h-10 rounded-full bg-white border border-slate-100 flex items-center justify-center group-hover:bg-slate-900 group-hover:text-white transition-all">
+              <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+            </div>
+          </Link>
+        )}
       </div>
 
-      {/* Centered Flex Layout for better responsiveness with 1, 2, or 3+ doctors */}
       <div className="flex flex-wrap justify-center gap-10 lg:gap-16">
         {doctors.slice(0, 3).map((doctor) => (
           <div key={doctor.id} className="w-full md:w-[calc(50%-20px)] lg:w-[calc(33.333%-43px)] max-w-[400px] group space-y-8">
@@ -91,13 +99,13 @@ const Doctors = () => {
       </div>
 
       {header.ctaText && (
-        <div className="mt-20 flex justify-center">
-          <Button asChild variant="outline" className="rounded-full px-10 h-16 border-slate-200 text-slate-900 font-bold tracking-widest uppercase hover:bg-slate-900 hover:text-white transition-all group shadow-sm hover:shadow-xl hover:-translate-y-1">
-            <Link to={header.ctaLink || "/team"} target="_blank" className="flex items-center gap-3">
-              {header.ctaText}
-              <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-2" />
-            </Link>
-          </Button>
+        <div className="mt-16 flex lg:hidden justify-center">
+          <Link to={header.ctaLink || "/team"} target="_blank" className="group flex items-center gap-3 text-slate-900 font-bold tracking-widest uppercase text-sm hover:text-slate-600 transition-colors">
+            {header.ctaText}
+            <div className="w-12 h-12 rounded-full bg-white border border-slate-100 flex items-center justify-center group-hover:bg-slate-900 group-hover:text-white transition-all shadow-sm">
+              <ArrowRight size={20} className="transition-transform group-hover:translate-x-1" />
+            </div>
+          </Link>
         </div>
       )}
     </Section>
