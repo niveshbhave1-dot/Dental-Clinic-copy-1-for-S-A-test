@@ -302,7 +302,8 @@ const DEFAULT_GALLERY: GalleryImage[] = [
 
 const DEFAULT_FAQS: FAQItem[] = [
   { id: '1', question: "How long does a smile makeover take?", answer: "Most smile makeovers can be completed in just 2-3 visits over a period of 2 weeks." },
-  { id: '2', question: "Is cosmetic dentistry painful?", answer: "We use advanced numbing techniques and offer sedation options to ensure your treatment is completely pain-free." }
+  { id: '2', question: "Is cosmetic dentistry painful?", answer: "We use advanced numbing techniques and offer sedation options to ensure your treatment is completely pain-free." },
+  { id: '3', question: "Do you offer payment plans or accept insurance?", answer: "Yes, we offer flexible interest-free payment plans and work with most major insurance providers to ensure your treatment is accessible." }
 ];
 
 const DEFAULT_JOURNEY: JourneyContent = {
