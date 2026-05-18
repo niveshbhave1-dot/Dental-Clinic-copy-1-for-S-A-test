@@ -57,13 +57,6 @@ const Contact = () => {
 
   if (!settings || !bookingForm) return null;
 
-  const contactItems = [
-    { icon: <Phone size={20} />, label: "Direct Line", value: settings.phone },
-    { icon: <Mail size={20} />, label: "Email Support", value: settings.email },
-    { icon: <MapPin size={20} />, label: "Our Studio", value: settings.address },
-    { icon: <Clock size={20} />, label: "Working Hours", value: settings.workingHours }
-  ];
-
   return (
     <Section id="contact" className="bg-white overflow-hidden">
       <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-start">
@@ -79,7 +72,12 @@ const Contact = () => {
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-1 gap-8 pt-4">
-            {contactItems.map((item, i) => (
+            {[
+              { icon: <Phone size={20} />, label: "Direct Line", value: settings.phone },
+              { icon: <Mail size={20} />, label: "Email Support", value: settings.email },
+              { icon: <MapPin size={20} />, label: "Our Studio", value: settings.address },
+              { icon: <Clock size={20} />, label: "Working Hours", value: "Mon - Sat: 10 AM - 8 PM" }
+            ].map((item, i) => (
               <div key={i} className="flex items-start gap-5 group">
                 <div className="w-12 h-12 rounded-2xl bg-slate-50 flex items-center justify-center text-slate-400 group-hover:bg-slate-900 group-hover:text-white transition-all duration-300 shrink-0">
                   {item.icon}
