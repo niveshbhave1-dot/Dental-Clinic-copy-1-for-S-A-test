@@ -7,6 +7,7 @@ import Index from "./pages/Index";
 import Portfolio from "./pages/Portfolio";
 import NotFound from "./pages/NotFound";
 import Login from "./pages/admin/Login";
+import Setup from "./pages/admin/Setup";
 import Dashboard from "./pages/admin/Dashboard";
 import LeadsManager from "./pages/admin/LeadsManager";
 import ServicesManager from "./pages/admin/ServicesManager";
@@ -34,6 +35,7 @@ const App = () => (
           <Route path="/portfolio" element={<Portfolio />} />
           
           {/* Admin Routes */}
+          <Route path="/admin/setup" element={<Setup />} />
           <Route path="/admin/login" element={<Login />} />
           <Route path="/admin/dashboard" element={ <ProtectedRoute><Dashboard /></ProtectedRoute> } />
           <Route path="/admin/leads" element={ <ProtectedRoute><LeadsManager /></ProtectedRoute> } />

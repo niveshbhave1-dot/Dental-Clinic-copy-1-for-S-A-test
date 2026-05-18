@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -11,6 +11,12 @@ import { Lock, ArrowLeft } from 'lucide-react';
 const Login = () => {
   const [password, setPassword] = useState('');
   const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!authService.isSetupComplete()) {
+      navigate('/admin/setup');
+    }
+  }, [navigate]);
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
@@ -53,9 +59,6 @@ const Login = () => {
               Sign In
             </Button>
           </form>
-          <p className="mt-6 text-center text-xs text-slate-400">
-            Demo Password: <span className="font-bold text-slate-600">admin123</span>
-          </p>
         </div>
       </div>
     </div>

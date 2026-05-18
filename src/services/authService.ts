@@ -14,12 +14,12 @@ export interface User {
 }
 
 export const authService = {
-  // Initialize default owner if none exists
   init: () => {
     if (typeof window === 'undefined') return;
-    if (!localStorage.getItem(OWNER_KEY_SETTING)) {
-      localStorage.setItem(OWNER_KEY_SETTING, 'admin123'); // Default secret
-    }
+    
+    // We no longer set a default 'admin123' secret here.
+    // The user must set it via the Setup page.
+    
     if (!localStorage.getItem(USERS_KEY)) {
       const defaultOwner: User = {
         id: '1',
@@ -33,9 +33,18 @@ export const authService = {
     }
   },
 
+  isSetupComplete: (): boolean => {
+    if (typeof window === 'undefined') return false;
+    return !!localStorage.getItem(OWNER_KEY_SETTING);
+  },
+
+  completeSetup: (secret: string) => {
+    localStorage.setItem(OWNER_KEY_SETTING, secret);
+  },
+
   login: (password: string): boolean => {
     const secret = localStorage.getItem(OWNER_KEY_SETTING);
-    if (password === secret) {
+    if (secret && password === secret) {
       const session = {
         authenticated: true,
         role: 'owner',
@@ -66,13 +75,12 @@ export const authService = {
     return JSON.parse(sessionStr).role;
   },
 
-  // Owner Secret Management
-  getOwnerSecret: () => localStorage.getItem(OWNER_KEY_SETTING) || 'admin123',
+  getOwnerSecret: () => localStorage.getItem(OWNER_KEY_SETTING) || '',
+  
   updateOwnerSecret: (newSecret: string) => {
     localStorage.setItem(OWNER_KEY_SETTING, newSecret);
   },
 
-  // User Management (Simulated)
   getUsers: (): User[] => {
     const users = localStorage.getItem(USERS_KEY);
     return users ? JSON.parse(users) : [];
@@ -92,5 +100,4 @@ export const authService = {
   }
 };
 
-// Run init
 authService.init();

@@ -8,12 +8,17 @@ const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
   const navigate = useNavigate();
 
   useEffect(() => {
+    if (!authService.isSetupComplete()) {
+      navigate('/admin/setup');
+      return;
+    }
+    
     if (!authService.isAuthenticated()) {
       navigate('/admin/login');
     }
   }, [navigate]);
 
-  if (!authService.isAuthenticated()) {
+  if (!authService.isSetupComplete() || !authService.isAuthenticated()) {
     return null;
   }
 
