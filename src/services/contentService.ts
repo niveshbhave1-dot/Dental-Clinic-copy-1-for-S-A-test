@@ -267,8 +267,8 @@ const DEFAULT_SERVICES: Service[] = [
 ];
 
 const DEFAULT_DOCTORS: Doctor[] = [
-  { id: '1', name: "Dr. Sarah Mitchell", role: "Lead Cosmetic Dentist", qualifications: "DDS, Master of Aesthetic Dentistry", experience: "12+ Years Experience", bio: "Specializing in natural-looking veneers and full smile reconstructions with a focus on facial harmony.", image: "https://images.unsplash.com/photo-1559839734-2b71f153678f?auto=format&fit=crop&q=80&w=400" },
-  { id: '2', name: "Dr. James Wilson", role: "Implant Specialist", qualifications: "DDS, PhD in Implantology", experience: "15+ Years Experience", bio: "Expert in complex dental implants and bone grafting, dedicated to restoring function and confidence.", image: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&q=80&w=400" }
+  { id: '1', name: "Dr. Ananya Sharma", role: "Lead Cosmetic Dentist", qualifications: "MDS (Prosthodontics), BDS", experience: "15+ Years Experience", bio: "Specializing in natural-looking veneers and full smile reconstructions with a focus on facial harmony and aesthetic precision.", image: "https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&q=80&w=800" },
+  { id: '2', name: "Dr. Rohan Malhotra", role: "Implant Specialist", qualifications: "MDS (Oral Surgery), BDS", experience: "12+ Years Experience", bio: "Expert in complex dental implants and bone grafting, dedicated to restoring function and confidence through advanced surgical techniques.", image: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&q=80&w=800" }
 ];
 
 const DEFAULT_CASES: CaseStudy[] = [

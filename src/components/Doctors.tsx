@@ -42,9 +42,10 @@ const Doctors = () => {
         {header.description && <p className="text-lg text-slate-500 leading-relaxed max-w-2xl mx-auto">{header.description}</p>}
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-16">
+      {/* Centered Flex Layout for better responsiveness with 1, 2, or 3+ doctors */}
+      <div className="flex flex-wrap justify-center gap-10 lg:gap-16">
         {doctors.map((doctor) => (
-          <div key={doctor.id} className="group space-y-8">
+          <div key={doctor.id} className="w-full md:w-[calc(50%-20px)] lg:w-[calc(33.333%-43px)] max-w-[400px] group space-y-8">
             <div className="relative aspect-[4/5] rounded-[48px] overflow-hidden shadow-2xl bg-slate-100">
               <img 
                 src={doctor.image} 
