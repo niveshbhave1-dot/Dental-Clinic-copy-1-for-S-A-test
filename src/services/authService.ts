@@ -1,103 +1,125 @@
 "use client";
 
-const AUTH_KEY = 'ds_auth_session';
-const USERS_KEY = 'ds_users';
-const OWNER_KEY_SETTING = 'ds_owner_secret';
+import { supabase } from '@/lib/supabase';
+import { User as SupabaseUser } from '@supabase/supabase-js';
 
-export interface User {
+export interface UserProfile {
   id: string;
   email: string;
-  name: string;
+  full_name: string;
   role: 'owner' | 'admin' | 'staff';
   status: 'active' | 'revoked';
-  lastLogin: string;
+  last_login: string;
 }
 
 export const authService = {
-  init: () => {
-    if (typeof window === 'undefined') return;
+  // Auth State
+  getSession: async () => {
+    const { data: { session } } = await supabase.auth.getSession();
+    return session;
+  },
+
+  getUserProfile: async (userId: string): Promise<UserProfile | null> => {
+    const { data, error } = await supabase
+      .from('profiles')
+      .select('*')
+      .eq('id', userId)
+      .single();
     
-    // We no longer set a default 'admin123' secret here.
-    // The user must set it via the Setup page.
-    
-    if (!localStorage.getItem(USERS_KEY)) {
-      const defaultOwner: User = {
-        id: '1',
-        email: 'owner@studio.com',
-        name: 'Studio Owner',
-        role: 'owner',
-        status: 'active',
-        lastLogin: new Date().toISOString()
-      };
-      localStorage.setItem(USERS_KEY, JSON.stringify([defaultOwner]));
+    if (error) return null;
+    return data as UserProfile;
+  },
+
+  // Authentication
+  signIn: async (email: string, password: string) => {
+    return await supabase.auth.signInWithPassword({ email, password });
+  },
+
+  signInWithGoogle: async () => {
+    return await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: {
+        redirectTo: window.location.origin + '/admin/dashboard'
+      }
+    });
+  },
+
+  signUp: async (email: string, password: string, fullName: string, role: string, secretKey?: string) => {
+    // If trying to be an owner, verify the secret key first
+    if (role === 'owner') {
+      const { data: keyData } = await supabase
+        .from('app_settings')
+        .select('value')
+        .eq('key', 'owner_secret_key')
+        .single();
+      
+      if (!keyData || secretKey !== keyData.value) {
+        throw new Error("Invalid Owner Secret Key.");
+      }
     }
+
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: {
+        data: {
+          full_name: fullName,
+          role: role
+        }
+      }
+    });
+
+    return { data, error };
   },
 
-  isSetupComplete: (): boolean => {
-    if (typeof window === 'undefined') return false;
-    return !!localStorage.getItem(OWNER_KEY_SETTING);
+  signOut: async () => {
+    await supabase.auth.signOut();
   },
 
-  completeSetup: (secret: string) => {
-    localStorage.setItem(OWNER_KEY_SETTING, secret);
+  resetPassword: async (email: string) => {
+    return await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: window.location.origin + '/admin/reset-password',
+    });
   },
 
-  login: (password: string): boolean => {
-    const secret = localStorage.getItem(OWNER_KEY_SETTING);
-    if (secret && password === secret) {
-      const session = {
-        authenticated: true,
-        role: 'owner',
-        user: 'Studio Owner',
-        expiry: Date.now() + (1000 * 60 * 60 * 24) // 24h
-      };
-      localStorage.setItem(AUTH_KEY, JSON.stringify(session));
-      return true;
-    }
-    return false;
+  // Owner Secret Key Management
+  getOwnerSecret: async () => {
+    const { data } = await supabase
+      .from('app_settings')
+      .select('value')
+      .eq('key', 'owner_secret_key')
+      .single();
+    return data?.value || '';
   },
 
-  logout: () => {
-    localStorage.removeItem(AUTH_KEY);
+  updateOwnerSecret: async (newSecret: string) => {
+    return await supabase
+      .from('app_settings')
+      .upsert({ key: 'owner_secret_key', value: newSecret });
   },
 
-  isAuthenticated: (): boolean => {
-    if (typeof window === 'undefined') return false;
-    const sessionStr = localStorage.getItem(AUTH_KEY);
-    if (!sessionStr) return false;
-    const session = JSON.parse(sessionStr);
-    return session.authenticated && session.expiry > Date.now();
+  // User Management (Owner Only)
+  getUsers: async () => {
+    const { data } = await supabase
+      .from('profiles')
+      .select('*')
+      .order('created_at', { ascending: false });
+    return (data || []) as UserProfile[];
   },
 
-  getUserRole: (): string => {
-    const sessionStr = localStorage.getItem(AUTH_KEY);
-    if (!sessionStr) return 'guest';
-    return JSON.parse(sessionStr).role;
+  updateUserRole: async (userId: string, role: UserProfile['role']) => {
+    return await supabase
+      .from('profiles')
+      .update({ role })
+      .eq('id', userId);
   },
 
-  getOwnerSecret: () => localStorage.getItem(OWNER_KEY_SETTING) || '',
-  
-  updateOwnerSecret: (newSecret: string) => {
-    localStorage.setItem(OWNER_KEY_SETTING, newSecret);
-  },
-
-  getUsers: (): User[] => {
-    const users = localStorage.getItem(USERS_KEY);
-    return users ? JSON.parse(users) : [];
-  },
-
-  saveUser: (user: User) => {
-    const users = authService.getUsers();
-    const index = users.findIndex(u => u.id === user.id);
-    if (index > -1) users[index] = user;
-    else users.push(user);
-    localStorage.setItem(USERS_KEY, JSON.stringify(users));
-  },
-
-  deleteUser: (id: string) => {
-    const users = authService.getUsers().filter(u => u.id !== id);
-    localStorage.setItem(USERS_KEY, JSON.stringify(users));
+  deleteUser: async (userId: string) => {
+    // In a real app, you'd use a Supabase Edge Function to delete from auth.users
+    // For now, we mark as revoked in the profile
+    return await supabase
+      .from('profiles')
+      .update({ status: 'revoked' })
+      .eq('id', userId);
   }
 };
-
-authService.init();
