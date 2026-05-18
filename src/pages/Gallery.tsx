@@ -156,28 +156,29 @@ const Gallery = () => {
             </h1>
           </div>
 
-          {/* Refined Tab Navigation */}
-          <div className="flex gap-6 sm:gap-10 mb-12 sm:mb-20 border-b border-slate-200 overflow-x-auto no-scrollbar scroll-smooth">
-            {[
-              { id: 'clinic', label: 'Studio' },
-              { id: 'cases', label: 'Cases' },
-              { id: 'services', label: 'Treatments' },
-              { id: 'tech', label: 'Technology' }
-            ].map((tab) => (
-              <button 
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id as any)}
-                className={cn(
-                  "pb-5 text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] transition-all relative whitespace-nowrap",
-                  activeTab === tab.id ? "text-slate-900" : "text-slate-400 hover:text-slate-600"
-                )}
-              >
-                {tab.label}
-                {activeTab === tab.id && (
-                  <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-slate-900 rounded-t-full animate-in fade-in slide-in-from-bottom-1" />
-                )}
-              </button>
-            ))}
+          {/* Premium Segmented Control Navigation */}
+          <div className="flex justify-center mb-12 sm:mb-20">
+            <div className="inline-flex p-1.5 bg-slate-100/50 backdrop-blur-sm rounded-full border border-slate-200/60 overflow-x-auto no-scrollbar max-w-full">
+              {[
+                { id: 'clinic', label: 'Studio' },
+                { id: 'cases', label: 'Cases' },
+                { id: 'services', label: 'Treatments' },
+                { id: 'tech', label: 'Technology' }
+              ].map((tab) => (
+                <button 
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id as any)}
+                  className={cn(
+                    "px-6 py-2.5 rounded-full text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] transition-all whitespace-nowrap",
+                    activeTab === tab.id 
+                      ? "bg-white text-slate-900 shadow-sm ring-1 ring-slate-200/50" 
+                      : "text-slate-500 hover:text-slate-700"
+                  )}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
           </div>
 
           {/* Clinic Gallery */}
